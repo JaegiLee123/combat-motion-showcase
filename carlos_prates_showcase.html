@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>카를로스 프라치스 (The Nightmare · UFC 7승 전부 KO · 185cm 85kg · 78" 리치) 단독 모션 쇼케이스</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23070b11'/><circle cx='16' cy='16' r='9' fill='%2310b981'/><path d='M9 13 L15 16 L9 18 M23 13 L17 16 L23 18' stroke='%23070b11' stroke-width='2.5' fill='none'/></svg>" />
+  <style>
+    :root {
+      --bg: #070a10;
+      --panel: #0d131d;
+      --panel-2: #141d2b;
+      --line: #202c3f;
+      --line-hi: #344966;
+      --text: #f1f5f9;
+      --muted: #8ea0b9;
+      --emerald: #10b981;
+      --emerald-hi: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.18);
+      --gold: #f5b82e;
+      --gold-soft: rgba(245, 184, 46, 0.16);
+      --silver: #e2e8f0;
+      --cyan: #38d4ff;
+      --amber: #fb923c;
+      --font: 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      word-break: keep-all;
+      min-height: 100vh;
+      overflow-x: hidden;
+      touch-action: pan-y;
+    }
+    [hidden] { display: none !important; }
+    button, select, input { font-family: inherit; color: inherit; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px 14px; flex-wrap: wrap;
+      padding: max(10px, env(safe-area-inset-top)) 18px 10px;
+      background: rgba(8, 12, 20, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .badge-nightmare {
+      font-family: var(--mono); font-size: 11px; font-weight: 800;
+      padding: 4px 9px; border-radius: 6px; white-space: nowrap;
+      background: var(--emerald-soft); color: #a7f3d0;
+      border: 1px solid rgba(16, 185, 129, 0.54);
+    }
+    .badge-pass {
+      font-family: var(--mono); font-size: 11px; font-weight: 800;
+      padding: 4px 9px; border-radius: 6px; white-space: nowrap;
+      background: rgba(248, 250, 252, 0.10); color: #f8fafc;
+      border: 1px solid rgba(226, 232, 240, 0.36);
+    }
+    .brand h1 { font-size: 16px; font-weight: 900; letter-spacing: -0.02em; }
+    .brand .sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    .top-modes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mode-btn {
+      min-height: 38px; padding: 6px 13px; border-radius: 8px;
+      background: var(--panel-2); border: 1px solid var(--line-hi);
+      color: #c7d5ec; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; transition: all 0.14s ease;
+    }
+    .mode-btn:hover { color: #fff; border-color: var(--emerald); }
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.30), rgba(248, 250, 252, 0.12));
+      border-color: var(--emerald-hi); color: #fff;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.24);
+    }
+    .nav-link {
+      font-size: 12px; font-weight: 700; color: var(--cyan);
+      text-decoration: none; padding: 6px 8px; white-space: nowrap;
+    }
+    .nav-link:hover { text-decoration: underline; }
+
+    /* Main Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.62fr) 396px;
+      gap: 14px;
+      padding: 14px 18px 28px;
+      max-width: 1720px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; padding: 10px 10px 24px; }
+    }
+
+    .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 9px 14px;
+      background: #0a0f18; border-bottom: 1px solid var(--line);
+    }
+    .card-head h2 { font-size: 13px; font-weight: 800; white-space: nowrap; }
+    .mono-tag { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--cyan); white-space: nowrap; }
+    .mono-tag.emerald { color: #a7f3d0; }
+
+    /* Broadcast Bar */
+    .vs-bar {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 10px; align-items: center;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, #111b27 0%, #0b1019 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 680px) { .vs-bar { grid-template-columns: 1fr; text-align: center; } }
+    .ft-box { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ft-box.right { text-align: right; }
+    @media (max-width: 680px) { .ft-box.right { text-align: center; } }
+    .ft-name { font-size: 15px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ft-name.nightmare { color: #f8fafc; }
+    .ft-name.slate { color: #cbd5e1; }
+    .ft-spec { font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .vs-center {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 5px 12px; border-radius: 8px;
+      background: #070b13; border: 1px solid var(--line-hi);
+      max-width: 420px;
+    }
+    .vs-skill { font-size: 13px; font-weight: 900; color: #fff; text-align: center; }
+    .vs-beat { font-family: var(--mono); font-size: 11px; color: #a7f3d0; white-space: nowrap; }
+
+    /* Stage + 4-Tier Game Juice Layers */
+    .stage-single {
+      position: relative; background: #04060b;
+      display: flex; justify-content: center; align-items: center;
+      overflow: hidden;
+    }
+    .stage-camera-rig {
+      position: relative;
+      width: 100%; max-width: 1280px;
+      aspect-ratio: 2 / 1;
+      will-change: transform;
+      transform-origin: center center;
+    }
+    #stageCanvas, #stageFxOverlay {
+      position: absolute; inset: 0;
+      display: block; width: 100%; height: 100%;
+      image-rendering: pixelated; image-rendering: crisp-edges;
+    }
+    #stageFxOverlay { pointer-events: none; z-index: 4; }
+
+    .hit-vignette {
+      position: absolute; inset: 0; z-index: 6; pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(ellipse 68% 64% at 50% 52%, transparent 56%, rgba(16, 185, 129, 0.50) 100%);
+      will-change: opacity;
+    }
+    .hit-vignette.gold {
+      background: radial-gradient(ellipse 66% 62% at 50% 52%, transparent 54%, rgba(245, 184, 46, 0.44) 86%, rgba(16, 185, 129, 0.54) 100%);
+    }
+
+    .juice-callout {
+      position: absolute; top: 12px; left: 50%; z-index: 8;
+      transform: translateX(-50%) scale(0.82);
+      padding: 4px 13px; border-radius: 7px;
+      font-family: var(--mono); font-size: 13px; font-weight: 900; letter-spacing: 0.04em;
+      white-space: nowrap; pointer-events: none; opacity: 0;
+      background: rgba(8, 16, 18, 0.94);
+      border: 1.5px solid var(--emerald-hi); color: #ecfdf5;
+      text-shadow: 0 1px 0 #000;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.36);
+      will-change: transform, opacity;
+    }
+    .juice-callout.t2 { border-color: var(--gold); color: #fef3c7; box-shadow: 0 4px 14px rgba(245, 184, 46, 0.30); }
+    .juice-callout.t3 {
+      background: linear-gradient(135deg, rgba(6, 95, 70, 0.96), rgba(16, 185, 129, 0.92));
+      border-color: #f8fafc; color: #fff;
+      font-size: 14px;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.55);
+    }
+
+    .stage-sync-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px;
+      background: #04060b;
+    }
+    @media (max-width: 780px) { .stage-sync-grid { grid-template-columns: 1fr; } }
+    .sync-pane {
+      position: relative; border: 1px solid var(--line); border-radius: 8px;
+      overflow: hidden; background: #050811; aspect-ratio: 2 / 1;
+    }
+    .sync-rig {
+      position: relative; width: 100%; height: 100%;
+      will-change: transform; transform-origin: center center;
+    }
+    .sync-pane canvas {
+      position: absolute; inset: 0;
+      display: block; width: 100%; height: 100%;
+      image-rendering: pixelated; image-rendering: crisp-edges;
+    }
+    #syncFxOverlay { pointer-events: none; z-index: 4; }
+    .sync-badge {
+      position: absolute; top: 8px; left: 8px; z-index: 8;
+      font-family: var(--mono); font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 5px;
+      background: rgba(7, 10, 18, 0.88); border: 1px solid var(--line-hi);
+      pointer-events: none; white-space: nowrap;
+    }
+    .sync-badge.off { color: var(--emerald-hi); border-color: rgba(52, 211, 153, 0.5); }
+    .sync-badge.on { color: #fef08a; border-color: rgba(245, 184, 46, 0.58); }
+
+    .stage-pill {
+      position: absolute; top: 10px; left: 10px; z-index: 8;
+      font-family: var(--mono); font-size: 11px; font-weight: 800;
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(7, 10, 18, 0.86); border: 1px solid var(--line-hi); color: #e2ecff;
+      pointer-events: none; white-space: nowrap;
+    }
+    .stage-pill.hit { background: rgba(16, 185, 129, 0.92); border-color: #f8fafc; color: #fff; }
+    .stage-fx-tag {
+      position: absolute; top: 10px; right: 10px; z-index: 8;
+      font-family: var(--mono); font-size: 11px; font-weight: 800;
+      padding: 4px 10px; border-radius: 6px;
+      background: rgba(7, 10, 18, 0.86); border: 1px solid rgba(52, 211, 153, 0.45); color: var(--emerald-hi);
+      pointer-events: none; white-space: nowrap;
+    }
+    .stage-fx-tag.on { border-color: rgba(245, 184, 46, 0.60); color: #fef08a; }
+    @media (max-width: 680px) {
+      .stage-pill { top: 6px; left: 6px; font-size: 9.5px; padding: 2px 6px; }
+      .stage-fx-tag { top: 6px; right: 6px; font-size: 9.5px; padding: 2px 6px; }
+      .juice-callout { top: 28px; font-size: 11.5px; padding: 2px 9px; }
+      .juice-callout.t3 { font-size: 12px; }
+    }
+
+    /* Live 4-Tier Juice Telemetry Ribbon */
+    .juice-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px 14px; flex-wrap: wrap;
+      padding: 7px 14px;
+      background: linear-gradient(90deg, rgba(12, 22, 28, 0.96), rgba(11, 15, 25, 0.96));
+      border-top: 1px solid var(--line);
+      font-family: var(--mono); font-size: 11.5px;
+    }
+    .juice-metrics { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .j-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 8px; border-radius: 5px; white-space: nowrap;
+      background: #090d18; border: 1px solid var(--line-hi); color: #cbd5e1; font-weight: 700;
+    }
+    .j-chip.t0 { border-color: rgba(56, 212, 255, 0.45); color: var(--cyan); }
+    .j-chip.t1 { border-color: rgba(52, 211, 153, 0.5); color: var(--emerald-hi); }
+    .j-chip.t2 { border-color: rgba(245, 184, 46, 0.58); color: #fde68a; }
+    .j-chip.t3 { border-color: rgba(16, 185, 129, 0.72); color: #ecfdf5; background: rgba(16, 185, 129, 0.18); }
+    .j-chip.ok { border-color: rgba(52, 211, 153, 0.45); color: var(--emerald-hi); }
+
+    /* Scrubber & Controls */
+    .scrubber-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 14px 5px; background: #0a0e19; border-top: 1px solid var(--line);
+    }
+    .scrubber-row input[type="range"] { flex: 1; accent-color: var(--emerald); cursor: pointer; min-height: 28px; }
+    .frame-readout {
+      font-family: var(--mono); font-size: 12px; font-weight: 800; color: #dce8ff;
+      min-width: 96px; text-align: right; white-space: nowrap;
+    }
+
+    .ctrl-wrap { display: flex; flex-direction: column; gap: 8px; padding: 8px 14px 13px; background: #0b0f1b; }
+    .ctrl-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ctrl-lbl { font-size: 11px; font-weight: 800; color: var(--muted); white-space: nowrap; margin-right: 2px; }
+    .btn {
+      min-height: 36px; padding: 5px 11px; border-radius: 7px;
+      background: var(--panel-2); border: 1px solid var(--line-hi);
+      color: #d6e2f8; font-size: 12px; font-weight: 800;
+      cursor: pointer; white-space: nowrap; transition: all 0.12s;
+    }
+    .btn:hover { color: #fff; border-color: var(--cyan); }
+    .btn.primary { background: rgba(16, 185, 129, 0.24); border-color: var(--emerald); color: #fff; }
+    .btn.active { background: rgba(56, 212, 255, 0.20); border-color: var(--cyan); color: #fff; }
+    .btn.active-green { background: rgba(16, 185, 129, 0.20); border-color: var(--emerald-hi); color: #ecfdf5; }
+    .btn.active-emerald { background: rgba(16, 185, 129, 0.28); border-color: var(--emerald-hi); color: #fff; }
+    .btn.active-gold { background: rgba(245, 184, 46, 0.22); border-color: var(--gold); color: #fff8dc; }
+    .sel {
+      min-height: 36px; padding: 4px 10px; border-radius: 7px;
+      background: #0a0f1c; border: 1px solid var(--line-hi);
+      color: #e6efff; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .sep { width: 1px; height: 20px; background: var(--line-hi); margin: 0 2px; }
+
+    /* Beat Markers */
+    .beat-strip {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      padding: 8px 14px 11px; background: #090d17; border-top: 1px solid var(--line);
+    }
+    .beat-chip {
+      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 6px;
+      background: rgba(20, 29, 43, 0.85); border: 1px solid var(--line-hi); color: #cbd5e1;
+      cursor: pointer; white-space: nowrap;
+    }
+    .beat-chip:hover { border-color: var(--emerald); color: #fff; }
+    .beat-chip.peak { border-color: rgba(16, 185, 129, 0.62); color: #a7f3d0; background: rgba(16, 185, 129, 0.14); }
+
+    /* Description + KPI Row */
+    .desc-box { padding: 11px 14px; font-size: 13px; line-height: 1.55; color: #d1def5; background: #0c111e; border-top: 1px solid var(--line); }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+      padding: 10px 14px; background: #0a0e19; border-top: 1px solid var(--line);
+    }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi {
+      background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px;
+    }
+    .kpi.pass { border-color: rgba(16, 185, 129, 0.42); background: rgba(16, 185, 129, 0.06); }
+    .kpi-l { font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .kpi-v { font-family: var(--mono); font-size: 12.5px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+    .kpi-v .ok { color: var(--emerald-hi); }
+
+    /* Right Sidebar */
+    .side-section { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .sig-grid { display: flex; flex-direction: column; gap: 7px; }
+    .sig-card {
+      width: 100%; text-align: left; cursor: pointer;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(20, 29, 43, 0.94));
+      border: 1px solid rgba(16, 185, 129, 0.30); border-radius: 10px;
+      padding: 9px 11px; display: flex; flex-direction: column; gap: 3px;
+      transition: all 0.13s;
+    }
+    .sig-card:hover { border-color: var(--emerald); background: rgba(16, 185, 129, 0.16); }
+    .sig-card.active {
+      border-color: var(--emerald-hi); background: rgba(16, 185, 129, 0.22);
+      box-shadow: inset 3px 0 0 var(--emerald-hi), 0 0 12px rgba(16, 185, 129, 0.18);
+    }
+    .sig-card.stance {
+      background: linear-gradient(135deg, rgba(248, 250, 252, 0.10), rgba(20, 29, 43, 0.94));
+      border-color: rgba(226, 232, 240, 0.40);
+    }
+    .sig-card.stance:hover { border-color: #f8fafc; background: rgba(248, 250, 252, 0.16); }
+    .sig-card.stance.active {
+      border-color: #f8fafc; background: rgba(248, 250, 252, 0.20);
+      box-shadow: inset 3px 0 0 #f8fafc, 0 0 12px rgba(248, 250, 252, 0.16);
+    }
+    .sig-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sig-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .sig-tag {
+      display: inline-block; font-family: var(--mono); font-size: 9.5px; font-weight: 900;
+      padding: 1px 5px; border-radius: 4px; margin-right: 5px; vertical-align: middle;
+      background: rgba(16, 185, 129, 0.24); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.56);
+    }
+    .sig-tag.silver {
+      background: rgba(248, 250, 252, 0.18); color: #f8fafc; border-color: rgba(226, 232, 240, 0.56);
+    }
+    .sig-meta { font-family: var(--mono); font-size: 10.5px; color: #a7f3d0; white-space: nowrap; }
+    .sig-card.stance .sig-meta { color: #e2e8f0; }
+    .sig-sub { font-size: 11.5px; color: #b7c6e4; line-height: 1.38; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill-btn {
+      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: #0a0f1c; border: 1px solid var(--line-hi); color: var(--muted);
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill-btn:hover { color: #fff; }
+    .pill-btn.active { background: rgba(56, 212, 255, 0.18); border-color: var(--cyan); color: #e0f2fe; }
+
+    .search-box {
+      width: 100%; padding: 7px 10px; border-radius: 8px;
+      background: #090d18; border: 1px solid var(--line-hi);
+      color: var(--text); font-size: 12.5px; outline: none;
+    }
+    .search-box:focus { border-color: var(--cyan); }
+
+    .common-list {
+      max-height: 390px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 5px; padding-right: 2px;
+    }
+    .common-list::-webkit-scrollbar { width: 6px; }
+    .common-list::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 4px; }
+    .sk-row {
+      width: 100%; text-align: left; cursor: pointer;
+      background: rgba(15, 23, 42, 0.72); border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 8px; padding: 7px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .sk-row:hover { border-color: var(--line-hi); background: rgba(30, 41, 59, 0.72); }
+    .sk-row.active {
+      border-color: var(--cyan); background: rgba(56, 212, 255, 0.16);
+      box-shadow: inset 3px 0 0 var(--cyan);
+    }
+    .sk-name { font-size: 12.5px; font-weight: 700; color: #eef3ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sk-tag { font-family: var(--mono); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-nightmare">THE NIGHTMARE · 185cm · 85kg · 78" REACH · UFC 7-1 (7 KO)</span>
+      <h1>카를로스 프라치스 (Fighting Nerds) 단독 모션 쇼케이스</h1>
+      <span class="sub">UFC 319 스피닝 백엘보 · 78" 나이트메어 저격 · 라트케 리버 니 · JDM 카프·엘보 · 태국 팁 하이킥 · 풀마운트 6종</span>
+      <span class="badge-pass">역팔꿈치 0 · T1~T3 0 · G0~G8 PASS</span>
+    </div>
+    <div class="top-modes">
+      <button id="btnModeSingle" class="mode-btn active" type="button">단일 타격감 보기</button>
+      <button id="btnModeSync" class="mode-btn" type="button">원화 vs 쥬스 동시 비교</button>
+      <button id="btnModeSeq" class="mode-btn" type="button">▶ 프라치스 풀 콤보 시퀀스</button>
+      <a class="nav-link" href="./prates_vs_morales_showcase.html">UFC 336 5대 예상전 ↗</a>
+      <a class="nav-link" href="./michael_morales_showcase.html">모랄레스 쇼케이스 ↗</a>
+      <a class="nav-link" href="./all_characters_showcase.html">통합 40캐릭터 ↗</a>
+      <a class="nav-link" href="./park_junyong_showcase.html">박준용 쇼케이스 ↗</a>
+      <a class="nav-link" href="./showcase.html">전체 로스터 뱅크 ↗</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left: Stage & Controls -->
+    <section class="col">
+      <div class="card">
+        <div class="vs-bar">
+          <div class="ft-box">
+            <div class="ft-name nightmare" id="lblFighterA">카를로스 프라치스</div>
+            <div class="ft-spec" id="lblSpecA">The Nightmare · 185cm 85kg · 78" 리치 · UFC 7승 전부 KO</div>
+          </div>
+          <div class="vs-center">
+            <div class="vs-skill" id="lblSkillTitle">[프라치스] UFC 319 제프 닐전 · 1R 4:59 버저비터 360° 스피닝 백엘보 KO!!</div>
+            <div class="vs-beat" id="lblBeatPhase">F0 / 107 · 나이트메어 롱가드 대치</div>
+          </div>
+          <div class="ft-box right">
+            <div class="ft-name slate" id="lblFighterB">스파링 더미</div>
+            <div class="ft-spec" id="lblSpecB">표준 185cm 85kg</div>
+          </div>
+        </div>
+
+        <!-- Single Canvas View with 4-Tier Game Juice Rig -->
+        <div id="singleStageWrap" class="stage-single">
+          <div id="singleCamRig" class="stage-camera-rig">
+            <canvas id="stageCanvas" width="1280" height="640"></canvas>
+            <canvas id="stageFxOverlay" width="640" height="320"></canvas>
+          </div>
+          <div id="singleVignette" class="hit-vignette"></div>
+          <div id="juiceCallout" class="juice-callout">UFC 319 SPINNING ELBOW KO!!</div>
+          <div id="stagePill" class="stage-pill">F00 / 107</div>
+          <div id="stageFxTag" class="stage-fx-tag on">4티어 게임 쥬스 · FX ON</div>
+        </div>
+
+        <!-- Synchronized Raw FX OFF vs 4-Tier Game Juice ON Comparison View -->
+        <div id="syncStageWrap" class="stage-sync-grid" hidden>
+          <div class="sync-pane">
+            <div class="sync-rig">
+              <canvas id="syncCanvasOff" width="960" height="480"></canvas>
+            </div>
+            <div class="sync-badge off">원화 검수 · FX OFF · 쥬스 0</div>
+          </div>
+          <div class="sync-pane">
+            <div id="syncCamRigOn" class="sync-rig">
+              <canvas id="syncCanvasOn" width="960" height="480"></canvas>
+              <canvas id="syncFxOverlay" width="640" height="320"></canvas>
+            </div>
+            <div id="syncVignette" class="hit-vignette"></div>
+            <div class="sync-badge on">실전 연출 · FX ON + 4티어 쥬스</div>
+          </div>
+        </div>
+
+        <!-- Live 4-Tier Game Juice Telemetry Bar -->
+        <div class="juice-bar">
+          <div class="juice-metrics">
+            <span id="chipTier" class="j-chip t0">티어: 대기</span>
+            <span id="chipHitstop" class="j-chip">히트스톱: 0ms</span>
+            <span id="chipStillness" class="j-chip ok">카메라 정지율: 100.0% (기준 ≥85%)</span>
+          </div>
+          <span id="chipAudioHint" class="mono-tag">클릭 시 타격음 자동 활성화</span>
+        </div>
+
+        <!-- Timeline Scrubber -->
+        <div class="scrubber-row">
+          <input id="scrubber" type="range" min="0" max="107" value="0" />
+          <div id="frameReadout" class="frame-readout">F0 / 107</div>
+        </div>
+
+        <!-- Playback, 4-Tier Game Juice & Audit Controls -->
+        <div class="ctrl-wrap">
+          <div class="ctrl-line">
+            <button id="btnPlay" class="btn primary" type="button">일시정지</button>
+            <button id="btnPrev" class="btn" type="button">-1F</button>
+            <button id="btnNext" class="btn" type="button">+1F</button>
+            <button id="btnImpact" class="btn" type="button">★ 타점 점프</button>
+            <span class="sep"></span>
+            <span class="ctrl-lbl">속도</span>
+            <button class="btn spd-btn active" data-speed="1" type="button">1×</button>
+            <button class="btn spd-btn" data-speed="0.5" type="button">0.5×</button>
+            <button class="btn spd-btn" data-speed="0.25" type="button">0.25×</button>
+            <span class="sep"></span>
+            <button id="btnFx" class="btn active-emerald" type="button">4티어 쥬스+FX 켜짐</button>
+            <button id="btnAudio" class="btn active" type="button">타격음 켜짐</button>
+          </div>
+
+          <div class="ctrl-line">
+            <span class="ctrl-lbl">진동 강도</span>
+            <button class="btn vib-btn active-green" data-vib="moderate" type="button">절제 (기본)</button>
+            <button class="btn vib-btn" data-vib="strong" type="button">강함</button>
+            <button class="btn vib-btn" data-vib="off" type="button">끔 (카메라 고정)</button>
+            <span class="sep"></span>
+            <span class="ctrl-lbl">판정 분기</span>
+            <button class="btn out-btn active-gold" data-out="yield" type="button">클린 히트</button>
+            <button class="btn out-btn" data-out="guard" type="button">가드 방어</button>
+            <button class="btn out-btn" data-out="evade" type="button">회피</button>
+          </div>
+
+          <div class="ctrl-line">
+            <span class="ctrl-lbl">공격 코너</span>
+            <button class="btn lead-btn active" data-lead="0" type="button">프라치스 → 표적</button>
+            <button class="btn lead-btn" data-lead="1" type="button">표적 → 프라치스</button>
+            <span class="sep"></span>
+            <span class="ctrl-lbl">배경</span>
+            <select id="selStage" class="sel">
+              <option value="octagon" selected>UFC 옥타곤 (UFC 319·322·퍼스 무대)</option>
+              <option value="yard">야외 무에타이 도장</option>
+              <option value="hall">격투 체육관</option>
+              <option value="roof">옥상 대결장</option>
+              <option value="sketch">원화 스케치</option>
+              <option value="chroma">크로마키 (#00FF00)</option>
+            </select>
+            <span class="sep"></span>
+            <span class="ctrl-lbl">표적</span>
+            <select id="selTarget" class="sel">
+              <option value="dummy" selected>스파링 더미 (185cm · 동체급 기준)</option>
+              <option value="park_junyong">박준용 (183cm · UFC 10승 아이언 터틀)</option>
+              <option value="adesanya">이스라엘 아데산야 (193cm · 스나이퍼 매치)</option>
+              <option value="michel_pereira">미첼 페레이라 (185cm · 브라질 더비)</option>
+              <option value="hwanginsu">황인수 (182cm · ROAD FC 챔피언)</option>
+              <option value="pereira">알렉스 페레이라 (193cm · 브라질 강타자)</option>
+              <option value="oliveira">찰스 올리베이라 (178cm · 상파울루 더비)</option>
+              <option value="choi">최홍만 (218cm · 다체급 검수)</option>
+            </select>
+            <span class="sep"></span>
+            <span class="ctrl-lbl">표정</span>
+            <select id="selExpr" class="sel">
+              <option value="auto" selected>자동 연출 (데드팬→전투 집중→포효)</option>
+              <option value="neutral">나이트메어 기본 (데드팬 스나이퍼)</option>
+              <option value="fierce">전투 포효 (V눈썹 클라이맥스)</option>
+              <option value="smug">승리 후 차분한 미소</option>
+              <option value="hurt">피격</option>
+              <option value="unconscious">기절 KO</option>
+            </select>
+            <span id="koPresetWrap" style="display:inline-flex;align-items:center;gap:6px;" hidden>
+              <span class="sep"></span>
+              <span class="ctrl-lbl">승인 KO 6종</span>
+              <select id="selKoPreset" class="sel">
+                <option value="KO_01_BROKEN_SPRING_SUPINE" selected>① 브로큰 스프링 앙와위</option>
+                <option value="KO_02_PRONE_FACEPLANT">② 안면 페이스플랜트</option>
+                <option value="KO_04_SIDE_CRUMPLE_SLEEP">④ 팔베개 꿀잠 실신</option>
+                <option value="KO_06_STANKY_FOLD_LEG">⑥ 스탱키 레그 붕괴</option>
+                <option value="KO_09_OVEREEM_STIFF_PLANK">⑨ 오브레임 경직 대자</option>
+                <option value="KO_10_YAMCHA_CRATER_MEME">⑩ 야무치 크레이터 웅크림</option>
+              </select>
+            </span>
+          </div>
+        </div>
+
+        <!-- Keyframe Jump Chips -->
+        <div id="beatStrip" class="beat-strip"></div>
+
+        <!-- Skill Description -->
+        <div id="skillDesc" class="desc-box"></div>
+
+        <!-- Live Audit KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi pass">
+            <div class="kpi-l">60fps 연속성 T1~T3 · 역팔꿈치</div>
+            <div class="kpi-v"><span class="ok">0건</span> (전용 6종 3분기)</div>
+          </div>
+          <div class="kpi pass">
+            <div class="kpi-l">4티어 게임 쥬스 규격</div>
+            <div class="kpi-v"><span class="ok">ζ=1.0</span> · 정지율 ≥85%</div>
+          </div>
+          <div class="kpi pass">
+            <div class="kpi-l">무목 · G0~G8 · M1/M2</div>
+            <div class="kpi-v"><span class="ok">PASS</span> · 다체급 양방향</div>
+          </div>
+          <div class="kpi pass">
+            <div class="kpi-l">공용 기술 + 승인 KO 6종</div>
+            <div class="kpi-v"><span class="ok">전수 적용</span> · KO 6/4 잠금</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Signature Stance + 6 Bespoke Signatures + Common Skills -->
+    <aside class="col">
+      <div class="card">
+        <div class="card-head">
+          <h2>프라치스 자세 & 전용 시그니처 (1+6종)</h2>
+          <span class="mono-tag emerald">THE NIGHTMARE · T1~T3 0</span>
+        </div>
+        <div class="side-section">
+          <div id="sigList" class="sig-grid"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>공용 기술 적용 풀 (프라치스 vs 표적)</h2>
+          <span class="mono-tag" id="commonCountTag">0종</span>
+        </div>
+        <div class="side-section">
+          <input id="searchInput" class="search-box" type="search" placeholder="기술 검색 (예: 원투, 카프킥, 팁, 엘보, KO...)" />
+          <div id="routeFilters" class="filter-row"></div>
+          <div id="commonList" class="common-list"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { createCanonicalMmaEngine, PRESET_SEQUENCES } from './core/canonical-mma-engine.js?v=20261212_181123_codex';
+
+    const el = (id) => document.getElementById(id);
+    const engine = await createCanonicalMmaEngine();
+    const allSkills = engine.listAllSkills();
+
+    const PRATES_SIG_IDS = [
+      'sig-prates-geoff-neal-spin-elbow',
+      'sig-prates-nightmare-left-sniper',
+      'sig-prates-radtke-liver-knee',
+      'sig-prates-jdm-kick-elbows',
+      'sig-prates-thai-teep-headkick',
+      'sig-prates-thai-clinch-slam-elbows',
+    ];
+    const PRATES_BADGE_MAP = {
+      'sig-prates-geoff-neal-spin-elbow': 'UFC 319',
+      'sig-prates-nightmare-left-sniper': '78" SNIPER',
+      'sig-prates-radtke-liver-knee': 'LIVER KNEE',
+      'sig-prates-jdm-kick-elbows': 'JDM TKO',
+      'sig-prates-thai-teep-headkick': 'THAI TEEP',
+      'sig-prates-thai-clinch-slam-elbows': 'MOUNT TKO',
+    };
+    const ROUTE_FILTERS = [
+      { id: 'recommended', label: '추천 공용 (25)' },
+      { id: 'common', label: '공용' },
+      { id: 'muaythai', label: '무에타이' },
+      { id: 'kickboxing', label: '킥복싱' },
+      { id: 'boxing', label: '복싱' },
+      { id: 'wrestling', label: '레슬링' },
+      { id: 'jiujitsu', label: '주짓수' },
+      { id: 'freestyle', label: '프리스타일' },
+      { id: 'finish', label: 'KO·승리' },
+    ];
+    const RECOMMENDED_COMMON_IDS = new Set([
+      'idle-stance', 'one-two', 'short-hook', 'uppercut', 'body-shot',
+      'knee-strike', 'spinning-backfist', 'calf-kick', 'low-kick', 'oblique-kick',
+      'check-hook', 'dutch-combo', 'dempsey-roll', 'wheel-kick', 'comet-heel',
+      'teep', 'body-lock', 'mat-return', 'ground-pound', 'guillotine',
+      'rear-naked-choke', 'triangle-choke', 'armbar', 'ko-head-collapse', 'victory-raise',
+    ]);
+
+    // Strict Strike Whitelist (Zero ghost hits on idle / victory / sprawl / choke / lock / throw / feint / clinch!)
+    const STRIKE_KINDS = new Set([
+      'straight', 'hook', 'upper', 'body', 'backfist', 'pound', 'elbow',
+      'calf', 'low', 'round', 'high', 'front', 'side', 'oblique',
+      'knee', 'jumpKnee', 'spinKick', 'axe', 'leapKick',
+      'slam', 'suplex', 'splash',
+    ]);
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // 4-TIER GAME JUICE CONTROLLER (Strict STRIKE_KINDS Whitelist · ζ=1.0 · Stillness ≥85%)
+    // ═══════════════════════════════════════════════════════════════════════════
+    class FourTierJuiceController {
+      constructor() {
+        this.intensity = 'moderate';
+        this.camScaleMap = { moderate: 1.0, strong: 1.5, off: 0.0 };
+
+        this.recoil = { active: false, t: 0, tau: 0.025, ax: 0, ay: 0 };
+        this.punchZoom = { active: false, t: 0, tau: 0.036, amp: 0 };
+
+        this.trauma = 0;
+        this.traumaDecay = 5.4;
+        this.traumaMaxPx = 4.6;
+        this.traumaPhase = 0;
+        this.t2Cooldown = 0;
+
+        this.hitstopRemaining = 0;
+        this.lastHitstopMs = 0;
+
+        this.vignetteAlpha = 0;
+        this.vignetteGold = false;
+
+        this.callout = { text: '', tier: 't1', t: 0, dur: 0.42 };
+
+        this.particles = [];
+        this.rings = [];
+        this.starbursts = [];
+
+        this.comboCount = 0;
+        this.comboResetTimer = 0;
+        this.lastTier = 'IDLE';
+
+        this.sampleTotal = 0;
+        this.sampleStill = 0;
+        this.lastCam = { dx: 0, dy: 0, zoom: 0 };
+
+        this.actx = null;
+        this.audioUnlocked = false;
+        this.tabHidden = false;
+        this.noiseBuf = null;
+      }
+
+      unlockAudio() {
+        try {
+          if (!this.actx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
+            this.actx = new AC();
+            const len = Math.floor(this.actx.sampleRate * 0.18);
+            const buf = this.actx.createBuffer(1, len, this.actx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+            this.noiseBuf = buf;
+          }
+          if (this.actx.state === 'suspended') this.actx.resume();
+          this.audioUnlocked = this.actx.state === 'running';
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      setTabHidden(hidden) {
+        this.tabHidden = hidden;
+        if (!this.actx) return;
+        try {
+          if (hidden && this.actx.state === 'running') this.actx.suspend();
+          else if (!hidden && this.audioUnlocked && this.actx.state === 'suspended') this.actx.resume();
+        } catch {}
+      }
+
+      setIntensity(mode) {
+        if (!(mode in this.camScaleMap)) return;
+        this.intensity = mode;
+        if (mode === 'off') {
+          this.trauma = 0;
+          this.recoil.active = false;
+          this.punchZoom.active = false;
+        }
+      }
+
+      resetTelemetry() {
+        this.sampleTotal = 0;
+        this.sampleStill = 0;
+      }
+
+      clearEffects() {
+        this.recoil.active = false;
+        this.punchZoom.active = false;
+        this.trauma = 0;
+        this.hitstopRemaining = 0;
+        this.vignetteAlpha = 0;
+        this.callout.t = this.callout.dur;
+        this.particles.length = 0;
+        this.rings.length = 0;
+        this.starbursts.length = 0;
+        this.lastCam = { dx: 0, dy: 0, zoom: 0 };
+      }
+
+      classifyBeat(skill, beat, outcome) {
+        if (!beat) return null;
+        const k = beat.kind || '';
+        const sid = skill?.id || '';
+
+        if (sid === 'ko-head-collapse' || sid === 'tko-body-fold' || sid === 'tko-leg-crawl') {
+          return { tier: 'T0', subtype: 'mat_thud', label: '' };
+        }
+        if (!STRIKE_KINDS.has(k)) {
+          return null;
+        }
+        if (outcome === 'evade') return { tier: 'T0', subtype: 'evade', label: 'EVADE' };
+        if (outcome === 'guard') return { tier: 'T0', subtype: 'guard', label: 'GUARD BLOCK' };
+
+        const beats = skill?.beats || [];
+        const isLastBeat = beats.length > 0 && beats[beats.length - 1].frame === beat.frame;
+        const pwr = beat.power || 2;
+        const isSlam = k === 'slam' || k === 'suplex' || k === 'splash';
+
+        if (pwr >= 4 && (isLastBeat || k === 'high' || k === 'pound' || k === 'axe' || k === 'jumpKnee')) {
+          let label = 'THE NIGHTMARE KO!!';
+          if (sid === 'sig-prates-geoff-neal-spin-elbow') label = 'UFC 319 SPINNING ELBOW KO!!';
+          else if (sid === 'sig-prates-nightmare-left-sniper') label = 'NIGHTMARE 78" SNIPER!!';
+          else if (sid === 'sig-prates-radtke-liver-knee') label = 'THAI CUTTING ELBOW!!';
+          else if (sid === 'sig-prates-jdm-kick-elbows') label = 'DANGER MUAY THAI TKO!!';
+          else if (sid === 'sig-prates-thai-teep-headkick') label = 'SNIPER HEADKICK KO!!';
+          else if (sid === 'sig-prates-thai-clinch-slam-elbows') label = 'FIGHTING NERDS GNP TKO!!';
+          return { tier: 'T3', subtype: (isSlam || k === 'pound' || k === 'axe') ? 'slam' : 'strike', label };
+        }
+        if (sid === 'sig-prates-thai-clinch-slam-elbows' && isSlam) {
+          return { tier: 'T2', subtype: 'slam', label: 'MAT SLAM!!' };
+        }
+        if (sid === 'sig-prates-radtke-liver-knee' && k === 'knee') {
+          return { tier: 'T2', subtype: 'strike', label: 'THAI LIVER KNEE!' };
+        }
+        if (sid === 'sig-prates-jdm-kick-elbows' && k === 'round') {
+          return { tier: 'T2', subtype: 'strike', label: 'DANGER BODY KICK!' };
+        }
+        const isLightOrLegKick = ['low', 'calf', 'oblique', 'front', 'body'].includes(k);
+        if (isLightOrLegKick) {
+          return { tier: 'T1', subtype: 'leg_or_body', label: '' };
+        }
+        const isEarlySetup = (k === 'straight') && !isLastBeat;
+        if (!isEarlySetup && (isSlam || k === 'upper' || k === 'elbow' || k === 'jumpKnee' || k === 'spinKick' || pwr >= 3)) {
+          let label = '';
+          if (k === 'upper') label = 'UPPERCUT!';
+          else if (k === 'elbow') label = 'CUT ELBOW!';
+          return { tier: 'T2', subtype: isSlam ? 'slam' : 'strike', label };
+        }
+        return { tier: 'T1', subtype: 'strike', label: '' };
+      }
+
+      triggerImpact({ skill, beat, outcome, dir = 1, impactPt = [360, 175], playAudio = true, enableHitstop = true }) {
+        const cls = this.classifyBeat(skill, beat, outcome);
+        if (!cls) return null;
+        const camScale = this.camScaleMap[this.intensity] ?? 1.0;
+        const isDown = cls.subtype === 'slam';
+        const dxDir = isDown ? 0.15 * dir : dir;
+        const dyDir = isDown ? 1.0 : (beat?.kind === 'upper' ? -0.65 : (cls.subtype === 'leg_or_body' ? 0.12 : -0.15));
+
+        this.lastTier = cls.tier;
+        if (cls.tier !== 'T0') {
+          this.comboCount = Math.min(8, this.comboCount + 1);
+          this.comboResetTimer = 1.65;
+        }
+
+        const ox = Math.max(40, Math.min(600, Math.round(impactPt[0] * 2)));
+        const oy = Math.max(30, Math.min(295, Math.round(impactPt[1] * 2)));
+
+        if (cls.tier === 'T0') {
+          this.lastHitstopMs = 0;
+          if (cls.subtype === 'mat_thud') {
+            this.spawnParticles(ox, Math.min(282, oy), 8, ['#cbd5e1', '#94a3b8', '#64748b'], 0, -0.45, 0.75);
+            if (playAudio) this.playSynthSfx('mat_thud', 0);
+          } else if (cls.subtype === 'guard') {
+            this.spawnParticles(ox, oy, 6, ['#e0f2fe', '#7dd3fc', '#38bdf8'], dxDir, dyDir, 0.9);
+            this.rings.push({ x: ox, y: oy, r: 4, maxR: 20, color: '#7dd3fc', t: 0, dur: 0.13 });
+            if (playAudio) this.playSynthSfx('guard', 0);
+          } else if (cls.subtype === 'evade') {
+            if (playAudio) this.playSynthSfx('whoosh', 0);
+          }
+          return cls;
+        }
+
+        if (cls.tier === 'T1') {
+          const isLeg = cls.subtype === 'leg_or_body';
+          this.lastHitstopMs = isLeg ? 30 : 36;
+          if (enableHitstop) this.hitstopRemaining = Math.max(this.hitstopRemaining, this.lastHitstopMs / 1000);
+          if (camScale > 0) {
+            this.recoil = { active: true, t: 0, tau: 0.013, ax: dxDir * (isLeg ? 1.5 : 1.9) * camScale, ay: dyDir * (isLeg ? 0.8 : 1.2) * camScale };
+          }
+          this.spawnParticles(ox, oy, isLeg ? 6 : 7, ['#ffffff', '#a7f3d0', '#10b981'], dxDir, dyDir, isLeg ? 0.85 : 1.0);
+          this.starbursts.push({ x: ox, y: oy, r: isLeg ? 10 : 13, t: 0, dur: 0.08, color: '#f8fafc' });
+          if (playAudio) this.playSynthSfx('t1', this.comboCount);
+          return cls;
+        }
+
+        if (cls.tier === 'T2') {
+          this.lastHitstopMs = 65;
+          if (enableHitstop) this.hitstopRemaining = Math.max(this.hitstopRemaining, 0.065);
+          if (camScale > 0) {
+            this.recoil = { active: true, t: 0, tau: 0.016, ax: dxDir * 3.4 * camScale, ay: dyDir * 2.6 * camScale };
+            if (this.t2Cooldown <= 0) {
+              this.trauma = Math.min(1, this.trauma + 0.42);
+              this.traumaDecay = 7.4;
+              this.traumaMaxPx = 4.2 * camScale;
+              this.t2Cooldown = 0.45;
+            }
+          }
+          this.vignetteAlpha = Math.max(this.vignetteAlpha, 0.24);
+          this.vignetteGold = true;
+          if (cls.label) this.callout = { text: cls.label, tier: 't2', t: 0, dur: 0.34 };
+          this.spawnParticles(ox, oy, 14, ['#ffffff', '#fde047', '#34d399', '#10b981'], dxDir, dyDir, 1.45);
+          this.rings.push({ x: ox, y: oy, r: 6, maxR: isDown ? 54 : 38, color: '#34d399', t: 0, dur: 0.18, flat: isDown });
+          this.starbursts.push({ x: ox, y: oy, r: 24, t: 0, dur: 0.11, color: '#ffffff' });
+          if (playAudio) this.playSynthSfx(isDown ? 'slam' : 't2', this.comboCount);
+          if (this.audioUnlocked && navigator.userActivation?.hasBeenActive) {
+            try { navigator.vibrate?.(18); } catch {}
+          }
+          return cls;
+        }
+
+        // T3 Climax Finisher
+        this.lastHitstopMs = 120;
+        if (enableHitstop) this.hitstopRemaining = Math.max(this.hitstopRemaining, 0.120);
+        if (camScale > 0) {
+          this.recoil = { active: true, t: 0, tau: 0.019, ax: dxDir * 4.8 * camScale, ay: dyDir * 3.8 * camScale };
+          this.punchZoom = { active: true, t: 0, tau: 0.020, amp: 0.044 * Math.min(1.3, camScale) };
+          this.trauma = Math.min(1, Math.max(this.trauma, 0.74));
+          this.traumaDecay = 7.0;
+          this.traumaMaxPx = 5.6 * camScale;
+        }
+        this.vignetteAlpha = 0.36;
+        this.vignetteGold = false;
+        if (cls.label) this.callout = { text: cls.label, tier: 't3', t: 0, dur: 0.44 };
+        this.spawnParticles(ox, oy, 22, ['#ffffff', '#fef08a', '#34d399', '#059669'], dxDir, dyDir, 1.85);
+        this.rings.push({ x: ox, y: oy, r: 8, maxR: isDown ? 72 : 52, color: '#ffffff', t: 0, dur: 0.22, flat: isDown });
+        this.rings.push({ x: ox, y: oy, r: 4, maxR: isDown ? 50 : 34, color: '#10b981', t: 0, dur: 0.16, flat: isDown });
+        this.starbursts.push({ x: ox, y: oy, r: 34, t: 0, dur: 0.13, color: '#ffffff' });
+        if (playAudio) this.playSynthSfx(isDown ? 't3_slam' : 't3', this.comboCount);
+        if (this.audioUnlocked && navigator.userActivation?.hasBeenActive) {
+          try { navigator.vibrate?.([22, 16, 36]); } catch {}
+        }
+        return cls;
+      }
+
+      spawnParticles(x, y, count, palette, dxDir, dyDir, speedMult) {
+        const baseAng = Math.atan2(dyDir, dxDir);
+        for (let i = 0; i < count; i++) {
+          const spread = (Math.random() - 0.5) * 2.15;
+          const ang = baseAng + spread;
+          const spd = (85 + Math.random() * 195) * speedMult;
+          this.particles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 35,
+            size: i % 3 === 0 ? 4 : i % 2 === 0 ? 3 : 2,
+            color: palette[i % palette.length],
+            t: 0,
+            dur: 0.16 + Math.random() * 0.16,
+          });
+        }
+      }
+
+      playSynthSfx(kind, combo = 1) {
+        if (this.tabHidden || !this.actx || this.actx.state !== 'running') return;
+        const ctx = this.actx;
+        const t = ctx.currentTime;
+        const pitchMult = (1 + Math.min(5, Math.max(0, combo - 1)) * 0.045) * (0.945 + Math.random() * 0.11);
+
+        const playTone = (f0, f1, dur, gainPeak, type = 'sine', delay = 0) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(Math.max(24, f0 * pitchMult), t + delay);
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + delay + dur);
+          g.gain.setValueAtTime(0.0001, t + delay);
+          g.gain.linearRampToValueAtTime(gainPeak, t + delay + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + delay + dur);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(t + delay);
+          osc.stop(t + delay + dur + 0.01);
+        };
+
+        const playNoise = (freq, q, dur, gainPeak, delay = 0) => {
+          if (!this.noiseBuf) return;
+          const src = ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const flt = ctx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(freq * pitchMult, t + delay);
+          flt.Q.value = q;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(gainPeak, t + delay);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + delay + dur);
+          src.connect(flt).connect(g).connect(ctx.destination);
+          src.start(t + delay);
+          src.stop(t + delay + dur + 0.01);
+        };
+
+        if (kind === 'mat_thud') {
+          playNoise(420, 0.8, 0.10, 0.22);
+          playTone(86, 32, 0.14, 0.26, 'sine');
+        } else if (kind === 'guard') {
+          playNoise(1800, 2.2, 0.06, 0.22);
+          playTone(280, 110, 0.065, 0.16, 'triangle');
+        } else if (kind === 'whoosh') {
+          playNoise(920, 1.4, 0.09, 0.12);
+        } else if (kind === 't1') {
+          playNoise(2200, 1.2, 0.055, 0.24);
+          playTone(170, 54, 0.08, 0.25, 'sine');
+        } else if (kind === 't2') {
+          playNoise(2600, 1.0, 0.08, 0.35);
+          playTone(145, 38, 0.13, 0.36, 'sine');
+          playTone(410, 150, 0.07, 0.15, 'triangle', 0.005);
+        } else if (kind === 'slam') {
+          playNoise(760, 0.9, 0.13, 0.38);
+          playTone(114, 26, 0.22, 0.46, 'sine');
+          playTone(66, 22, 0.18, 0.30, 'triangle', 0.025);
+        } else if (kind === 't3') {
+          playNoise(3400, 0.9, 0.11, 0.44);
+          playTone(160, 24, 0.24, 0.48, 'sine');
+          playTone(520, 210, 0.14, 0.16, 'sawtooth', 0.006);
+          playTone(980, 480, 0.19, 0.11, 'triangle', 0.014);
+        } else if (kind === 't3_slam') {
+          playNoise(1400, 0.8, 0.15, 0.46);
+          playTone(138, 22, 0.28, 0.52, 'sine');
+          playTone(72, 20, 0.22, 0.34, 'triangle', 0.03);
+          playTone(840, 420, 0.20, 0.10, 'triangle', 0.018);
+        }
+      }
+
+      step(dt, recordTelemetry = true) {
+        if (this.t2Cooldown > 0) this.t2Cooldown = Math.max(0, this.t2Cooldown - dt);
+        if (this.comboResetTimer > 0) {
+          this.comboResetTimer = Math.max(0, this.comboResetTimer - dt);
+          if (this.comboResetTimer === 0) this.comboCount = 0;
+        }
+        if (this.hitstopRemaining > 0) {
+          this.hitstopRemaining = Math.max(0, this.hitstopRemaining - dt);
+        }
+
+        let dx = 0, dy = 0, zoom = 0;
+        if (this.recoil.active) {
+          this.recoil.t += dt;
+          const u = this.recoil.t / this.recoil.tau;
+          const env = u * Math.exp(1 - u);
+          if (u > 5.5) this.recoil.active = false;
+          else { dx += this.recoil.ax * env; dy += this.recoil.ay * env; }
+        }
+        if (this.punchZoom.active) {
+          this.punchZoom.t += dt;
+          const u = this.punchZoom.t / this.punchZoom.tau;
+          const env = u * Math.exp(1 - u);
+          if (u > 5.5) this.punchZoom.active = false;
+          else zoom += this.punchZoom.amp * env;
+        }
+        if (this.trauma > 0.001) {
+          this.trauma = Math.max(0, this.trauma - this.traumaDecay * dt);
+          this.traumaPhase += dt;
+          const sq = this.trauma * this.trauma;
+          const amp = this.traumaMaxPx * sq;
+          dx += amp * (Math.sin(this.traumaPhase * 69.1) * 0.65 + Math.cos(this.traumaPhase * 106.8) * 0.35);
+          dy += amp * (Math.cos(this.traumaPhase * 56.5) * 0.65 + Math.sin(this.traumaPhase * 94.2) * 0.35);
+        }
+
+        if (Math.hypot(dx, dy) < 0.22) { dx = 0; dy = 0; }
+        if (zoom < 0.0025) zoom = 0;
+        this.lastCam = { dx, dy, zoom };
+
+        if (recordTelemetry) {
+          this.sampleTotal++;
+          if (dx === 0 && dy === 0 && zoom === 0) this.sampleStill++;
+        }
+
+        if (this.vignetteAlpha > 0) this.vignetteAlpha = Math.max(0, this.vignetteAlpha - dt * 1.65);
+        if (this.callout.t < this.callout.dur) this.callout.t = Math.min(this.callout.dur, this.callout.t + dt);
+
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.t += dt;
+          if (p.t >= p.dur) { this.particles.splice(i, 1); continue; }
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 420 * dt;
+          p.vx *= Math.pow(0.25, dt);
+        }
+        for (let i = this.rings.length - 1; i >= 0; i--) {
+          this.rings[i].t += dt;
+          if (this.rings[i].t >= this.rings[i].dur) this.rings.splice(i, 1);
+        }
+        for (let i = this.starbursts.length - 1; i >= 0; i--) {
+          this.starbursts[i].t += dt;
+          if (this.starbursts[i].t >= this.starbursts[i].dur) this.starbursts.splice(i, 1);
+        }
+
+        return this.lastCam;
+      }
+
+      stillnessPct() {
+        if (this.sampleTotal === 0) return 100.0;
+        return (this.sampleStill / this.sampleTotal) * 100;
+      }
+
+      drawOverlay(cv) {
+        const ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        ctx.imageSmoothingEnabled = false;
+
+        for (const r of this.rings) {
+          const u = r.t / r.dur;
+          const rad = r.r + (r.maxR - r.r) * (1 - (1 - u) ** 2.4);
+          ctx.save();
+          ctx.globalAlpha = (1 - u) * 0.85;
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = u < 0.35 ? 2 : 1;
+          ctx.beginPath();
+          ctx.ellipse(Math.round(r.x), Math.round(r.y), Math.round(rad), Math.round(r.flat ? rad * 0.30 : rad * 0.72), 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        for (const sb of this.starbursts) {
+          const u = sb.t / sb.dur;
+          const len = Math.round(sb.r * (1 - u * 0.45));
+          const w = u < 0.45 ? 3 : 2;
+          ctx.save();
+          ctx.globalAlpha = 1 - u;
+          ctx.fillStyle = sb.color;
+          ctx.fillRect(Math.round(sb.x - len), Math.round(sb.y - w / 2), len * 2, w);
+          ctx.fillRect(Math.round(sb.x - w / 2), Math.round(sb.y - len * 0.82), w, Math.round(len * 1.64));
+          ctx.restore();
+        }
+        for (const p of this.particles) {
+          const u = p.t / p.dur;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - u * u);
+          ctx.fillStyle = p.color;
+          const sz = Math.max(1, Math.round(p.size * (1 - u * 0.45)));
+          ctx.fillRect(Math.round(p.x), Math.round(p.y), sz, sz);
+          ctx.restore();
+        }
+      }
+    }
+
+    const juice = new FourTierJuiceController();
+
+    const state = {
+      viewMode: 'single',
+      fighterA: 'carlos_prates',
+      fighterB: 'dummy',
+      skillId: 'sig-prates-geoff-neal-spin-elbow',
+      frame: 0,
+      playing: true,
+      speed: 1,
+      fx: true,
+      audio: true,
+      outcome: 'yield',
+      lead: 0,
+      stage: 'octagon',
+      expr: 'auto',
+      koPreset: 'KO_01_BROKEN_SPRING_SUPINE',
+      routeFilter: 'recommended',
+      query: '',
+      seqPlan: null,
+      lastTs: 0,
+      lastTriggeredBeatKey: '',
+    };
+
+    const canvas = el('stageCanvas');
+    const fxOverlay = el('stageFxOverlay');
+    const syncOff = el('syncCanvasOff');
+    const syncOn = el('syncCanvasOn');
+    const syncFxOverlay = el('syncFxOverlay');
+    const singleCamRig = el('singleCamRig');
+    const syncCamRigOn = el('syncCamRigOn');
+    const singleVignette = el('singleVignette');
+    const syncVignette = el('syncVignette');
+    const juiceCallout = el('juiceCallout');
+
+    function handleFirstGesture() {
+      if (juice.unlockAudio()) {
+        engine.unlockAudio?.();
+        el('chipAudioHint').textContent = state.audio ? '타격음 활성 · 콤보 피치 변조 ON' : '타격음 음소거';
+      }
+    }
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true });
+    document.addEventListener('visibilitychange', () => juice.setTabHidden(document.hidden));
+
+    function syncFighters() {
+      const { fighterA, fighterB } = engine.setFighters(state.fighterA, state.fighterB, {
+        expressionMode: state.expr,
+      });
+      el('lblFighterA').textContent = fighterA.nameKo;
+      el('lblSpecA').textContent = fighterA.tag;
+      el('lblFighterB').textContent = fighterB.nameKo;
+      el('lblSpecB').textContent = fighterB.tag;
+    }
+
+    function buildSequence() {
+      state.seqPlan = engine.compileSequencePlan(PRESET_SEQUENCES.prates_vs_dummy_full.steps);
+    }
+
+    function currentMaxFrame() {
+      if (state.viewMode === 'sequence' && state.seqPlan) return Math.max(0, state.seqPlan.totalFrames - 1);
+      const sk = engine.getSkillById(state.skillId);
+      return Math.max(0, (sk?.count || 60) - 1);
+    }
+
+    function syncScrubberBounds() {
+      const max = currentMaxFrame();
+      el('scrubber').min = 0;
+      el('scrubber').max = max;
+      if (state.frame > max) state.frame = 0;
+      el('scrubber').value = Math.round(state.frame);
+    }
+
+    function renderBeatChips() {
+      const wrap = el('beatStrip');
+      wrap.innerHTML = '';
+      if (state.viewMode === 'sequence' && state.seqPlan) {
+        for (const seg of state.seqPlan.segments) {
+          if (seg.kind !== 'skill') continue;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'beat-chip peak';
+          btn.textContent = `F${seg.startFrame} · ${seg.step.titleKo}`;
+          btn.addEventListener('click', () => {
+            state.frame = seg.startFrame;
+            juice.clearEffects();
+            renderFrame();
+          });
+          wrap.appendChild(btn);
+        }
+        return;
+      }
+      const sk = engine.getSkillById(state.skillId);
+      for (const [pf, lbl] of (sk.poses || [])) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'beat-chip' + (lbl.includes('★') ? ' peak' : '');
+        btn.textContent = `F${pf} · ${lbl}`;
+        btn.addEventListener('click', () => {
+          state.frame = pf;
+          state.playing = false;
+          el('btnPlay').textContent = '재생';
+          juice.clearEffects();
+          renderFrame({ triggerStaticImpact: true });
+        });
+        wrap.appendChild(btn);
+      }
+    }
+
+    function estimateImpactPoint(poses, lead, beat) {
+      if (!poses || poses.length < 2) return [160, 88];
+      const def = poses[1 - lead] || poses[1];
+      if (!def) return [160, 88];
+      const k = beat?.kind || '';
+      const mixPt = (a, b, t) => (a && b) ? [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] : null;
+      if (k === 'calf') {
+        const pt = mixPt(def.knees?.[0], def.ankles?.[0], 0.55);
+        if (pt) return pt;
+      }
+      if (k === 'low' || k === 'oblique') {
+        const pt = mixPt(def.roots?.[0], def.knees?.[0], 0.68);
+        if (pt) return pt;
+      }
+      if (k === 'body' || k === 'front' || k === 'round' || k === 'side' || k === 'knee') {
+        const pt = mixPt(def.shoulders?.[0], def.hip, 0.55);
+        if (pt) return pt;
+      }
+      if (k === 'slam' || k === 'suplex' || k === 'splash') {
+        return [def.hip?.[0] ?? 160, 136];
+      }
+      const hx = def.head?.[0] ?? def.hip?.[0] ?? 160;
+      const hy = def.head?.[1] ?? def.hip?.[1] ?? 88;
+      return [hx, hy + 4];
+    }
+
+    function applyJuiceVisuals() {
+      const juiceActive = state.fx || state.viewMode === 'sync';
+      const cam = juiceActive ? juice.lastCam : { dx: 0, dy: 0, zoom: 0 };
+      const tf = `translate3d(${cam.dx.toFixed(2)}px, ${cam.dy.toFixed(2)}px, 0) scale(${(1 + cam.zoom).toFixed(4)})`;
+
+      if (state.viewMode === 'sync') {
+        syncCamRigOn.style.transform = tf;
+        singleCamRig.style.transform = '';
+        juice.drawOverlay(syncFxOverlay);
+        syncVignette.style.opacity = juice.vignetteAlpha.toFixed(3);
+        syncVignette.classList.toggle('gold', juice.vignetteGold);
+        singleVignette.style.opacity = '0';
+      } else {
+        singleCamRig.style.transform = state.fx ? tf : '';
+        syncCamRigOn.style.transform = '';
+        if (state.fx) {
+          juice.drawOverlay(fxOverlay);
+          singleVignette.style.opacity = juice.vignetteAlpha.toFixed(3);
+          singleVignette.classList.toggle('gold', juice.vignetteGold);
+        } else {
+          fxOverlay.getContext('2d').clearRect(0, 0, fxOverlay.width, fxOverlay.height);
+          singleVignette.style.opacity = '0';
+        }
+      }
+
+      if (state.fx && state.viewMode !== 'sync' && juice.callout.text && juice.callout.t < juice.callout.dur) {
+        const u = juice.callout.t / juice.callout.dur;
+        const s = 1 - 0.18 * Math.exp(-u * 14);
+        const alpha = u < 0.72 ? 1 : Math.max(0, 1 - (u - 0.72) / 0.28);
+        juiceCallout.textContent = juice.callout.text;
+        juiceCallout.className = `juice-callout ${juice.callout.tier}`;
+        juiceCallout.style.opacity = alpha.toFixed(3);
+        juiceCallout.style.transform = `translateX(-50%) scale(${s.toFixed(3)})`;
+      } else {
+        juiceCallout.style.opacity = '0';
+      }
+
+      const tierEl = el('chipTier');
+      const tCode = juice.lastTier;
+      const tierLabelMap = {
+        IDLE: '티어: 대기',
+        T0: 'T0 · 가드/회피/착지 (0px)',
+        T1: 'T1 · 임계감쇠 단발 반동',
+        T2: 'T2 · 중강타 Trauma²',
+        T3: 'T3 · 나이트메어 필살 클라이맥스!',
+      };
+      tierEl.textContent = tierLabelMap[tCode] || '티어: 대기';
+      tierEl.className = 'j-chip ' + (tCode === 'T3' ? 't3' : tCode === 'T2' ? 't2' : tCode === 'T1' ? 't1' : 't0');
+
+      el('chipHitstop').textContent = `히트스톱: ${juice.hitstopRemaining > 0 ? Math.round(juice.hitstopRemaining * 1000) : juice.lastHitstopMs}ms`;
+      const pct = juice.stillnessPct();
+      const stillEl = el('chipStillness');
+      stillEl.textContent = `카메라 정지율: ${pct.toFixed(1)}% (기준 ≥85%)`;
+      stillEl.className = 'j-chip ' + (pct >= 85 ? 'ok' : 't2');
+    }
+
+    function renderFrame({ triggerStaticImpact = false } = {}) {
+      const f = Math.round(state.frame);
+      const max = currentMaxFrame();
+      el('scrubber').value = f;
+      el('frameReadout').textContent = `F${f} / ${max}`;
+
+      const isKoSkill = state.viewMode !== 'sequence' && (state.skillId === 'ko-head-collapse' || state.skillId === 'victory-raise');
+      const koWrap = el('koPresetWrap');
+      if (koWrap) koWrap.hidden = !isKoSkill;
+
+      const stanceDesc = '185cm 85kg · 78" 스나이퍼 리치 · 화이트-블랙-에메랄드 베넘 쇼츠 · 가슴 "Muay Thai" / 정강이 "DANGER" 문신 — 태국 무에타이 100전 출신의 느긋하고 치명적인 55fps 직립 롱가드 스탠스.';
+      let info;
+      if (state.viewMode === 'sequence' && state.seqPlan) {
+        info = engine.renderSequenceFrame(canvas, state.seqPlan, f, { fx: state.fx, stage: state.stage, koPreset: state.koPreset });
+        el('lblSkillTitle').textContent = info.stepTitle || '카를로스 프라치스 풀 콤보 시퀀스';
+        el('lblBeatPhase').textContent = `시퀀스 F${f} / ${max} · ${info.beatLabel || ''}`;
+        el('skillDesc').textContent = '나이트메어 롱가드 대치 → UFC 319 제프 닐 버저비터 360° 스피닝 백엘보 → 78" 나이트메어 저격 콤보 → 라트케 리버 니·엘보 → UFC 퍼스 JDM DANGER 카프·바디킥·엘보 → 태국 리드 팁·하이킥 → 풀마운트 TKO 6종 완주';
+      } else if (state.viewMode === 'sync') {
+        info = engine.renderSkillFrame(syncOff, state.skillId, f, {
+          lead: state.lead, outcome: state.outcome, fx: false, stage: state.stage, koPreset: state.koPreset,
+        });
+        engine.renderSkillFrame(syncOn, state.skillId, f, {
+          lead: state.lead, outcome: state.outcome, fx: true, stage: state.stage, koPreset: state.koPreset,
+        });
+        const sk = engine.getSkillById(state.skillId);
+        el('lblSkillTitle').textContent = state.skillId === 'idle-stance' ? '[프라치스] 시그니처 자세 · 185cm 78" 나이트메어 무에타이 롱가드 스탠스' : sk.ko;
+        el('lblBeatPhase').textContent = `F${f} / ${max} · ${info.beatLabel || ''} · ${state.outcome.toUpperCase()}`;
+        el('skillDesc').textContent = state.skillId === 'idle-stance' ? stanceDesc : (sk.description || '');
+      } else {
+        info = engine.renderSkillFrame(canvas, state.skillId, f, {
+          lead: state.lead, outcome: state.outcome, fx: state.fx, stage: state.stage, koPreset: state.koPreset,
+        });
+        const sk = engine.getSkillById(state.skillId);
+        el('lblSkillTitle').textContent = state.skillId === 'idle-stance' ? '[프라치스] 시그니처 자세 · 185cm 78" 나이트메어 무에타이 롱가드 스탠스' : sk.ko;
+        el('lblBeatPhase').textContent = `F${f} / ${max} · ${info.beatLabel || ''} · ${state.outcome.toUpperCase()}`;
+        el('skillDesc').textContent = state.skillId === 'idle-stance' ? stanceDesc : (sk.description || '');
+      }
+
+      const activeSkill = info?.skill || engine.getSkillById(state.skillId);
+      const localF = info?.frame ?? f;
+      const hitBeat = (activeSkill?.beats || []).find((bt) => bt.frame === localF);
+      const isRealStrikeImpact = Boolean(
+        hitBeat && activeSkill?.id !== 'ko-head-collapse' && STRIKE_KINDS.has(hitBeat.kind)
+      );
+
+      const pill = el('stagePill');
+      pill.textContent = `F${String(f).padStart(2, '0')} / ${max}${isRealStrikeImpact ? ' · ★ IMPACT' : ''}`;
+      pill.classList.toggle('hit', isRealStrikeImpact);
+
+      const fxTag = el('stageFxTag');
+      if (state.fx) {
+        const vibLbl = juice.intensity === 'off' ? '카메라 0px' : juice.intensity === 'strong' ? '진동 강함' : '진동 절제';
+        fxTag.textContent = `쥬스+FX ON (${vibLbl})`;
+        fxTag.classList.add('on');
+      } else {
+        fxTag.textContent = '원화 FX OFF';
+        fxTag.classList.remove('on');
+      }
+
+      const juiceEnabled = state.fx || state.viewMode === 'sync';
+      if (hitBeat && juiceEnabled && (state.playing || triggerStaticImpact)) {
+        const beatKey = `${state.viewMode}:${activeSkill.id}:${localF}:${state.outcome}:${state.lead}`;
+        if (beatKey !== state.lastTriggeredBeatKey || triggerStaticImpact) {
+          state.lastTriggeredBeatKey = beatKey;
+          const poses = engine.getLastDrawnPoses();
+          const pt = estimateImpactPoint(poses, state.lead, hitBeat);
+          const dir = state.lead === 0 ? 1 : -1;
+          const activeOutcome = state.viewMode === 'sequence' ? 'yield' : state.outcome;
+          juice.triggerImpact({
+            skill: activeSkill,
+            beat: hitBeat,
+            outcome: activeOutcome,
+            dir,
+            impactPt: pt,
+            playAudio: state.audio && state.playing,
+            enableHitstop: state.playing && state.speed >= 0.5,
+          });
+          if (state.audio && state.playing && isRealStrikeImpact) {
+            engine.playFrameSound?.(activeSkill.id, localF);
+          }
+        }
+      } else if (!hitBeat && state.playing) {
+        state.lastTriggeredBeatKey = '';
+      }
+
+      applyJuiceVisuals();
+      return info;
+    }
+
+    function renderSigList() {
+      const box = el('sigList');
+      box.innerHTML = '';
+
+      const stanceBtn = document.createElement('button');
+      stanceBtn.type = 'button';
+      stanceBtn.className = 'sig-card stance' + (state.viewMode !== 'sequence' && state.skillId === 'idle-stance' ? ' active' : '');
+      stanceBtn.innerHTML = `
+        <div class="sig-top">
+          <span class="sig-title"><span class="sig-tag silver">STANCE</span>나이트메어 무에타이 롱가드 스탠스 (55fps)</span>
+          <span class="sig-meta">72F</span>
+        </div>
+        <div class="sig-sub">185cm 85kg · 78" 리치 · 화이트-에메랄드 쇼츠 · 가슴 Muay Thai · 정강이 DANGER</div>
+      `;
+      stanceBtn.addEventListener('click', () => {
+        if (state.viewMode === 'sequence') setViewMode('single');
+        state.skillId = 'idle-stance';
+        state.frame = 0;
+        juice.clearEffects();
+        juice.resetTelemetry();
+        syncScrubberBounds();
+        renderBeatChips();
+        renderSigList();
+        renderCommonList();
+        renderFrame();
+      });
+      box.appendChild(stanceBtn);
+
+      for (const sid of PRATES_SIG_IDS) {
+        const sk = engine.getSkillById(sid);
+        if (!sk) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sig-card' + (state.viewMode !== 'sequence' && state.skillId === sid ? ' active' : '');
+        const beatKinds = (sk.beats || []).map((b) => `${b.kind}@${b.frame}`).join(' → ');
+        const tag = PRATES_BADGE_MAP[sid] ? `<span class="sig-tag">${PRATES_BADGE_MAP[sid]}</span>` : '';
+        btn.innerHTML = `
+          <div class="sig-top">
+            <span class="sig-title">${tag}${sk.ko.replace('[프라치스] ', '')}</span>
+            <span class="sig-meta">${sk.count}F</span>
+          </div>
+          <div class="sig-sub">${beatKinds}</div>
+        `;
+        btn.addEventListener('click', () => {
+          if (state.viewMode === 'sequence') setViewMode('single');
+          state.skillId = sid;
+          state.frame = 0;
+          juice.clearEffects();
+          juice.resetTelemetry();
+          syncScrubberBounds();
+          renderBeatChips();
+          renderSigList();
+          renderCommonList();
+          renderFrame();
+        });
+        box.appendChild(btn);
+      }
+    }
+
+    function renderRouteFilters() {
+      const box = el('routeFilters');
+      box.innerHTML = '';
+      for (const r of ROUTE_FILTERS) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pill-btn' + (state.routeFilter === r.id ? ' active' : '');
+        btn.textContent = r.label;
+        btn.addEventListener('click', () => {
+          state.routeFilter = r.id;
+          renderRouteFilters();
+          renderCommonList();
+        });
+        box.appendChild(btn);
+      }
+    }
+
+    function renderCommonList() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = allSkills.filter((sk) => {
+        if (sk.base === 'signature') return false;
+        if (q) {
+          return sk.ko.toLowerCase().includes(q) || sk.id.toLowerCase().includes(q) || (sk.baseNameKo || '').toLowerCase().includes(q);
+        }
+        if (state.routeFilter === 'recommended') return RECOMMENDED_COMMON_IDS.has(sk.id);
+        return sk.base === state.routeFilter;
+      });
+      el('commonCountTag').textContent = `${filtered.length}종`;
+      const box = el('commonList');
+      box.innerHTML = '';
+      for (const sk of filtered) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sk-row' + (state.viewMode !== 'sequence' && state.skillId === sk.id ? ' active' : '');
+        btn.innerHTML = `
+          <span class="sk-name">${sk.ko}</span>
+          <span class="sk-tag">${sk.baseNameKo} · ${sk.count}F</span>
+        `;
+        btn.addEventListener('click', () => {
+          if (state.viewMode === 'sequence') setViewMode('single');
+          state.skillId = sk.id;
+          state.frame = 0;
+          juice.clearEffects();
+          juice.resetTelemetry();
+          syncScrubberBounds();
+          renderBeatChips();
+          renderSigList();
+          renderCommonList();
+          renderFrame();
+        });
+        box.appendChild(btn);
+      }
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      el('btnModeSingle').classList.toggle('active', mode === 'single');
+      el('btnModeSync').classList.toggle('active', mode === 'sync');
+      el('btnModeSeq').classList.toggle('active', mode === 'sequence');
+      el('singleStageWrap').hidden = (mode === 'sync');
+      el('syncStageWrap').hidden = (mode !== 'sync');
+      if (mode === 'sequence' && !state.seqPlan) buildSequence();
+      state.frame = 0;
+      juice.clearEffects();
+      juice.resetTelemetry();
+      syncScrubberBounds();
+      renderBeatChips();
+      renderSigList();
+      renderCommonList();
+      renderFrame();
+    }
+
+    el('btnModeSingle').addEventListener('click', () => setViewMode('single'));
+    el('btnModeSync').addEventListener('click', () => setViewMode('sync'));
+    el('btnModeSeq').addEventListener('click', () => setViewMode('sequence'));
+
+    el('btnPlay').addEventListener('click', () => {
+      state.playing = !state.playing;
+      el('btnPlay').textContent = state.playing ? '일시정지' : '재생';
+    });
+    el('btnPrev').addEventListener('click', () => {
+      state.playing = false;
+      el('btnPlay').textContent = '재생';
+      const max = currentMaxFrame();
+      state.frame = state.frame <= 0 ? max : Math.round(state.frame) - 1;
+      juice.clearEffects();
+      renderFrame({ triggerStaticImpact: true });
+    });
+    el('btnNext').addEventListener('click', () => {
+      state.playing = false;
+      el('btnPlay').textContent = '재생';
+      const max = currentMaxFrame();
+      state.frame = state.frame >= max ? 0 : Math.round(state.frame) + 1;
+      juice.clearEffects();
+      renderFrame({ triggerStaticImpact: true });
+    });
+    el('btnImpact').addEventListener('click', () => {
+      state.playing = false;
+      el('btnPlay').textContent = '재생';
+      if (state.viewMode === 'sequence') return;
+      const sk = engine.getSkillById(state.skillId);
+      const beats = (sk.beats || []).filter((b) => STRIKE_KINDS.has(b.kind));
+      const cur = Math.round(state.frame);
+      const next = beats.find((b) => b.frame > cur) || beats[0];
+      state.frame = next ? next.frame : (sk.hit || 0);
+      juice.clearEffects();
+      renderFrame({ triggerStaticImpact: true });
+    });
+    el('scrubber').addEventListener('input', (e) => {
+      state.playing = false;
+      el('btnPlay').textContent = '재생';
+      state.frame = Number(e.target.value);
+      juice.clearEffects();
+      renderFrame({ triggerStaticImpact: true });
+    });
+
+    document.querySelectorAll('.spd-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.speed = Number(b.dataset.speed);
+        document.querySelectorAll('.spd-btn').forEach((x) => x.classList.toggle('active', x === b));
+      });
+    });
+
+    document.querySelectorAll('.vib-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        const mode = b.dataset.vib;
+        juice.setIntensity(mode);
+        juice.resetTelemetry();
+        document.querySelectorAll('.vib-btn').forEach((x) => {
+          x.classList.remove('active-green', 'active-emerald', 'active');
+          if (x === b) {
+            x.classList.add(mode === 'moderate' ? 'active-green' : mode === 'strong' ? 'active-emerald' : 'active');
+          }
+        });
+        renderFrame();
+      });
+    });
+
+    document.querySelectorAll('.out-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.outcome = b.dataset.out;
+        document.querySelectorAll('.out-btn').forEach((x) => x.classList.toggle('active-gold', x === b));
+        juice.clearEffects();
+        renderFrame();
+      });
+    });
+    document.querySelectorAll('.lead-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        state.lead = Number(b.dataset.lead);
+        document.querySelectorAll('.lead-btn').forEach((x) => x.classList.toggle('active', x === b));
+        juice.clearEffects();
+        renderFrame();
+      });
+    });
+
+    el('btnFx').addEventListener('click', () => {
+      state.fx = !state.fx;
+      el('btnFx').textContent = state.fx ? '4티어 쥬스+FX 켜짐' : '원화 검수 (FX 꺼짐)';
+      el('btnFx').classList.toggle('active-emerald', state.fx);
+      el('btnFx').classList.toggle('active-green', !state.fx);
+      if (!state.fx) juice.clearEffects();
+      renderFrame();
+    });
+    el('btnAudio').addEventListener('click', () => {
+      state.audio = !state.audio;
+      if (state.audio) {
+        juice.unlockAudio();
+        engine.unlockAudio?.();
+      }
+      el('btnAudio').textContent = state.audio ? '타격음 켜짐' : '타격음 꺼짐';
+      el('btnAudio').classList.toggle('active', state.audio);
+      el('chipAudioHint').textContent = state.audio ? '타격음 활성 · 콤보 피치 변조 ON' : '타격음 음소거';
+    });
+    el('selStage').addEventListener('change', (e) => {
+      state.stage = e.target.value;
+      renderFrame();
+    });
+    el('selTarget').addEventListener('change', (e) => {
+      state.fighterB = e.target.value;
+      syncFighters();
+      renderFrame();
+    });
+    el('selExpr').addEventListener('change', (e) => {
+      state.expr = e.target.value;
+      syncFighters();
+      renderFrame();
+    });
+    el('selKoPreset')?.addEventListener('change', (e) => {
+      state.koPreset = e.target.value;
+      renderFrame();
+    });
+    el('searchInput').addEventListener('input', (e) => {
+      state.query = e.target.value;
+      renderCommonList();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.code === 'Space') { e.preventDefault(); el('btnPlay').click(); }
+      else if (e.code === 'ArrowLeft') { e.preventDefault(); el('btnPrev').click(); }
+      else if (e.code === 'ArrowRight') { e.preventDefault(); el('btnNext').click(); }
+      else if (e.key.toLowerCase() === 'i') { el('btnImpact').click(); }
+    });
+
+    function tick(ts) {
+      if (!state.lastTs) state.lastTs = ts;
+      const dt = Math.min(0.05, Math.max(0.001, (ts - state.lastTs) / 1000));
+      state.lastTs = ts;
+
+      const juiceActive = state.fx || state.viewMode === 'sync';
+      if (juiceActive) {
+        juice.step(dt, state.playing);
+      }
+
+      if (state.playing) {
+        if (!juiceActive || juice.hitstopRemaining <= 0) {
+          const max = currentMaxFrame();
+          state.frame += dt * 60 * state.speed;
+          if (state.frame > max) {
+            state.frame = 0;
+            state.lastTriggeredBeatKey = '';
+          }
+          renderFrame();
+        } else {
+          applyJuiceVisuals();
+        }
+      } else if (juiceActive && (juice.particles.length > 0 || juice.rings.length > 0 || juice.vignetteAlpha > 0 || juice.recoil.active)) {
+        applyJuiceVisuals();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // QA Automation Hook
+    window.__PRATES_SHOWCASE = {
+      ready: true,
+      state,
+      juice,
+      setViewMode,
+      setVibration(mode) {
+        const btn = document.querySelector(`.vib-btn[data-vib="${mode}"]`);
+        if (btn) btn.click();
+      },
+      selectSkill(sid, fr = 0, opts = {}) {
+        if (opts.viewMode) setViewMode(opts.viewMode);
+        state.playing = Boolean(opts.playing);
+        el('btnPlay').textContent = state.playing ? '일시정지' : '재생';
+        state.skillId = sid;
+        state.frame = fr;
+        if (opts.fx != null) {
+          state.fx = Boolean(opts.fx);
+          el('btnFx').textContent = state.fx ? '4티어 쥬스+FX 켜짐' : '원화 검수 (FX 꺼짐)';
+          el('btnFx').classList.toggle('active-emerald', state.fx);
+          el('btnFx').classList.toggle('active-green', !state.fx);
+        }
+        if (opts.outcome) state.outcome = opts.outcome;
+        if (opts.koPreset) { state.koPreset = opts.koPreset; if (el('selKoPreset')) el('selKoPreset').value = opts.koPreset; }
+        if (opts.stage) { state.stage = opts.stage; el('selStage').value = opts.stage; }
+        if (opts.target) { state.fighterB = opts.target; el('selTarget').value = opts.target; syncFighters(); }
+        juice.clearEffects();
+        if (opts.resetTelemetry) juice.resetTelemetry();
+        syncScrubberBounds();
+        renderBeatChips();
+        renderSigList();
+        renderCommonList();
+        const info = renderFrame({ triggerStaticImpact: Boolean(opts.triggerImpact) });
+        if (opts.triggerImpact) {
+          juice.step(0.018, false);
+          applyJuiceVisuals();
+        }
+        return info;
+      },
+      measureStillness() {
+        return {
+          intensity: juice.intensity,
+          stillnessPct: Number(juice.stillnessPct().toFixed(2)),
+          sampleTotal: juice.sampleTotal,
+          sampleStill: juice.sampleStill,
+          lastTier: juice.lastTier,
+          lastHitstopMs: juice.lastHitstopMs,
+        };
+      },
+    };
+
+    // Init
+    syncFighters();
+    buildSequence();
+    syncScrubberBounds();
+    renderBeatChips();
+    renderSigList();
+    renderRouteFilters();
+    renderCommonList();
+    renderFrame();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

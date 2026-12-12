@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151d">
+<link rel="icon" href="data:,">
+<link rel="preload" as="fetch" href="../art/rush-rig.json" crossorigin="anonymous">
+<title>격투 모션 10종 · 대련실</title>
+<link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<header><a href="../../all_characters_showcase.html">← 전체 쇼케이스</a><b>대련실 <i>/</i> 01</b><span>60 FPS</span></header>
+<main>
+<section>
+<div class="sub"><span id="group">MOTION STUDIES</span><span id="count"></span></div>
+<h1 id="name">격투 모션 10종</h1>
+<p id="note">관절 데이터를 불러오는 중입니다.</p>
+<button id="retry" hidden type="button">다시 불러오기</button>
+<div class="screen"><canvas width="1440" height="720" id="stage" aria-label="청록색과 주황색 로봇의 격투 모션"></canvas><span id="phase"></span></div>
+<div class="transport">
+ <div class="bar"><input aria-label="프레임" type="range" min="0" max="100" value="0" id="seek"><div id="stops"></div></div>
+ <div class="row">
+ <button id="play" aria-label="재생 또는 정지">재생</button>
+ <button id="prev" aria-label="이전 프레임">−1</button>
+ <button id="next" aria-label="다음 프레임">+1</button>
+ <button id="peak">강조 프레임</button>
+ <output id="time"></output>
+ <select id="rate" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option></select>
+ </div>
+ <div class="row options">
+ <button id="auto" aria-pressed="true">이어보기</button>
+ <button id="fx" aria-pressed="true">화면 효과</button>
+ <button id="audio" aria-pressed="false">효과음</button>
+ <button id="share">링크 복사</button>
+ </div>
+</div>
+</section>
+<aside><h2>행동 패턴 <span>10</span></h2><nav id="choices" aria-label="행동 패턴 선택"></nav><a id="switchSet" href="?set=exchanges">로봇 대치 5종 ↗</a></aside>
+</main>
+<footer>공용 격투 모션 연구 · 오리지널 로봇 2기 &nbsp; / &nbsp; <span>Space 재생 · ← → 한 프레임 · ↑ ↓ 동작 전환</span></footer>
+<script>
+  var retryButton=document.getElementById('retry');
+  retryButton.onclick=function(){
+    var url=new URL(location.href);
+    url.searchParams.set('refresh',Date.now());
+    location.replace(url.href);
+  };
+  setTimeout(function(){if(!window.kineticLab)retryButton.hidden=false;},8000);
+</script>
+<script>
+  import('./room.js?v=20261212_181123_codex').catch(()=>import('./room.js?retry='+Date.now())).catch(error=>{
+    document.getElementById('note').textContent='재생 프로그램을 열지 못했어요.';
+    retryButton.hidden=false;
+    console.error(error);
+  });
+</script></body></html>

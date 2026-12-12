@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <link rel="icon" href="data:," />
+  <title>UFC 336 프라치스 vs 모랄레스 · 실전 예상 전투 5선 쇼케이스 (4티어 쥬스 표준)</title>
+  <style>
+    :root {
+      --bg: #080a12;
+      --panel: #101322;
+      --panel-2: #171c30;
+      --line: rgba(148, 163, 184, 0.22);
+      --line-hi: rgba(250, 204, 21, 0.48);
+      --emerald: #10b981;
+      --emerald-hi: #34d399;
+      --purple: #8b5cf6;
+      --purple-hi: #c4b5fd;
+      --gold: #facc15;
+      --cyan: #38d4ff;
+      --red: #f43f5e;
+      --text: #f3f6ff;
+      --muted: #a6b0cf;
+      --mono: 'JetBrains Mono', Consolas, monospace;
+      --sans: 'Pretendard', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh;
+      background:
+        radial-gradient(ellipse 68% 45% at 15% 0%, rgba(16, 185, 129, 0.16), transparent 62%),
+        radial-gradient(ellipse 68% 45% at 85% 0%, rgba(139, 92, 246, 0.18), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+    [hidden] { display: none !important; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px 14px; padding: 11px 18px;
+      background: linear-gradient(90deg, rgba(8, 20, 18, 0.94), rgba(14, 15, 28, 0.96) 50%, rgba(20, 12, 34, 0.94));
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 30; backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; min-width: 0; }
+    .badge-ppv {
+      font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.06em;
+      padding: 4px 10px; border-radius: 7px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(139, 92, 246, 0.28));
+      border: 1px solid rgba(250, 204, 21, 0.55); color: #fef08a;
+    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 900; letter-spacing: -0.02em; color: #fff; }
+    .brand .sub { font-size: 12px; color: var(--muted); }
+    .badge-pass {
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      padding: 3px 9px; border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.42);
+      color: #6ee7b7;
+    }
+
+    .top-modes { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .mode-btn, .nav-link {
+      appearance: none; text-decoration: none; cursor: pointer;
+      font-family: var(--sans); font-size: 12.5px; font-weight: 700;
+      padding: 7px 12px; border-radius: 8px; white-space: nowrap;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .mode-btn:hover, .nav-link:hover { border-color: var(--line-hi); }
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(139, 92, 246, 0.30));
+      border-color: var(--gold); color: #fef9c3;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.18);
+    }
+    .mode-btn.movie {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(244, 63, 94, 0.22));
+      border-color: rgba(250, 204, 21, 0.62); color: #fef08a;
+    }
+    .mode-btn.movie.active {
+      background: linear-gradient(135deg, #facc15, #f59e0b); color: #090b12; border-color: #fef08a;
+    }
+    .nav-link { color: var(--cyan); border-color: rgba(56, 212, 255, 0.28); background: rgba(56, 212, 255, 0.08); }
+
+    .workspace {
+      display: grid; grid-template-columns: minmax(0, 1.56fr) minmax(330px, 0.94fr);
+      gap: 14px; padding: 14px 18px 24px; max-width: 1620px; margin: 0 auto;
+    }
+    @media (max-width: 1080px) { .workspace { grid-template-columns: 1fr; padding: 10px 10px 20px; } }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      padding: 13px; display: flex; flex-direction: column; gap: 11px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .vs-bar {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: center; gap: 10px;
+    }
+    @media (max-width: 680px) {
+      .topbar { padding: 10px 12px; }
+      .brand h1 { font-size: 14.5px; }
+      .badge-ppv, .badge-pass { white-space: normal; word-break: break-word; max-width: 100%; }
+      .vs-bar { grid-template-columns: 1fr; text-align: center; }
+      .ft-box.right { text-align: center !important; }
+      .stage-pill, .fx-pill { font-size: 9.5px; padding: 2px 6px; top: 5px; }
+      .juice-callout, .juice-callout.t3 { font-size: 11.5px; padding: 3px 9px; top: 20%; }
+    }
+    .ft-box { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ft-box.right { text-align: right; }
+    .ft-name { font-size: 15px; font-weight: 900; letter-spacing: -0.02em; }
+    .ft-name.prates { color: var(--emerald-hi); }
+    .ft-name.morales { color: var(--purple-hi); }
+    .ft-spec { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .vs-center {
+      text-align: center; padding: 7px 11px; border-radius: 10px;
+      background: rgba(8, 10, 18, 0.85); border: 1px solid rgba(250, 204, 21, 0.28);
+    }
+    .vs-skill { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.3; }
+    .vs-phase { font-family: var(--mono); font-size: 11px; color: var(--gold); margin-top: 3px; }
+
+    .stage-wrap {
+      position: relative; width: 100%; aspect-ratio: 2 / 1;
+      border-radius: 12px; overflow: hidden; background: #04060b;
+      border: 1px solid rgba(250, 204, 21, 0.30);
+    }
+    .cam-rig {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      transform-origin: center center; will-change: transform;
+    }
+    #stageCanvas, #syncCanvasOff, #syncCanvasOn {
+      width: 100%; height: 100%; display: block; object-fit: contain;
+    }
+    #fxOverlay, #syncFxOverlay {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 4;
+    }
+    .hit-vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 5;
+      opacity: 0; transition: opacity 0.06s linear;
+      background: radial-gradient(ellipse at center, transparent 52%, rgba(244, 63, 94, 0.34) 100%);
+    }
+    .hit-vignette.gold {
+      background: radial-gradient(ellipse at center, transparent 48%, rgba(250, 204, 21, 0.40) 100%);
+    }
+    .stage-pill {
+      position: absolute; top: 9px; left: 10px; z-index: 7;
+      font-family: var(--mono); font-size: 11.5px; font-weight: 800;
+      padding: 4px 10px; border-radius: 7px;
+      background: rgba(8, 10, 18, 0.84); border: 1px solid rgba(250, 204, 21, 0.42); color: #fef08a;
+    }
+    .stage-pill.hit {
+      background: linear-gradient(135deg, #10b981, #8b5cf6); border-color: #fff; color: #fff;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.55);
+    }
+    .fx-pill {
+      position: absolute; top: 9px; right: 10px; z-index: 7;
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 7px;
+      background: rgba(8, 10, 18, 0.84); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0;
+    }
+    .juice-callout {
+      position: absolute; left: 50%; top: 14%; z-index: 8; pointer-events: none;
+      font-family: var(--mono); font-weight: 900; font-size: 16px; letter-spacing: 0.08em;
+      padding: 5px 14px; border-radius: 8px; opacity: 0; white-space: nowrap;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      transform: translateX(-50%) scale(0.9);
+    }
+    .juice-callout.t1 { background: rgba(16, 185, 129, 0.86); border: 1px solid #6ee7b7; color: #fff; }
+    .juice-callout.t2 { background: rgba(139, 92, 246, 0.90); border: 1px solid #fde047; color: #fef9c3; }
+    .juice-callout.t3 {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.94), rgba(139, 92, 246, 0.94));
+      border: 2px solid #facc15; color: #fff; font-size: 18px;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.65);
+    }
+
+    .stage-sync-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 780px) { .stage-sync-grid { grid-template-columns: 1fr; } }
+    .sync-pane {
+      position: relative; aspect-ratio: 2 / 1; border-radius: 10px; overflow: hidden;
+      background: #04060b; border: 1px solid var(--line);
+    }
+    .sync-rig { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: center center; }
+    .sync-badge {
+      position: absolute; top: 8px; left: 8px; z-index: 6;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 800;
+      padding: 3px 8px; border-radius: 6px;
+    }
+    .sync-badge.off { background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(52, 211, 153, 0.5); color: #6ee7b7; }
+    .sync-badge.on  { background: rgba(18, 12, 34, 0.88); border: 1px solid rgba(250, 204, 21, 0.6); color: #fef08a; }
+
+    .juice-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 7px 10px; border-radius: 9px;
+      background: rgba(8, 10, 18, 0.82); border: 1px solid var(--line);
+    }
+    .juice-metrics { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .j-chip {
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 6px;
+      background: rgba(148, 163, 184, 0.12); border: 1px solid rgba(148, 163, 184, 0.25); color: #dbe5ff;
+    }
+    .j-chip.ok { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); color: #6ee7b7; }
+    .j-chip.t1 { background: rgba(56, 212, 255, 0.14); border-color: rgba(56, 212, 255, 0.45); color: #7dd3fc; }
+    .j-chip.t2 { background: rgba(139, 92, 246, 0.20); border-color: rgba(196, 181, 253, 0.50); color: #ede9fe; }
+    .j-chip.t3 { background: rgba(250, 204, 21, 0.20); border-color: rgba(250, 204, 21, 0.65); color: #fef08a; }
+    .mono-tag { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
+
+    .scrubber-row { display: flex; align-items: center; gap: 10px; }
+    #scrubber { flex: 1; accent-color: var(--gold); cursor: pointer; }
+    .frame-readout { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); min-width: 78px; text-align: right; }
+
+    .ctrl-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .ctrl-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ctrl-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-left: 2px; }
+    .sep { width: 1px; height: 20px; background: var(--line); margin: 0 2px; }
+    .btn {
+      appearance: none; cursor: pointer; font-family: var(--sans); font-size: 12px; font-weight: 700;
+      padding: 6px 11px; border-radius: 7px; border: 1px solid var(--line);
+      background: var(--panel-2); color: var(--text); min-height: 34px;
+    }
+    .btn:hover { border-color: var(--line-hi); }
+    .btn.primary { background: rgba(139, 92, 246, 0.26); border-color: rgba(196, 181, 253, 0.55); color: #f5f3ff; }
+    .btn.active { background: rgba(16, 185, 129, 0.22); border-color: var(--emerald-hi); color: #a7f3d0; }
+    .btn.warn { background: rgba(250, 204, 21, 0.16); border-color: rgba(250, 204, 21, 0.55); color: #fef08a; }
+    select.sel {
+      background: #0b0d17; border: 1px solid var(--line); color: var(--text);
+      border-radius: 7px; padding: 6px 9px; font-size: 12px; font-weight: 600; min-height: 34px;
+    }
+
+    .beat-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+    .beat-chip {
+      appearance: none; cursor: pointer; font-family: var(--mono); font-size: 11px; font-weight: 700;
+      padding: 5px 9px; border-radius: 7px;
+      background: rgba(15, 20, 36, 0.85); border: 1px solid var(--line); color: #cbd5e1;
+    }
+    .beat-chip.peak { border-color: rgba(250, 204, 21, 0.55); color: #fef08a; background: rgba(250, 204, 21, 0.10); }
+    .beat-chip:hover { border-color: var(--cyan); color: #fff; }
+
+    .skill-desc {
+      margin: 0; font-size: 13px; line-height: 1.55; color: #d8e1f8;
+      padding: 10px 12px; border-radius: 9px;
+      background: rgba(8, 10, 18, 0.72); border: 1px solid var(--line);
+    }
+
+    .side-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--line);
+    }
+    .side-head h2 { margin: 0; font-size: 14px; font-weight: 900; color: #fff; }
+    .side-sub { font-family: var(--mono); font-size: 11px; color: var(--gold); }
+
+    .duel-list { display: flex; flex-direction: column; gap: 8px; }
+    .duel-card {
+      width: 100%; text-align: left; cursor: pointer; padding: 11px 12px; border-radius: 11px;
+      background: rgba(18, 22, 38, 0.86); border: 1px solid var(--line); color: var(--text);
+      display: flex; flex-direction: column; gap: 5px;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+    .duel-card:hover { border-color: var(--line-hi); background: rgba(26, 31, 52, 0.92); }
+    .duel-card.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(139, 92, 246, 0.20));
+      box-shadow: inset 3px 0 0 var(--gold), 0 0 22px rgba(250, 204, 21, 0.14);
+    }
+    .duel-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .duel-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .d-tag {
+      font-family: var(--mono); font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+      background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.45); color: #fef08a;
+    }
+    .d-tag.prates { background: rgba(16, 185, 129, 0.18); border-color: rgba(52, 211, 153, 0.55); color: #6ee7b7; }
+    .d-tag.morales { background: rgba(139, 92, 246, 0.22); border-color: rgba(196, 181, 253, 0.55); color: #ddd6fe; }
+    .d-tag.both { background: rgba(244, 63, 94, 0.20); border-color: rgba(251, 113, 133, 0.55); color: #fecdd3; }
+    .duel-frames { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .duel-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.35; }
+    .duel-meta { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .duel-beats { font-family: var(--mono); font-size: 10.5px; color: #93c5fd; }
+
+    .tape-box {
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(8, 10, 18, 0.80); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .tape-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .tape-k { color: var(--muted); font-weight: 700; }
+    .tape-v { font-family: var(--mono); font-size: 11.5px; color: #e2e8f0; text-align: right; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-ppv">UFC 336 INTERIM TITLE · HYDROGEN BOMB vs ATOM BOMB</span>
+      <h1>카를로스 프라치스 vs 마이클 모랄레스 — 실전 예상 전투 5선</h1>
+      <span class="sub">78" 무에타이 스나이퍼 (UFC 7승 100% KO) vs 79" 무패 복싱·유도 파워하우스 (19승 0패)</span>
+      <span class="badge-pass">양방향 맞교환 5종 · T1~T3 0 · M1/M2 0 · G0~G8 PASS</span>
+    </div>
+    <div class="top-modes">
+      <button id="btnModeSeq" class="mode-btn movie" type="button">▶ 5대 예상전 풀 무비 연속 재생</button>
+      <button id="btnModeSingle" class="mode-btn active" type="button">단일 타격감 보기</button>
+      <button id="btnModeSync" class="mode-btn" type="button">원화 vs 쥬스 동시 비교</button>
+      <a class="nav-link" href="./carlos_prates_showcase.html">프라치스 단독 ↗</a>
+      <a class="nav-link" href="./michael_morales_showcase.html">모랄레스 단독 ↗</a>
+      <a class="nav-link" href="./all_characters_showcase.html?char=carlos_prates">통합 40캐릭터 ↗</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="card">
+      <div class="vs-bar">
+        <div class="ft-box">
+          <div class="ft-name prates" id="lblFighterA">카를로스 프라치스</div>
+          <div class="ft-spec" id="lblSpecA">The Nightmare · 185cm 85kg · 78" 리치 · UFC 7승 전원 KO</div>
+        </div>
+        <div class="vs-center">
+          <div class="vs-skill" id="lblSkillTitle">[프라치스 vs 모랄레스 ①] 78" vs 79" 장거리 수싸움</div>
+          <div class="vs-phase" id="lblBeatPhase">F0 / 151 · UFC 336 대치</div>
+        </div>
+        <div class="ft-box right">
+          <div class="ft-name morales" id="lblFighterB">마이클 모랄레스</div>
+          <div class="ft-spec" id="lblSpecB">Spider-Man · 183cm 87kg · 79" 리치 · 19승 무패</div>
+        </div>
+      </div>
+
+      <div id="singleStageWrap" class="stage-wrap">
+        <div id="singleCamRig" class="cam-rig">
+          <canvas id="stageCanvas" width="960" height="480"></canvas>
+          <canvas id="fxOverlay" width="640" height="320"></canvas>
+        </div>
+        <div id="singleVignette" class="hit-vignette"></div>
+        <div id="stagePill" class="stage-pill">F00 / 151</div>
+        <div id="fxPill" class="fx-pill">4티어 쥬스+FX ON (진동 절제)</div>
+        <div id="juiceCallout" class="juice-callout"></div>
+      </div>
+
+      <div id="syncStageWrap" class="stage-sync-grid" hidden>
+        <div class="sync-pane">
+          <div class="sync-rig"><canvas id="syncCanvasOff" width="960" height="480"></canvas></div>
+          <div class="sync-badge off">원화 검수 · FX OFF · 쥬스 0</div>
+        </div>
+        <div class="sync-pane">
+          <div id="syncCamRigOn" class="sync-rig">
+            <canvas id="syncCanvasOn" width="960" height="480"></canvas>
+            <canvas id="syncFxOverlay" width="640" height="320"></canvas>
+          </div>
+          <div id="syncVignette" class="hit-vignette"></div>
+          <div class="sync-badge on">실전 연출 · FX ON + 4티어 쥬스</div>
+        </div>
+      </div>
+
+      <div class="juice-bar">
+        <div class="juice-metrics">
+          <span id="chipTier" class="j-chip">티어: 대기</span>
+          <span id="chipHitstop" class="j-chip">히트스톱: 0ms</span>
+          <span id="chipStillness" class="j-chip ok">카메라 정지율: 100.0% (기준 ≥85%)</span>
+        </div>
+        <span id="chipAudioHint" class="mono-tag">클릭 시 타격음 자동 활성화</span>
+      </div>
+
+      <div class="scrubber-row">
+        <input id="scrubber" type="range" min="0" max="151" value="0" />
+        <div id="frameReadout" class="frame-readout">F0 / 151</div>
+      </div>
+
+      <div class="ctrl-wrap">
+        <div class="ctrl-line">
+          <button id="btnPlay" class="btn primary" type="button">일시정지</button>
+          <button id="btnPrev" class="btn" type="button">-1F</button>
+          <button id="btnNext" class="btn" type="button">+1F</button>
+          <button id="btnImpact" class="btn warn" type="button">★ 타점 점프</button>
+          <span class="sep"></span>
+          <span class="ctrl-lbl">속도</span>
+          <button class="btn spd-btn active" data-speed="1" type="button">1×</button>
+          <button class="btn spd-btn" data-speed="0.5" type="button">0.5×</button>
+          <button class="btn spd-btn" data-speed="0.25" type="button">0.25×</button>
+          <span class="sep"></span>
+          <button id="btnFx" class="btn active" type="button">4티어 쥬스+FX 켜짐</button>
+          <button id="btnAudio" class="btn active" type="button">타격음 켜짐</button>
+        </div>
+        <div class="ctrl-line">
+          <span class="ctrl-lbl">진동 강도</span>
+          <button class="btn vib-btn active" data-vib="moderate" type="button">절제(기본)</button>
+          <button class="btn vib-btn" data-vib="strong" type="button">강함</button>
+          <button class="btn vib-btn" data-vib="off" type="button">끔(카메라 고정)</button>
+          <span class="sep"></span>
+          <span class="ctrl-lbl">판정</span>
+          <button class="btn out-btn active" data-out="yield" type="button">클린 히트</button>
+          <button class="btn out-btn" data-out="guard" type="button">가드 방어</button>
+          <button class="btn out-btn" data-out="evade" type="button">회피</button>
+          <span class="sep"></span>
+          <span class="ctrl-lbl">배경</span>
+          <select id="selStage" class="sel">
+            <option value="octagon" selected>UFC 옥타곤 (UFC 336 무대)</option>
+            <option value="yard">트레이닝 야드</option>
+            <option value="hall">실내 체육관</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="beatStrip" class="beat-strip"></div>
+      <p id="skillDesc" class="skill-desc"></p>
+    </section>
+
+    <aside class="card">
+      <div class="side-head">
+        <h2>UFC 336 실전 예상 전투 시나리오 (5선)</h2>
+        <span class="side-sub">772F 풀 매치업</span>
+      </div>
+      <div id="duelList" class="duel-list"></div>
+
+      <div class="side-head" style="margin-top:4px;">
+        <h2>UFC 336 Tale of the Tape</h2>
+        <span class="side-sub">실측 대조 완료</span>
+      </div>
+      <div class="tape-box">
+        <div class="tape-row"><span class="tape-k">신장 · 체중</span><span class="tape-v">프라치스 185cm·85kg vs 모랄레스 183cm·87kg</span></div>
+        <div class="tape-row"><span class="tape-k">리치 (에이프 인덱스)</span><span class="tape-v">78"(198cm) vs 79"(201cm, +18cm)</span></div>
+        <div class="tape-row"><span class="tape-k">전적 · UFC 성적</span><span class="tape-v">24-7 (UFC 7-1·7 KO) vs 19-0 (UFC 7-0·5 KO)</span></div>
+        <div class="tape-row"><span class="tape-k">핵심 전술 대립</span><span class="tape-v">타이 스나이핑·풀카운터 vs 79" 폭격·유도 슬램</span></div>
+        <div class="tape-row"><span class="tape-k">꿈의 공통 필살기</span><span class="tape-v">UFC 319 제프 닐 vs 베가스 96 매그니 360° 스핀 엘보</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { createCanonicalMmaEngine, PRESET_SEQUENCES } from './core/canonical-mma-engine.js?v=20261212_181123_codex';
+
+    const DUEL_META = [
+      {
+        id: 'duel-pra-mor-range-chess',
+        badge: '시나리오 ① · 모랄레스 우세',
+        badgeCls: 'morales',
+        shortTitle: '78" vs 79" 장거리 수싸움 — 타이 팁·카프킥 ↔ 201cm 어퍼컷·크로스 돌파',
+        tacticalNote: '1R 중앙 장악전: 프라치스 팁·카프킥 견제를 모랄레스가 79" 라이플 잽→어퍼컷→크로스로 뚫어내는 장면',
+        calloutFinal: '79" SPIDER BLITZ!!',
+      },
+      {
+        id: 'duel-pra-mor-blitz-sniper-ko',
+        badge: '시나리오 ② · 프라치스 KO',
+        badgeCls: 'prates',
+        shortTitle: '모랄레스 1R 폭격 돌파 ↔ 프라치스 냉혈 풀슬립 · 에드워즈식 왼손 워크오프 KO!!',
+        tacticalNote: '프라치스 필승 루트: 모랄레스 강타 진입을 풀슬립으로 흘리고 체크 훅→레이저 왼손 KO(승인 KO #1) + 워크오프',
+        calloutFinal: 'NIGHTMARE LEFT KO!!',
+      },
+      {
+        id: 'duel-pra-mor-pocket-crosscounter',
+        badge: '시나리오 ③ · 초근접 동시 충돌',
+        badgeCls: 'both',
+        shortTitle: '수소폭탄 vs 원자폭탄 포켓 난타전 — 동시 크로스카운터 · 슬립 어퍼컷!!',
+        tacticalNote: '근거리 화력전: 체크 훅↔리버 바디훅 직후 동일 프레임 정면 크로스카운터 충돌 → 모랄레스 딥 슬립 어퍼컷',
+        calloutFinal: 'UFC 322 UPPERCUT!!',
+      },
+      {
+        id: 'duel-pra-mor-knee-vs-judo-slam',
+        badge: '시나리오 ④ · 모랄레스 TKO',
+        badgeCls: 'morales',
+        shortTitle: '래드키식 복부 요격 니킥 ↔ 모랄레스 유도 3단 더블렉 슬램 · 풀마운트 파운딩!!',
+        tacticalNote: '그래플링 X-팩터: 프라치스 요격 니킥을 87kg 유도 프레임으로 버티고 하이-리프트 슬램→풀마운트 2연 파운딩',
+        calloutFinal: 'JUDO SLAM GNP TKO!!',
+      },
+      {
+        id: 'duel-pra-mor-double-spin-war',
+        badge: '시나리오 ⑤ · 프라치스 역스핀 KO',
+        badgeCls: 'prates',
+        shortTitle: '360° 스피닝 백엘보 맞대결 — 매그니전 스핀 ↔ UFC 319 제프 닐식 역스핀 KO!!',
+        tacticalNote: '양대 스피닝 엘보 장인의 꿈의 맞대결: 모랄레스 360° 스핀 직후 프라치스 카운터 360° 백엘보 KO(승인 KO #6)',
+        calloutFinal: 'UFC 319 COUNTER SPIN KO!!',
+      },
+    ];
+
+    const STRIKE_KINDS = new Set([
+      'straight', 'hook', 'upper', 'body', 'elbow', 'low', 'calf', 'round',
+      'high', 'knee', 'teep', 'front', 'slam', 'pound', 'suplex',
+    ]);
+
+    class FourTierJuiceEngine {
+      constructor() {
+        this.intensity = 'moderate';
+        this.trauma = 0;
+        this.shakeSeed = 0;
+        this.recoilX = 0; this.recoilY = 0;
+        this.recoilVx = 0; this.recoilVy = 0;
+        this.recoilOmega = 34;
+        this.zoom = 0; this.zoomV = 0;
+        this.t2Cooldown = 0;
+        this.hitstopRemaining = 0; this.lastHitstopMs = 0;
+        this.vignetteAlpha = 0; this.vignetteGold = false;
+        this.callout = { text: '', tier: 't1', t: 0, dur: 0.44 };
+        this.particles = []; this.rings = []; this.starbursts = [];
+        this.comboCount = 0; this.comboResetTimer = 0; this.lastTier = 'IDLE';
+        this.sampleTotal = 0; this.sampleStill = 0;
+        this.lastCam = { dx: 0, dy: 0, zoom: 0 };
+        this.actx = null; this.audioUnlocked = false; this.tabHidden = false; this.noiseBuf = null;
+      }
+
+      unlockAudio() {
+        try {
+          if (!this.actx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
+            this.actx = new AC();
+            const len = Math.floor(this.actx.sampleRate * 0.18);
+            const buf = this.actx.createBuffer(1, len, this.actx.sampleRate);
+            const ch = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+            this.noiseBuf = buf;
+          }
+          if (this.actx.state === 'suspended') this.actx.resume();
+          this.audioUnlocked = this.actx.state === 'running';
+          return true;
+        } catch { return false; }
+      }
+
+      setTabHidden(hidden) {
+        this.tabHidden = hidden;
+        if (!this.actx) return;
+        try { hidden ? this.actx.suspend() : this.actx.resume(); } catch {}
+      }
+
+      setIntensity(mode) {
+        this.intensity = mode;
+        if (mode === 'off') {
+          this.trauma = 0; this.recoilX = 0; this.recoilY = 0;
+          this.recoilVx = 0; this.recoilVy = 0; this.zoom = 0; this.zoomV = 0;
+          this.lastCam = { dx: 0, dy: 0, zoom: 0 };
+        }
+      }
+
+      resetTelemetry() { this.sampleTotal = 0; this.sampleStill = 0; }
+
+      clearEffects() {
+        this.trauma = 0; this.recoilX = 0; this.recoilY = 0;
+        this.recoilVx = 0; this.recoilVy = 0; this.zoom = 0; this.zoomV = 0;
+        this.hitstopRemaining = 0; this.vignetteAlpha = 0; this.callout.t = 9;
+        this.particles.length = 0; this.rings.length = 0; this.starbursts.length = 0;
+        this.lastCam = { dx: 0, dy: 0, zoom: 0 }; this.lastTier = 'IDLE';
+      }
+
+      scaleFactor() { return this.intensity === 'off' ? 0 : this.intensity === 'strong' ? 1.55 : 1.0; }
+
+      classifyBeat(skill, beat, outcome) {
+        if (!beat) return null;
+        const k = beat.kind || '';
+        const sid = skill?.id || '';
+        if (k === 'slip') return { tier: 'T0', subtype: 'evade', label: 'PULL SLIP!' };
+        if (!STRIKE_KINDS.has(k)) return null;
+        if (outcome === 'evade') return { tier: 'T0', subtype: 'evade', label: 'EVADE' };
+        if (outcome === 'guard') return { tier: 'T0', subtype: 'guard', label: 'GUARD BLOCK' };
+        if (beat.actor === 'both') return { tier: 'T3', subtype: 'strike', label: 'CROSS COUNTER!!' };
+
+        const beats = skill?.beats || [];
+        const isLastBeat = beats.length > 0 && beats[beats.length - 1].frame === beat.frame;
+        const pwr = beat.power || 2;
+        const isSlam = k === 'slam' || k === 'suplex';
+        const meta = DUEL_META.find((d) => d.id === sid);
+
+        if (pwr >= 4 && (isLastBeat || k === 'pound')) {
+          return { tier: 'T3', subtype: isSlam || k === 'pound' ? 'slam' : 'strike', label: meta?.calloutFinal || 'CRITICAL FINISH!!' };
+        }
+        if (['calf', 'low', 'body', 'teep', 'round'].includes(k)) {
+          return { tier: 'T1', subtype: 'leg_or_body', label: k === 'teep' ? 'THAI TEEP!' : k === 'calf' ? 'DANGER CALF!' : '' };
+        }
+        if (isSlam) return { tier: 'T2', subtype: 'slam', label: 'JUDO SLAM!!' };
+        if (k === 'knee') return { tier: 'T2', subtype: 'strike', label: 'INTERCEPT KNEE!' };
+        if (k === 'elbow') return { tier: 'T2', subtype: 'strike', label: '360° SPIN ELBOW!' };
+        if (k === 'upper') return { tier: 'T2', subtype: 'strike', label: 'RISING UPPERCUT!' };
+        if (k === 'hook' && pwr >= 4) return { tier: 'T2', subtype: 'strike', label: 'CHECK HOOK!' };
+        return { tier: 'T1', subtype: 'light', label: '' };
+      }
+
+      playImpactSfx(tier, subtype, audioEnabled) {
+        if (!audioEnabled || this.tabHidden || !this.actx || this.actx.state !== 'running') return;
+        const now = this.actx.currentTime;
+        const pitchMult = 1 + Math.min(this.comboCount, 6) * 0.045;
+        const master = this.actx.createGain();
+        master.gain.setValueAtTime(tier === 'T3' ? 0.34 : tier === 'T2' ? 0.26 : 0.18, now);
+        master.connect(this.actx.destination);
+
+        if (subtype === 'evade') {
+          const src = this.actx.createBufferSource(); src.buffer = this.noiseBuf;
+          const bp = this.actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.setValueAtTime(1150, now); bp.Q.value = 2.0;
+          const g = this.actx.createGain(); g.gain.setValueAtTime(0.32, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          src.connect(bp); bp.connect(g); g.connect(master); src.start(now); src.stop(now + 0.10);
+          return;
+        }
+        const osc = this.actx.createOscillator();
+        const og = this.actx.createGain();
+        osc.type = tier === 'T3' ? 'triangle' : 'sine';
+        const f0 = (subtype === 'slam' ? 92 : tier === 'T3' ? 118 : tier === 'T2' ? 142 : 168) * pitchMult;
+        const dur = tier === 'T3' ? 0.24 : tier === 'T2' ? 0.15 : 0.09;
+        osc.frequency.setValueAtTime(f0, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + dur);
+        og.gain.setValueAtTime(0.92, now);
+        og.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(og); og.connect(master); osc.start(now); osc.stop(now + dur + 0.02);
+
+        if (this.noiseBuf) {
+          const n = this.actx.createBufferSource(); n.buffer = this.noiseBuf;
+          const f = this.actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.setValueAtTime(tier === 'T3' ? 1900 : 1400, now); f.Q.value = 0.85;
+          const ng = this.actx.createGain(); ng.gain.setValueAtTime(tier === 'T3' ? 0.72 : 0.45, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          n.connect(f); f.connect(ng); ng.connect(master); n.start(now); n.stop(now + 0.10);
+        }
+      }
+
+      spawnBurst(nx, ny, dirX, tier, subtype, isBoth) {
+        const count = tier === 'T3' ? 20 : tier === 'T2' ? 13 : 7;
+        const palette = isBoth ? ['#ffffff', '#fde047', '#34d399', '#c4b5fd']
+          : dirX > 0 ? ['#ffffff', '#6ee7b7', '#10b981', '#fde047']
+          : ['#ffffff', '#ddd6fe', '#a78bfa', '#fde047'];
+        for (let i = 0; i < count; i++) {
+          const spread = (Math.random() - 0.5) * (isBoth ? Math.PI * 2 : 1.55);
+          const baseAng = subtype === 'slam' ? (-Math.PI * 0.5 + (Math.random() - 0.5) * 2.1) : (dirX >= 0 ? spread : Math.PI + spread);
+          const spd = (tier === 'T3' ? 185 : tier === 'T2' ? 135 : 95) * (0.45 + Math.random() * 0.85);
+          this.particles.push({
+            x: nx, y: ny, vx: Math.cos(baseAng) * spd, vy: Math.sin(baseAng) * spd - (subtype === 'slam' ? 50 : 18),
+            size: tier === 'T3' ? 3 + Math.random() * 2.8 : 2 + Math.random() * 2.2,
+            life: 0, maxLife: 0.16 + Math.random() * 0.18,
+            color: palette[i % palette.length], gravity: subtype === 'slam' ? 420 : 280,
+          });
+        }
+        this.rings.push({
+          x: nx, y: ny, r: 4, maxR: tier === 'T3' ? 62 : tier === 'T2' ? 42 : 24,
+          life: 0, maxLife: tier === 'T3' ? 0.25 : 0.17,
+          color: tier === 'T3' ? '#facc15' : dirX > 0 ? '#34d399' : '#c4b5fd',
+          lineW: tier === 'T3' ? 3.5 : 2.2,
+        });
+        if (tier === 'T2' || tier === 'T3') {
+          this.starbursts.push({
+            x: nx, y: ny, rays: tier === 'T3' ? 10 : 6,
+            len: tier === 'T3' ? 48 : 30, rot: Math.random() * Math.PI,
+            life: 0, maxLife: tier === 'T3' ? 0.15 : 0.10,
+            color: tier === 'T3' ? '#fef08a' : '#ffffff',
+          });
+        }
+      }
+
+      triggerImpact(skill, beat, outcome, fxEnabled, audioEnabled, impactPt) {
+        const cls = this.classifyBeat(skill, beat, outcome);
+        if (!cls) return;
+        this.lastTier = cls.tier;
+        this.comboCount = Math.min(8, this.comboCount + 1);
+        this.comboResetTimer = 1.6;
+        const sf = fxEnabled ? this.scaleFactor() : 0;
+        const dirX = beat.actor === 1 ? -1 : 1;
+        const nx = (impactPt?.[0] ?? 160) * 2;
+        const ny = (impactPt?.[1] ?? 86) * 2;
+
+        if (fxEnabled && cls.tier !== 'T0') {
+          this.spawnBurst(nx, ny, dirX, cls.tier, cls.subtype, beat.actor === 'both');
+        }
+        if (cls.label && fxEnabled) {
+          this.callout = { text: cls.label, tier: cls.tier.toLowerCase(), t: 0, dur: cls.tier === 'T3' ? 0.56 : 0.40 };
+        }
+        this.playImpactSfx(cls.tier, cls.subtype, audioEnabled);
+
+        if (cls.tier === 'T0' || !fxEnabled) {
+          this.lastHitstopMs = 0;
+          return;
+        }
+        if (cls.tier === 'T1') {
+          this.hitstopRemaining = Math.max(this.hitstopRemaining, 0.032);
+          this.lastHitstopMs = 32;
+          if (sf > 0) this.recoilVx += dirX * 92 * sf;
+        } else if (cls.tier === 'T2') {
+          this.hitstopRemaining = Math.max(this.hitstopRemaining, 0.064);
+          this.lastHitstopMs = 64;
+          if (sf > 0) {
+            this.recoilVx += dirX * 145 * sf;
+            if (this.t2Cooldown <= 0) {
+              this.trauma = Math.min(0.62, this.trauma + 0.34 * sf);
+              this.t2Cooldown = 0.24;
+            }
+            this.zoomV += 0.22 * sf;
+          }
+          this.vignetteAlpha = Math.max(this.vignetteAlpha, 0.32);
+          this.vignetteGold = false;
+        } else if (cls.tier === 'T3') {
+          this.hitstopRemaining = Math.max(this.hitstopRemaining, 0.118);
+          this.lastHitstopMs = 118;
+          if (sf > 0) {
+            this.recoilVx += (beat.actor === 'both' ? 0 : dirX * 190 * sf);
+            this.trauma = Math.min(0.88, this.trauma + 0.58 * sf);
+            this.zoomV += 0.42 * sf;
+          }
+          this.vignetteAlpha = 0.55;
+          this.vignetteGold = true;
+        }
+      }
+
+      step(dt) {
+        const cdt = Math.min(0.05, Math.max(0.001, dt));
+        if (this.t2Cooldown > 0) this.t2Cooldown = Math.max(0, this.t2Cooldown - cdt);
+        if (this.comboResetTimer > 0) {
+          this.comboResetTimer -= cdt;
+          if (this.comboResetTimer <= 0) this.comboCount = 0;
+        }
+        if (this.hitstopRemaining > 0) this.hitstopRemaining = Math.max(0, this.hitstopRemaining - cdt);
+        if (this.vignetteAlpha > 0) this.vignetteAlpha = Math.max(0, this.vignetteAlpha - cdt * 1.9);
+        if (this.callout.t < this.callout.dur + 0.1) this.callout.t += cdt;
+
+        const w = this.recoilOmega;
+        const ax = -w * w * this.recoilX - 2 * w * this.recoilVx;
+        const ay = -w * w * this.recoilY - 2 * w * this.recoilVy;
+        this.recoilVx += ax * cdt; this.recoilVy += ay * cdt;
+        this.recoilX += this.recoilVx * cdt; this.recoilY += this.recoilVy * cdt;
+        if (Math.abs(this.recoilX) < 0.03 && Math.abs(this.recoilVx) < 0.1) { this.recoilX = 0; this.recoilVx = 0; }
+        if (Math.abs(this.recoilY) < 0.03 && Math.abs(this.recoilVy) < 0.1) { this.recoilY = 0; this.recoilVy = 0; }
+
+        const zw = 26;
+        const az = -zw * zw * this.zoom - 2 * zw * this.zoomV;
+        this.zoomV += az * cdt; this.zoom += this.zoomV * cdt;
+        if (Math.abs(this.zoom) < 0.0005 && Math.abs(this.zoomV) < 0.005) { this.zoom = 0; this.zoomV = 0; }
+
+        this.trauma = Math.max(0, this.trauma - cdt * 2.45);
+        this.shakeSeed += cdt * 26;
+        const t2 = this.trauma * this.trauma;
+        const maxPx = 8.5 * this.scaleFactor();
+        const sx = t2 * maxPx * Math.sin(this.shakeSeed * 1.7 + 0.4);
+        const sy = t2 * maxPx * 0.72 * Math.cos(this.shakeSeed * 2.1 + 1.1);
+        const dx = this.intensity === 'off' ? 0 : Math.max(-12, Math.min(12, this.recoilX + sx));
+        const dy = this.intensity === 'off' ? 0 : Math.max(-10, Math.min(10, this.recoilY + sy));
+        const zoom = this.intensity === 'off' ? 0 : Math.max(0, Math.min(0.065, this.zoom));
+        this.lastCam = { dx, dy, zoom };
+
+        this.sampleTotal++;
+        if (Math.hypot(dx, dy) < 0.35 && zoom < 0.004) this.sampleStill++;
+
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.life += cdt; p.x += p.vx * cdt; p.y += p.vy * cdt; p.vy += p.gravity * cdt;
+          if (p.life >= p.maxLife) this.particles.splice(i, 1);
+        }
+        for (let i = this.rings.length - 1; i >= 0; i--) {
+          const r = this.rings[i];
+          r.life += cdt;
+          if (r.life >= r.maxLife) this.rings.splice(i, 1);
+        }
+        for (let i = this.starbursts.length - 1; i >= 0; i--) {
+          const s = this.starbursts[i];
+          s.life += cdt;
+          if (s.life >= s.maxLife) this.starbursts.splice(i, 1);
+        }
+      }
+
+      drawOverlay(cv) {
+        const ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        for (const r of this.rings) {
+          const u = r.life / r.maxLife;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - u);
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = r.lineW * (1 - u * 0.5);
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.r + (r.maxR - r.r) * (1 - (1 - u) * (1 - u)), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        for (const s of this.starbursts) {
+          const u = s.life / s.maxLife;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - u);
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2.6 * (1 - u * 0.4);
+          for (let i = 0; i < s.rays; i++) {
+            const a = s.rot + (i / s.rays) * Math.PI * 2;
+            const l = s.len * (0.45 + 0.65 * u);
+            ctx.beginPath();
+            ctx.moveTo(s.x + Math.cos(a) * 5, s.y + Math.sin(a) * 5);
+            ctx.lineTo(s.x + Math.cos(a) * l, s.y + Math.sin(a) * l);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        for (const p of this.particles) {
+          const u = p.life / p.maxLife;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, 1 - u);
+          ctx.fillStyle = p.color;
+          const sz = Math.max(1, Math.round(p.size * (1 - u * 0.35)));
+          ctx.fillRect(Math.round(p.x - sz * 0.5), Math.round(p.y - sz * 0.5), sz, sz);
+          ctx.restore();
+        }
+      }
+
+      stillnessPct() { return this.sampleTotal ? (this.sampleStill * 100 / this.sampleTotal) : 100; }
+    }
+
+    const el = (id) => document.getElementById(id);
+    const engine = await createCanonicalMmaEngine({ baseUrl: './' });
+    const juice = new FourTierJuiceEngine();
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramSkill = urlParams.get('skill');
+    const paramMode = urlParams.get('mode');
+    const initialSkill = DUEL_META.some((d) => d.id === paramSkill) ? paramSkill : DUEL_META[0].id;
+
+    const state = {
+      viewMode: paramMode === 'sequence' ? 'sequence' : paramMode === 'sync' ? 'sync' : 'single',
+      skillId: initialSkill,
+      frame: 0,
+      playing: true,
+      speed: 1,
+      fx: true,
+      audio: true,
+      outcome: 'yield',
+      stage: 'octagon',
+      seqPlan: null,
+      lastTriggeredKey: '',
+    };
+
+    const canvas = el('stageCanvas');
+    const fxOverlay = el('fxOverlay');
+    const syncOff = el('syncCanvasOff');
+    const syncOn = el('syncCanvasOn');
+    const syncFxOverlay = el('syncFxOverlay');
+    const singleCamRig = el('singleCamRig');
+    const syncCamRigOn = el('syncCamRigOn');
+    const singleVignette = el('singleVignette');
+    const syncVignette = el('syncVignette');
+    const juiceCallout = el('juiceCallout');
+
+    function handleFirstGesture() {
+      if (juice.unlockAudio()) {
+        engine.unlockAudio?.();
+        el('chipAudioHint').textContent = state.audio ? '타격음 활성 · 콤보 피치 변조 ON' : '타격음 음소거';
+      }
+    }
+    window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+    window.addEventListener('keydown', handleFirstGesture, { passive: true });
+    document.addEventListener('visibilitychange', () => juice.setTabHidden(document.hidden));
+
+    engine.setFighters('carlos_prates', 'michael_morales', { expressionMode: 'auto' });
+    state.seqPlan = engine.compileSequencePlan(PRESET_SEQUENCES.prates_vs_morales_5duels.steps);
+
+    function currentMaxFrame() {
+      if (state.viewMode === 'sequence' && state.seqPlan) return Math.max(0, state.seqPlan.totalFrames - 1);
+      const sk = engine.getSkillById(state.skillId);
+      return Math.max(0, (sk?.count || 152) - 1);
+    }
+
+    function syncScrubberBounds() {
+      const max = currentMaxFrame();
+      el('scrubber').min = 0;
+      el('scrubber').max = max;
+      if (state.frame > max) state.frame = 0;
+      el('scrubber').value = Math.round(state.frame);
+    }
+
+    function estimateImpactPoint(poses, beat) {
+      if (!poses || poses.length < 2) return [160, 88];
+      if (beat?.actor === 'both') {
+        const a = poses[0], b = poses[1];
+        return [((a.head?.[0] ?? 140) + (b.head?.[0] ?? 180)) * 0.5, ((a.head?.[1] ?? 80) + (b.head?.[1] ?? 80)) * 0.5 + 4];
+      }
+      const victimSlot = beat?.actor === 1 ? 0 : 1;
+      const def = poses[victimSlot] || poses[1];
+      const k = beat?.kind || '';
+      const mixPt = (a, b, t) => (a && b) ? [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] : null;
+      if (k === 'calf') return mixPt(def.knees?.[0], def.ankles?.[0], 0.55) || [def.hip[0], 128];
+      if (k === 'teep' || k === 'body' || k === 'round' || k === 'knee') return mixPt(def.shoulders?.[0], def.hip, 0.55) || [def.hip[0], 92];
+      if (k === 'slam') return [def.hip?.[0] ?? 160, 136];
+      return [def.head?.[0] ?? 160, (def.head?.[1] ?? 84) + 4];
+    }
+
+    function renderDuelList() {
+      const box = el('duelList');
+      box.innerHTML = '';
+      for (const item of DUEL_META) {
+        const sk = engine.getSkillById(item.id);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'duel-card' + (state.viewMode !== 'sequence' && state.skillId === item.id ? ' active' : '');
+        const beatLine = (sk.beats || []).map((bt) => {
+          const who = bt.actor === 'both' ? '양자' : bt.actor === 1 ? '모랄레스' : '프라치스';
+          return `${who}:${bt.kind}@${bt.frame}`;
+        }).join(' → ');
+        btn.innerHTML = `
+          <div class="duel-top">
+            <div class="duel-badges"><span class="d-tag ${item.badgeCls}">${item.badge}</span></div>
+            <span class="duel-frames">${sk.count}F</span>
+          </div>
+          <div class="duel-title">${item.shortTitle}</div>
+          <div class="duel-meta">${item.tacticalNote}</div>
+          <div class="duel-beats">${beatLine}</div>
+        `;
+        btn.addEventListener('click', () => {
+          if (state.viewMode === 'sequence') setViewMode('single');
+          state.skillId = item.id;
+          state.frame = 0;
+          state.lastTriggeredKey = '';
+          juice.clearEffects();
+          juice.resetTelemetry();
+          syncScrubberBounds();
+          renderDuelList();
+          renderBeatChips();
+          renderFrame();
+        });
+        box.appendChild(btn);
+      }
+    }
+
+    function renderBeatChips() {
+      const wrap = el('beatStrip');
+      wrap.innerHTML = '';
+      if (state.viewMode === 'sequence' && state.seqPlan) {
+        for (const seg of state.seqPlan.segments) {
+          if (seg.kind !== 'skill') continue;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'beat-chip peak';
+          btn.textContent = `F${seg.startFrame} · ${seg.step.titleKo.slice(0, 26)}`;
+          btn.addEventListener('click', () => {
+            state.frame = seg.startFrame;
+            juice.clearEffects();
+            renderFrame();
+          });
+          wrap.appendChild(btn);
+        }
+        return;
+      }
+      const sk = engine.getSkillById(state.skillId);
+      for (const [pf, lbl] of (sk.poses || [])) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'beat-chip' + (lbl.includes('★') ? ' peak' : '');
+        btn.textContent = `F${pf} · ${lbl}`;
+        btn.addEventListener('click', () => {
+          state.frame = pf;
+          state.playing = false;
+          el('btnPlay').textContent = '재생';
+          juice.clearEffects();
+          renderFrame({ triggerStaticImpact: true });
+        });
+        wrap.appendChild(btn);
+      }
+    }
+
+    function applyJuiceVisuals() {
+      const active = state.fx || state.viewMode === 'sync';
+      const cam = active ? juice.lastCam : { dx: 0, dy: 0, zoom: 0 };
+      const tf = `translate3d(${cam.dx.toFixed(2)}px, ${cam.dy.toFixed(2)}px, 0) scale(${(1 + cam.zoom).toFixed(4)})`;
+      if (state.viewMode === 'sync') {
+        syncCamRigOn.style.transform = tf;
+        singleCamRig.style.transform = '';
+        juice.drawOverlay(syncFxOverlay);
+        syncVignette.style.opacity = juice.vignetteAlpha.toFixed(3);
+        syncVignette.classList.toggle('gold', juice.vignetteGold);
+        singleVignette.style.opacity = '0';
+      } else {
+        singleCamRig.style.transform = state.fx ? tf : '';
+        syncCamRigOn.style.transform = '';
+        if (state.fx) {
+          juice.drawOverlay(fxOverlay);
+          singleVignette.style.opacity = juice.vignetteAlpha.toFixed(3);
+          singleVignette.classList.toggle('gold', juice.vignetteGold);
+        } else {
+          fxOverlay.getContext('2d').clearRect(0, 0, fxOverlay.width, fxOverlay.height);
+          singleVignette.style.opacity = '0';
+        }
+      }
+      if (state.fx && state.viewMode !== 'sync' && juice.callout.text && juice.callout.t < juice.callout.dur) {
+        const u = juice.callout.t / juice.callout.dur;
+        const s = 1 - 0.16 * Math.exp(-u * 14);
+        const alpha = u < 0.72 ? 1 : Math.max(0, 1 - (u - 0.72) / 0.28);
+        juiceCallout.textContent = juice.callout.text;
+        juiceCallout.className = `juice-callout ${juice.callout.tier}`;
+        juiceCallout.style.opacity = alpha.toFixed(3);
+        juiceCallout.style.transform = `translateX(-50%) scale(${s.toFixed(3)})`;
+      } else {
+        juiceCallout.style.opacity = '0';
+      }
+
+      const tCode = juice.lastTier;
+      const tierLabels = {
+        IDLE: '티어: 대기',
+        T0: 'T0 · 슬립/가드/회피 (0px)',
+        T1: 'T1 · 팁/카프/바디 단발 반동',
+        T2: 'T2 · 엘보/니킥/슬램 Trauma²',
+        T3: 'T3 · UFC 336 클라이맥스 KO!!',
+      };
+      el('chipTier').textContent = tierLabels[tCode] || '티어: 대기';
+      el('chipTier').className = 'j-chip ' + (tCode === 'T3' ? 't3' : tCode === 'T2' ? 't2' : tCode === 'T1' ? 't1' : '');
+      el('chipHitstop').textContent = `히트스톱: ${juice.hitstopRemaining > 0 ? Math.round(juice.hitstopRemaining * 1000) : juice.lastHitstopMs}ms`;
+      const pct = juice.stillnessPct();
+      el('chipStillness').textContent = `카메라 정지율: ${pct.toFixed(1)}% (기준 ≥85%)`;
+      el('chipStillness').className = 'j-chip ' + (pct >= 85 ? 'ok' : 't2');
+    }
+
+    function renderFrame({ triggerStaticImpact = false } = {}) {
+      const f = Math.round(state.frame);
+      const max = currentMaxFrame();
+      el('scrubber').value = f;
+      el('frameReadout').textContent = `F${f} / ${max}`;
+
+      let info;
+      if (state.viewMode === 'sequence' && state.seqPlan) {
+        info = engine.renderSequenceFrame(canvas, state.seqPlan, f, { fx: state.fx, stage: state.stage });
+        el('lblSkillTitle').textContent = info.stepTitle || 'UFC 336 프라치스 vs 모랄레스 5대 예상전 풀 무비';
+        el('lblBeatPhase').textContent = `풀 무비 F${f} / ${max} · ${info.beatLabel || ''}`;
+        el('skillDesc').textContent = 'UFC 336 실전 예상 전투 5종 연속 재생 — ① 장거리 타이 팁·카프킥 ↔ 201cm 어퍼컷·크로스 → ② 1R 폭격 ↔ 에드워즈식 왼손 워크오프 KO → ③ 수소폭탄 vs 원자폭탄 동시 크로스카운터 → ④ 래드키 요격 니 ↔ 유도 슬램·풀마운트 → ⑤ 360° 맞스핀 백엘보 KO';
+      } else if (state.viewMode === 'sync') {
+        info = engine.renderSkillFrame(syncOff, state.skillId, f, { lead: 0, outcome: state.outcome, fx: false, stage: state.stage });
+        engine.renderSkillFrame(syncOn, state.skillId, f, { lead: 0, outcome: state.outcome, fx: true, stage: state.stage });
+        const sk = engine.getSkillById(state.skillId);
+        el('lblSkillTitle').textContent = sk.ko;
+        el('lblBeatPhase').textContent = `F${f} / ${max} · ${info.beatLabel || ''} · ${state.outcome.toUpperCase()}`;
+        el('skillDesc').textContent = sk.description || '';
+      } else {
+        info = engine.renderSkillFrame(canvas, state.skillId, f, { lead: 0, outcome: state.outcome, fx: state.fx, stage: state.stage });
+        const sk = engine.getSkillById(state.skillId);
+        el('lblSkillTitle').textContent = sk.ko;
+        el('lblBeatPhase').textContent = `F${f} / ${max} · ${info.beatLabel || ''} · ${state.outcome.toUpperCase()}`;
+        el('skillDesc').textContent = sk.description || '';
+      }
+
+      const activeSkill = info?.skill || engine.getSkillById(state.skillId);
+      const localF = info?.frame ?? f;
+      const hitBeat = (activeSkill?.beats || []).find((bt) => bt.frame === localF);
+      const isStrike = Boolean(hitBeat && STRIKE_KINDS.has(hitBeat.kind));
+
+      const pill = el('stagePill');
+      pill.textContent = `F${String(f).padStart(2, '0')} / ${max}${isStrike ? ' · ★ IMPACT' : ''}`;
+      pill.classList.toggle('hit', isStrike);
+
+      const trigKey = `${activeSkill?.id || ''}:${localF}:${state.outcome}`;
+      if (hitBeat && (state.playing || triggerStaticImpact) && trigKey !== state.lastTriggeredKey) {
+        state.lastTriggeredKey = trigKey;
+        const poses = engine.getLastPoses?.() || [];
+        const pt = estimateImpactPoint(poses, hitBeat);
+        const allowFx = state.viewMode === 'sync' ? true : state.fx;
+        juice.triggerImpact(activeSkill, hitBeat, state.outcome, allowFx, state.audio && !triggerStaticImpact, pt);
+        if (triggerStaticImpact) juice.step(0.016);
+      }
+      applyJuiceVisuals();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      state.frame = 0;
+      state.lastTriggeredKey = '';
+      el('btnModeSingle').classList.toggle('active', mode === 'single');
+      el('btnModeSync').classList.toggle('active', mode === 'sync');
+      el('btnModeSeq').classList.toggle('active', mode === 'sequence');
+      el('singleStageWrap').hidden = mode === 'sync';
+      el('syncStageWrap').hidden = mode !== 'sync';
+      juice.clearEffects();
+      juice.resetTelemetry();
+      syncScrubberBounds();
+      renderDuelList();
+      renderBeatChips();
+      renderFrame();
+    }
+
+    el('btnModeSingle').addEventListener('click', () => setViewMode('single'));
+    el('btnModeSync').addEventListener('click', () => setViewMode('sync'));
+    el('btnModeSeq').addEventListener('click', () => { state.playing = true; el('btnPlay').textContent = '일시정지'; setViewMode('sequence'); });
+
+    el('btnPlay').addEventListener('click', () => {
+      state.playing = !state.playing;
+      el('btnPlay').textContent = state.playing ? '일시정지' : '재생';
+    });
+    el('btnPrev').addEventListener('click', () => {
+      state.playing = false; el('btnPlay').textContent = '재생';
+      state.frame = Math.max(0, Math.round(state.frame) - 1);
+      state.lastTriggeredKey = '';
+      renderFrame();
+    });
+    el('btnNext').addEventListener('click', () => {
+      state.playing = false; el('btnPlay').textContent = '재생';
+      state.frame = Math.min(currentMaxFrame(), Math.round(state.frame) + 1);
+      state.lastTriggeredKey = '';
+      renderFrame();
+    });
+    el('btnImpact').addEventListener('click', () => {
+      if (state.viewMode === 'sequence') setViewMode('single');
+      const sk = engine.getSkillById(state.skillId);
+      const beats = (sk.beats || []).filter((bt) => STRIKE_KINDS.has(bt.kind));
+      const cur = Math.round(state.frame);
+      const next = beats.find((bt) => bt.frame > cur) || beats[0];
+      if (!next) return;
+      state.playing = false; el('btnPlay').textContent = '재생';
+      state.frame = next.frame;
+      state.lastTriggeredKey = '';
+      juice.clearEffects();
+      renderFrame({ triggerStaticImpact: true });
+    });
+    el('scrubber').addEventListener('input', (e) => {
+      state.playing = false; el('btnPlay').textContent = '재생';
+      state.frame = Number(e.target.value);
+      state.lastTriggeredKey = '';
+      renderFrame();
+    });
+
+    document.querySelectorAll('.spd-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.speed = Number(btn.dataset.speed);
+        document.querySelectorAll('.spd-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+    document.querySelectorAll('.vib-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        juice.setIntensity(btn.dataset.vib);
+        document.querySelectorAll('.vib-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        el('fxPill').textContent = state.fx ? `4티어 쥬스+FX ON (${btn.textContent})` : 'FX OFF · 원화 검수';
+      });
+    });
+    document.querySelectorAll('.out-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.outcome = btn.dataset.out;
+        state.frame = 0; state.lastTriggeredKey = '';
+        document.querySelectorAll('.out-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderFrame();
+      });
+    });
+    el('btnFx').addEventListener('click', () => {
+      state.fx = !state.fx;
+      el('btnFx').classList.toggle('active', state.fx);
+      el('btnFx').textContent = state.fx ? '4티어 쥬스+FX 켜짐' : 'FX OFF (원화 검수)';
+      el('fxPill').textContent = state.fx ? '4티어 쥬스+FX ON' : 'FX OFF · 원화 검수';
+      if (!state.fx) juice.clearEffects();
+      renderFrame();
+    });
+    el('btnAudio').addEventListener('click', () => {
+      state.audio = !state.audio;
+      el('btnAudio').classList.toggle('active', state.audio);
+      el('btnAudio').textContent = state.audio ? '타격음 켜짐' : '타격음 꺼짐';
+    });
+    el('selStage').addEventListener('change', (e) => {
+      state.stage = e.target.value;
+      renderFrame();
+    });
+
+    let lastTs = performance.now();
+    let acc = 0;
+    const FRAME_MS = 1000 / 30;
+    function tick(now) {
+      const dtMs = Math.min(80, now - lastTs);
+      lastTs = now;
+      const dtSec = dtMs / 1000;
+      juice.step(dtSec);
+      if (state.playing && juice.hitstopRemaining <= 0) {
+        acc += dtMs * state.speed;
+        const max = currentMaxFrame();
+        let stepped = false;
+        while (acc >= FRAME_MS) {
+          acc -= FRAME_MS;
+          state.frame = (Math.round(state.frame) + 1) % (max + 1);
+          if (state.frame === 0) state.lastTriggeredKey = '';
+          stepped = true;
+        }
+        if (stepped) renderFrame();
+        else applyJuiceVisuals();
+      } else {
+        applyJuiceVisuals();
+      }
+      requestAnimationFrame(tick);
+    }
+
+    setViewMode(state.viewMode);
+    requestAnimationFrame(tick);
+
+    window.__PM_DUEL_SHOWCASE = {
+      ready: true,
+      state,
+      juice,
+      selectSkill(sid, frame = 0, opts = {}) {
+        if (opts.viewMode) setViewMode(opts.viewMode);
+        else if (state.viewMode === 'sequence') setViewMode('single');
+        if (sid) state.skillId = sid;
+        if (opts.outcome) state.outcome = opts.outcome;
+        if (opts.stage) state.stage = opts.stage;
+        if (typeof opts.fx === 'boolean') state.fx = opts.fx;
+        if (typeof opts.playing === 'boolean') {
+          state.playing = opts.playing;
+          el('btnPlay').textContent = state.playing ? '일시정지' : '재생';
+        }
+        state.frame = frame;
+        state.lastTriggeredKey = '';
+        if (opts.resetTelemetry) juice.resetTelemetry();
+        juice.clearEffects();
+        syncScrubberBounds();
+        renderDuelList();
+        renderBeatChips();
+        renderFrame({ triggerStaticImpact: Boolean(opts.triggerImpact) });
+      },
+      setVibration(mode) { juice.setIntensity(mode); },
+      measureStillness() {
+        return { stillnessPct: Number(juice.stillnessPct().toFixed(2)), total: juice.sampleTotal, still: juice.sampleStill };
+      },
+    };
+  </script>
+</body>
+</html>
