@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김단군 VS 진짜 치타 · 사바나 공방</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--text:#f8f5ed;--sub:#a3afba;--gold:#ffca68;--panel:#191d22;--line:#30363b}
+body{margin:0;background:#101316;color:var(--text);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em}main{max-width:1520px;margin:auto;padding:20px 4vw 30px}
+header,.line,.tools,nav,.bar,.intro,.group{display:flex;align-items:center;gap:10px}
+header,.line,.bar{justify-content:space-between}header{margin:4px 0 21px}a{color:var(--sub);text-decoration:none;font-size:13px}
+h1{font-size:clamp(22px,2.45vw,39px);letter-spacing:-.062em;margin:4px 0 0;font-weight:900}em{font-style:italic;color:var(--gold);font-size:.75em;margin:0 .19em}
+small{font-size:11px;color:var(--gold);font-weight:bold;letter-spacing:.12em}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;border:1px solid transparent;border-radius:7px;padding:9px 12px;background:#272d32;font-size:14px;font-weight:bold;touch-action:manipulation;white-space:nowrap}button:hover{background:#343b42}button:focus-visible{outline:2px solid var(--gold)}.hot,button[aria-pressed=true]{background:#413727;color:var(--gold);border-color:#725832}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;align-items:start;gap:21px}
+.movie{background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:0 13px 24px #0002}
+#stage{position:relative;line-height:0;background:#1b1c21;overflow:hidden}
+canvas{width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;cursor:pointer}
+#load{position:absolute;top:50%;text-align:center;width:100%;font-size:14px;line-height:1.4}
+.track{padding:8px 15px 14px}input{margin:0 0 8px;width:100%;accent-color:var(--gold);cursor:pointer}
+#time{font:12px ui-monospace,Consolas,monospace;color:#d6dce2;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#play{width:45px;color:#171a1f;background:var(--gold);font-size:16px}#prev,#next,#full{padding:7px 8px;background:transparent;font-size:17px}#full{font-size:20px}
+.bar button{height:38px} .bar{gap:0}.group{gap:5px} .tools{flex-wrap:wrap;gap:6px}.tools span{margin-right:6px;color:var(--sub);font-size:13px} .tools button{font-size:13px;padding:7px 11px}
+h2{font-size:23px;margin:0}.intro{padding:21px 0 9px}.intro b{font:600 14px ui-monospace,monospace;color:var(--gold)}
+p{margin:0 0 21px;line-height:1.53;color:#c1c8d0;font-size:15px;word-break:keep-all}
+aside{background:var(--panel);padding:11px;border-radius:12px}nav{gap:6px;border-bottom:1px solid var(--line);padding-bottom:11px}
+nav button{flex:1;font-size:14px;padding:11px 0}.entries{display:grid;gap:3px;margin:10px 0 0}
+.entries button{width:100%;display:grid;grid-template-columns:26px 1fr auto;align-items:center;text-align:left;gap:8px;background:transparent;border:0;padding:14px 10px}
+.entries button:hover{background:#242930}.entries button.on{background:#393326;color:var(--gold)}.entries b{font:600 12px ui-monospace,monospace;color:var(--sub)}
+.entries time{color:var(--sub);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.on time,.entries .on b{color:var(--gold)}
+footer{color:var(--sub);font-size:12px;line-height:1.6;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+.movie:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#000}.movie:fullscreen canvas{display:block;width:min(100vw,calc((100dvh - 85px)*1.7777));margin:auto}.movie:fullscreen #stage{background:black}
+@media(max-width:920px){main{padding:14px 14px 27px}.layout{grid-template-columns:1fr;gap:18px}.entries{grid-template-columns:1fr 1fr}header{margin-bottom:14px}h2{font-size:19px}.intro{padding-top:14px}p{font-size:14px;margin-bottom:13px}.tools button{padding:8px}.track{padding:5px 9px 9px}#time{font-size:11px}.bar button{font-size:12px;padding:6px;height:34px}.group{gap:2px}#play{width:32px}#prev,#next,#full{padding:3px 6px}.entries button{font-size:13px;padding:10px 5px;grid-template-columns:17px 1fr auto;gap:4px;white-space:normal;word-break:keep-all}.entries time{font-size:10px}aside{padding:8px}small{font-size:10px}}
+@media(max-width:470px){header a,.tools span{display:none}.entries time{display:none}.entries button{grid-template-columns:19px 1fr;padding:13px 5px}.tools button{font-size:12px}#time{font-size:10px}main{padding:12px 10px 20px}}
+</style></head>
+<body><main><header><div><small>ONE FOR ALL　/　WILD CARD</small><h1>김단군 <em>VS</em> 진짜 치타</h1></div><a href="../../all_characters_showcase.html">캐릭터 목록 ↗</a></header>
+<div class="layout"><section>
+<div class="movie" id="movie"><div id="stage"><canvas width="768" height="432" aria-label="김단군과 치타의 가상 대결"></canvas><div id="load">원화를 불러오는 중…</div></div>
+<div class="track"><input id="seek" aria-label="장면 탐색" type="range" min="0" max="373" step="1" value="0"><div class="bar">
+<div class="group"><button id="prev" aria-label="앞 장면">‹</button><button id="play" aria-label="재생 또는 일시정지">Ⅱ</button><button id="next" aria-label="다음 장면">›</button><span id="time"></span></div>
+<div class="group"><button id="speed">1×</button><button id="loop" aria-pressed="false">한 편 반복</button><button id="full" aria-label="전체 화면">⛶</button></div></div></div></div>
+<div class="intro"><b id="idx"></b><h2></h2></div><p id="phrase"></p>
+<div class="tools"><span>효과</span><button id="trail">잔상</button><button id="warp">공간 왜곡</button><button id="impact">충격 효과</button><button id="share">장면 링크 복사</button></div>
+</section>
+<aside><nav><button id="duel">대결 6</button><button id="solo">치타 동작 10</button></nav><div class="entries"></div></aside>
+</div><footer>가상 연출 · 60 fps　/　← → 프레임 이동　/　스페이스 재생<br>새 장면을 선택하면 기본 속도와 효과로 재생됩니다. 효과음은 편집용 영상에 포함됩니다.</footer></main>
+<script type="module" src="./app.js?portrait=2"></script></body></html>

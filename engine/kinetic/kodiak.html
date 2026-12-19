@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1110">
+<title>코디악 불곰 · XX급 디자인 &amp; 동작 도감 | ONE FOR ALL</title>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--gold:#ffca65;--amber:#e88c38;--ink:#111614;--line:#2b3430;--main:#f2f0e6;--mute:#a6b0aa;font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#0c100f;color:var(--main);word-break:keep-all}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 14% -150px,#3d2918,transparent 52%),radial-gradient(ellipse at 86% -120px,#1d302a,transparent 50%);min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,select{background:none;color:inherit;font:inherit;cursor:pointer;padding:0;border:0}
+button,a,select,input{touch-action:manipulation}
+button{border-radius:5px}
+button:hover,a:hover,button[aria-pressed=true]{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+main{margin:auto;max-width:1620px;padding:0 clamp(18px,4.4vw,80px) 52px}
+nav,header,.between,.rail,.meta,.head,.transport,.rails,.ticks,.tool,.mov,.facts,.navlinks{display:flex;align-items:center}
+nav,.between,header,.head,.rails{justify-content:space-between}
+nav{min-height:58px;border-bottom:1px solid var(--line);font:700 12px Consolas,monospace;color:var(--mute);letter-spacing:1.2px;gap:12px}
+.logo{font:bold italic 14px 'Segoe UI',sans-serif;letter-spacing:0;color:var(--main)}
+.logo i{color:var(--amber);font:900 17px sans-serif;letter-spacing:-3px;margin-right:9px}
+.navlinks{gap:18px;flex-wrap:wrap}
+.navlinks a{letter-spacing:-.2px;font:600 13px 'Malgun Gothic',sans-serif;color:#b8c7c1}
+.navlinks a:hover{color:var(--gold)}
+header{gap:18px;margin:22px 0 18px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,2.9vw,42px);letter-spacing:-2px;line-height:1.22}
+h1 small{letter-spacing:.08em;color:var(--mute);font:700 13px Consolas,monospace;margin-left:14px}
+.facts{gap:24px;color:var(--mute);font-size:12px}
+.facts b{display:block;font:700 19px/1.35 Consolas,monospace;color:var(--main)}
+.facts b.rankVal{color:#ffae57}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,24.5vw,380px);gap:clamp(18px,2.2vw,36px);align-items:start}
+main section{min-width:0}
+#player{background:var(--ink);border-radius:10px;overflow:hidden;border:1px solid #3c362e}
+canvas{display:block;width:100%;aspect-ratio:16/9}
+#arena{cursor:pointer;background:#151d1a;object-fit:contain;image-rendering:pixelated}
+#screen{position:relative}
+#player:fullscreen{display:flex;flex-direction:column;background:#060908;justify-content:center}
+#player:fullscreen #screen{min-height:0}
+#player:fullscreen canvas{height:100%;max-height:calc(100vh - 58px)}
+#loader{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);background:#0c1110d9;font-weight:700}
+.rail{height:12px;margin-top:-6px;position:relative}
+.rail input{height:20px;cursor:pointer;width:100%;appearance:none;margin:0;background:transparent}
+.rail input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--amber) var(--pc,0%),#3c4743 var(--pc,0%))}
+.rail input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;margin-top:-3.5px;background:var(--gold)}
+.rail input::-moz-range-thumb{background:var(--gold);border:none}
+.transport{padding:0 12px 6px;gap:7px}
+.transport button,.transport select{font-size:13px;min-height:36px;min-width:32px;font-weight:700;padding:0 6px}
+.transport button svg{display:block;margin:auto}
+.transport select{color:var(--gold)}
+option{color:#fff;background:#18211e}
+.grow{flex:1}
+#clock{font:600 13px Consolas,monospace;color:#b8c2bd}
+#play{color:var(--gold)}
+.rails{gap:14px;padding:16px 0 8px;flex-wrap:wrap;row-gap:8px}
+.rails h2{font-size:22px;letter-spacing:-1px;line-height:1.35}
+.meta{font-size:11px;color:#ffd096;gap:7px;white-space:nowrap}
+.meta:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+#explain{font-size:14.5px;letter-spacing:-.3px;color:#d6dfd8}
+#tired{cursor:pointer;margin-left:auto;flex-shrink:0;display:inline-flex;gap:7px;align-items:center;font:bold 13px 'Malgun Gothic',sans-serif;padding:7px 12px;border-radius:6px;border:1px solid #4d4034;color:#e6d6c3;background:#201914}
+#tired:after{content:'OFF';color:#a4998e;font:700 12px Consolas,monospace}
+#tired[aria-pressed=true]{border-color:#e49551;color:#ffdaa1;background:#362316}
+#tired[aria-pressed=true]:after{content:'ON';color:#ffb05e}
+.ticks{margin:14px 0;gap:6px}
+.ticks button{flex:1;background:#141c1a;border:1px solid #283430;text-align:left;padding:8px 10px;font-size:12.5px;letter-spacing:-.3px;color:#d7dfda}
+.ticks b{font:600 11px/1.5 Consolas,monospace;display:block;color:#a7b3ae;letter-spacing:.3px}
+.ticks button:hover,.ticks [aria-current=true]{border-color:#b37a42;background:#2c2219}
+.ticks [aria-current=true] b{color:#ffbc73}
+.panel{margin-top:12px;background:#121917;border:1px solid #27322e;border-radius:8px;padding:12px 14px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:8px}
+.panel-head h3{font-size:13px;color:var(--gold);letter-spacing:-.2px}
+.panel-head span{font:600 11px Consolas,monospace;color:var(--mute)}
+.tool{gap:6px;flex-wrap:wrap}
+.tool button,.tool select{color:#c0cdc7;background:#16201d;border:1px solid #303c37;min-height:35px;padding:5px 11px;font-size:12px;font-weight:700;border-radius:5px;white-space:nowrap}
+.tool button[aria-pressed=true],.tool button:hover,.tool select:focus{color:var(--gold);border-color:#a36e3b;background:#2b2118}
+.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:10px}
+.slider-row{display:grid;grid-template-columns:88px 1fr 44px;align-items:center;gap:8px;font-size:12px;color:#c7d2cc;white-space:nowrap}
+.slider-row output{font:700 12px Consolas,monospace;color:var(--gold);text-align:right}
+.slider-row output.dmg-hi{color:#ff895c}
+.slider-row output.dmg-zero{color:#7f8e88}
+.slider-row.dmg-all span{color:#ffca65;font-weight:700}
+.slider-row input[type=range]{width:100%;accent-color:var(--amber);cursor:pointer}
+aside{position:relative;min-height:0}
+.head{padding-bottom:8px}
+.head h2{font-size:17px;letter-spacing:-.7px}
+.head output{font:600 13px Consolas,monospace;color:var(--gold)}
+#groupFilter{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+#groupFilter button{font:700 11.5px 'Malgun Gothic',sans-serif;padding:4px 8px;border-radius:5px;background:#16201d;border:1px solid #2c3833;color:#b8c7c1;white-space:nowrap}
+#groupFilter button[aria-pressed=true],#groupFilter button:hover{color:var(--gold);border-color:#b37a42;background:#2d2116}
+#list{display:flex;flex-direction:column;gap:4px;max-height:600px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#5b4228 #111816}
+#list::-webkit-scrollbar{width:6px}
+#list::-webkit-scrollbar-track{background:#111816;border-radius:4px}
+#list::-webkit-scrollbar-thumb{background:#5b4228;border-radius:4px}
+.mov{width:100%;text-align:left;padding:7px 8px;gap:12px;position:relative;border:1px solid transparent;border-radius:6px}
+.mov[aria-current=true]{background:linear-gradient(95deg,#38291b,#1f1c18);border-color:#9e6c3a;box-shadow:inset 2px 0 var(--amber)}
+.mov:hover{background-color:#202724}
+.mov canvas{width:34%;border-radius:3px;flex:none;image-rendering:pixelated}
+.mov small,.mov strong{display:block}
+.mov small{color:var(--mute);font-size:11px}
+.mov strong{font-size:13.5px;letter-spacing:-.5px;line-height:1.45}
+.mov i{position:absolute;left:8px;bottom:7px;background:#0c1311e6;font:600 10px Consolas;padding:2px 4px;font-style:normal;color:var(--main)}
+.ladder{margin-top:16px;background:#111816;border:1px solid #29332f;border-radius:8px;padding:12px}
+.ladder h3{font-size:13px;color:#ffbc73;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.ladder h3 small{font:600 11px Consolas,monospace;color:var(--mute)}
+.tier-list{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.tier{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:8px;padding:5px 8px;border-radius:5px;background:#151d1b;border:1px solid #222c28;color:#c2cec8}
+.tier b{font:800 12px Consolas,monospace;color:#93a69e}
+.tier span{font-weight:600}
+.tier em{font:600 11px Consolas,monospace;font-style:normal;color:var(--mute)}
+.tier.is-x b{color:#70ffdf}
+.tier.is-kodiak{background:linear-gradient(95deg,#422b16,#221a14);border-color:#d98a3b;color:#fff7ec}
+.tier.is-kodiak b{color:#ffbc6b}
+.tier.is-kodiak em{color:#ffda85}
+.tier.is-hippo b{color:#ff8699}
+.tier.is-z{background:linear-gradient(95deg,#2b2517,#1a1b1f);border-color:#9e7b36}
+.tier.is-z b{color:#ffd874}
+#ref{margin-top:22px;border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#ref h3{font-size:13px;color:var(--gold);margin-bottom:5px}
+#ref p{font-size:13.5px;color:#b7c3bd}
+.quick{display:none}
+@media(max-width:1010px){
+  .layout{grid-template-columns:minmax(0,1fr) 268px}
+  .facts{gap:14px}
+  .sliders{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+  main{padding:0 14px 28px}
+  nav{min-height:46px}
+  .navlinks{gap:10px}
+  .navlinks a{font-size:11.5px;white-space:nowrap}
+  .layout{display:flex;flex-direction:column;gap:18px}
+  aside,main section{width:100%}
+  header{margin:12px 0;flex-wrap:wrap;gap:10px}
+  .facts,.wide{display:none}
+  h1{font-size:25px}
+  h1 small{display:block;margin:2px 0 0;font-size:11px}
+  .quick{position:relative;display:flex;align-items:center;gap:8px;height:42px;border:1px solid #594534;background:#201914;color:#f7ebd0;border-radius:6px;padding:0 12px;font:700 13px 'Malgun Gothic',sans-serif;margin-left:auto}
+  .quick output{font:700 12px Consolas,monospace;color:var(--gold)}
+  #quick{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+  .ticks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .ticks button{min-height:46px}
+  .tool button,.tool select,.transport button,.transport select{min-height:40px}
+  #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:none;overflow:visible;padding-right:0}
+  .mov{padding:5px;gap:8px;min-height:54px}
+  .mov canvas{width:38%}
+  .mov i{display:none}
+  .mov strong{font-size:12px}
+  #ref{grid-template-columns:1fr;gap:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<nav>
+ <a class="library-home" style="font-size:14px;font-weight:700;color:#78e8d4" href="../../all_characters_showcase.html?tab=animals">← 동물 도감</a>
+ <div class="navlinks"><a href="../../all_characters_showcase.html?tab=scenes">대결 장면 ↗</a></div>
+</nav>
+
+<header>
+  <div style="display:flex;align-items:center">
+    <!-- Custom XX Rank Amber-Gold & Grizzly-Bronze Emblem SVG -->
+    <svg id="kodiakBadge" role="img" aria-label="코디악 불곰 XX급" style="width:clamp(62px,6.8vw,92px);height:auto;margin-right:14px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 194">
+      <title>코디악 불곰 XX · 초대형 맹수 등급</title>
+      <defs>
+        <linearGradient id="kGold" x1=".2" y1="0" x2=".7" y2="1">
+          <stop stop-color="#fff8d1"/><stop offset=".25" stop-color="#ffd574"/><stop offset=".5" stop-color="#b96d24"/><stop offset=".78" stop-color="#ffea9c"/><stop offset="1" stop-color="#874214"/>
+        </linearGradient>
+        <linearGradient id="kAmb" x1=".15" y1="0" x2=".8" y2="1">
+          <stop stop-color="#ffe0ad"/><stop offset=".28" stop-color="#f28b30"/><stop offset=".62" stop-color="#9e4314"/><stop offset="1" stop-color="#4d1e0a"/>
+        </linearGradient>
+        <radialGradient id="kCore" cy=".62" r=".72">
+          <stop stop-color="#5e3315"/><stop offset=".55" stop-color="#29150a"/><stop offset="1" stop-color="#0d0805"/>
+        </radialGradient>
+        <g id="kWingL" stroke="#0d0805" stroke-width="2" stroke-linejoin="round">
+          <path fill="url(#kGold)" d="M76 64L10 34l16 32 12 4-15-2 17 26 16 4-13 0 16 18 26 9 10 14 20 1z"/>
+          <path fill="url(#kAmb)" d="M64 71L20 45l10 18 36 22zM64 89L30 76l10 14 26 10z"/>
+        </g>
+        <path id="kStar" d="M0-6L1.7-2 6-1.8 2.6 1 3.7 5.7 0 3.2-3.7 5.7-2.6 1-6-1.8-1.7-2Z" fill="#ffd973"/>
+        <path id="kX" d="M-24-34H-6L0-14 6-34H24L10-1 25 34H7L0 14-7 34H-25L-10-1Z"/>
+      </defs>
+      <use href="#kWingL"/><use href="#kWingL" transform="translate(280) scale(-1 1)"/>
+      <path d="M140 8L226 42 214 134 140 186 66 134 54 42Z" fill="#0d0805" stroke="#0d0805" stroke-width="7"/>
+      <path d="M140 8L226 42 214 134 140 186 66 134 54 42Z" fill="url(#kGold)" stroke="#fff0aa" stroke-width="1.8"/>
+      <path d="M140 19L213 49 203 127 140 171 77 127 67 49Z" fill="#140c07" stroke="#6b3e1b" stroke-width="2"/>
+      <path d="M140 24L207 52 198 124 140 165 82 124 73 52Z" fill="url(#kCore)" stroke="url(#kAmb)" stroke-width="4"/>
+      <g transform="translate(140 40)">
+        <use href="#kStar" transform="translate(-18 2) scale(1.08)"/>
+        <use href="#kStar" transform="translate(18 2) scale(1.08)"/>
+      </g>
+      <g transform="translate(140 102)">
+        <g transform="translate(-28 0) scale(.98)">
+          <use href="#kX" transform="translate(0 4)" stroke="#0d0805" stroke-width="8" fill="#3a1c08" stroke-linejoin="round"/>
+          <use href="#kX" stroke="#ffe5a3" stroke-width="2.4" fill="url(#kGold)"/>
+        </g>
+        <g transform="translate(28 0) scale(.98)">
+          <use href="#kX" transform="translate(0 4)" stroke="#0d0805" stroke-width="8" fill="#3a1c08" stroke-linejoin="round"/>
+          <use href="#kX" stroke="#ffe5a3" stroke-width="2.4" fill="url(#kAmb)"/>
+        </g>
+      </g>
+      <path d="M126 154L140 146 154 154 140 168Z" fill="#1b0e06" stroke="#ffd878" stroke-width="2"/>
+      <path d="M131 154L140 149 149 154 140 163Z" fill="url(#kAmb)"/>
+    </svg>
+    <div>
+      <h1>코디악 불곰<small>600 kg · 직립 2.9 m · 알래스카 거대 불곰</small></h1>
+    </div>
+  </div>
+  <label class="quick"><output id="shortCount"></output>동작<select id="quick" aria-label="동작 바로 선택"></select></label>
+  <div class="facts">
+    <span>괴수 등급<b class="rankVal">XX</b></span>
+    <span>치악력 · 발톱<b>1,160 PSI · 10 cm</b></span>
+    <span>실사 도트 표정<b>7종 + 33각도 3D</b></span>
+    <span>동작 도감<b>34종 · Phase 2</b></span>
+  </div>
+</header>
+
+<div class="layout">
+  <section>
+    <div id="player">
+      <div id="screen">
+        <canvas id="arena" width="1440" height="810" aria-label="코디악 불곰 디자인 및 동작 미리보기"></canvas>
+        <div id="loader">코디악 불곰 2D 실사 도트 원화를 불러오는 중…</div>
+      </div>
+      <div class="rail"><input type="range" id="slide" value="0" min="0" max="239" aria-label="프레임 이동"></div>
+      <div class="transport">
+        <button id="play" aria-label="재생"></button>
+        <button id="prev" aria-label="이전 프레임"></button>
+        <button id="next" aria-label="다음 프레임"></button>
+        <output id="clock">F000 / 239</output>
+        <div class="grow"></div>
+        <button id="audio" aria-pressed="false">소리</button>
+        <select id="rate" aria-label="재생 속도">
+          <option value="0.125">⅛×</option>
+          <option value="0.25">¼×</option>
+          <option value="0.5">½×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+        </select>
+        <button id="loop" aria-pressed="true">반복</button>
+        <button id="full" aria-label="전체 화면"></button>
+      </div>
+    </div>
+
+    <div class="rails">
+      <h2 id="title">01　설산 강가 경계와 호흡</h2>
+      <span class="meta" id="method">2D 도트 헤드 · 4족+2족 코드 리깅</span>
+      <button id="tired" aria-pressed="false" aria-label="지침 모드">지침 모드</button>
+    </div>
+    <p id="explain"></p>
+    <div class="ticks" id="ticks"></div>
+
+    <!-- 7-Expression Instant Switcher -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>2D 실사 도트 표정 전환 (7종)</h3>
+        <span>자동 연동 또는 수동 고정 검수</span>
+      </div>
+      <div class="tool" id="exprBar"></div>
+    </div>
+
+    <!-- Per-Zone Battle Damage Simulator (0% ~ 100%) -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>부위별 전투 상처 시뮬레이션 (0% ~ 100% · 유튜브 심의 안전)</h3>
+        <span id="dmgAvg">평균 0%</span>
+      </div>
+      <div class="tool" id="dmgPresets">
+        <button data-dmg="0">무상처 0%</button>
+        <button data-dmg="30">교전 초반 30%</button>
+        <button data-dmg="65">혈전 65%</button>
+        <button data-dmg="100">만신창이 100%</button>
+        <button id="dmgRand">부위 랜덤</button>
+      </div>
+      <div class="sliders">
+        <label class="slider-row dmg-all"><span>전체 일괄</span><input id="dmgAllSlider" type="range" min="0" max="100" step="1" value="0"><output id="dmgAllVal" class="dmg-zero">0%</output></label>
+        <label class="slider-row"><span>머리 · 안면</span><input id="dmgHeadSlider" type="range" min="0" max="100" step="1" value="0"><output id="dmgHeadVal" class="dmg-zero">0%</output></label>
+        <label class="slider-row"><span>목 · 갈기</span><input id="dmgNeckSlider" type="range" min="0" max="100" step="1" value="0"><output id="dmgNeckVal" class="dmg-zero">0%</output></label>
+        <label class="slider-row"><span>어깨혹 · 몸통</span><input id="dmgTorsoSlider" type="range" min="0" max="100" step="1" value="0"><output id="dmgTorsoVal" class="dmg-zero">0%</output></label>
+        <label class="slider-row"><span>앞다리</span><input id="dmgFrontSlider" type="range" min="0" max="100" step="1" value="0"><output id="dmgFrontVal" class="dmg-zero">0%</output></label>
+        <label class="slider-row"><span>뒷다리 · 둔부</span><input id="dmgHindSlider" type="range" min="0" max="100" step="1" value="0"><output id="dmgHindVal" class="dmg-zero">0%</output></label>
+      </div>
+    </div>
+
+    <!-- Code-Controllable Body Rig & Inspection Tools -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3>코드 제어 4족·2족 리깅 · 외관 검수</h3>
+        <button id="resetRig" style="font-size:12px;color:#ffbc73;font-weight:700;padding:2px 8px;border:1px solid #59432c">기본값 복원</button>
+      </div>
+      <div class="tool">
+        <select id="stage" aria-label="배경 무대">
+          <option value="alaska">알래스카 설산 강가 (기본)</option>
+          <option value="canyon">협곡 돌다리 (100대1 호환)</option>
+          <option value="paper">밝은 검수 무대</option>
+          <option value="green">크로마키 (#00FF00)</option>
+        </select>
+        <select id="zoom" aria-label="확대 배율">
+          <option value="1">1× 전신</option>
+          <option value="2.2">2.2× 얼굴·목 털 접합</option>
+          <option value="3.5">3.5× 도트 확대</option>
+        </select>
+        <select id="scaleRef" aria-label="체급 비교 실루엣">
+          <option value="off">체급 비교 OFF</option>
+          <option value="kim">김평균(174cm·75kg) 비교</option>
+          <option value="gorilla">실버백(220kg) 비교</option>
+          <option value="hippo">하마(1,800kg) 비교</option>
+          <option value="all">김평균 + 실버백 동시 비교</option>
+        </select>
+        <button id="bones" aria-pressed="false">관절·IK 보기</button>
+        <button id="fx" aria-pressed="true">이펙트</button>
+        <button id="flip" aria-pressed="false">좌우 반전</button>
+        <button id="roarBtn">2.9m 직립 포효</button>
+        <button id="snapTurnBtn">180° 2.5D 스냅턴</button>
+        <button id="sighBtn">깊은 한숨</button>
+        <button id="fallSeqBtn" aria-pressed="false">쓰러짐→재기상 연속</button>
+      </div>
+      <div class="sliders">
+        <label class="slider-row dmg-all"><span>2족 직립도</span><input id="rearSlider" type="range" min="0" max="100" step="1" value="0"><output id="rearVal">0%</output></label>
+        <label class="slider-row dmg-all"><span>지침도·호흡</span><input id="fatigueSlider" type="range" min="0" max="100" step="1" value="0"><output id="fatigueVal">0%</output></label>
+        <label class="slider-row"><span>고개 각도</span><input id="pitchSlider" type="range" min="-24" max="24" step="1" value="0"><output id="pitchVal">0°</output></label>
+        <label class="slider-row"><span>등 아치</span><input id="archSlider" type="range" min="-0.8" max="0.8" step="0.05" value="0"><output id="archVal">0.00</output></label>
+        <label class="slider-row"><span>털 윤기</span><input id="wetSlider" type="range" min="0" max="1" step="0.05" value="0.35"><output id="wetVal">35%</output></label>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="head"><h2>코디악 동작 도감 (34종)</h2><output id="count">01 / 34</output></div>
+    <div id="groupFilter" role="tablist" aria-label="동작 분류 필터"></div>
+    <div id="list"></div>
+
+    <div class="ladder">
+      <h3>육상 생물 전투 등급표 <small>C → Z</small></h3>
+      <div class="tier-list">
+        <div class="tier"><b>C</b><span>김평균 (일반 성인 남성)</span><em>75 kg</em></div>
+        <div class="tier is-x"><b>X</b><span>실버백 고릴라</span><em>220 kg</em></div>
+        <div class="tier"><b>X+</b><span>시베리아 호랑이 · 사자</span><em>250 kg</em></div>
+        <div class="tier is-kodiak"><b>XX</b><span>코디악 불곰 (현재 카드)</span><em>600 kg</em></div>
+        <div class="tier"><b>XX+</b><span>아프리카 물소 · 바다코끼리</span><em>1,000 kg</em></div>
+        <div class="tier is-hippo"><b>XXX</b><span>하마</span><em>1,800 kg</em></div>
+        <div class="tier"><b>XXX+</b><span>흰코뿔소</span><em>2,500 kg</em></div>
+        <div class="tier is-z"><b>Z</b><span>아프리카 코끼리 (절대 1황)</span><em>6,000 kg</em></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div id="ref">
+  <section><h3>전투에서의 역할</h3><p id="role"></p></section>
+  <section><h3>동작 · 리깅 설계</h3><p id="note"></p></section>
+  <section><h3>디자인 구조 (하이브리드 16비트 털 리깅)</h3><p>머리는 7표정 2D 실사 도트 시트(<code>kodiak-heads.png</code>)로 압도적 맹수 표정·송곳니·털결을 확보하고, 솟아오른 불곰 특유의 어깨 근육 혹·3겹 방향성 털 스트로크·평발 10cm 곡선 앞발톱·연속 4족↔2족 직립(<code>rear 0~100%</code>) 몸통을 단일 <code>720×405</code> 버퍼에서 합성해 1px 외곽선으로 통일했습니다.</p></section>
+  <section><h3>등급 선정 근거 (XX)</h3><p>실버백(220kg · X)과 호랑이(250kg · X+)를 압도하는 600kg 거구, 직립 2.9m 리치, 10cm 앞발톱 후려치기, 1,160 PSI 치악력을 반영해 대형 육식 맹수 최정점인 <strong>XX</strong> 등급으로 배정했습니다.</p></section>
+</div>
+</main>
+<script type="module" src="./kodiak-player.js"></script>
+</body>
+</html>

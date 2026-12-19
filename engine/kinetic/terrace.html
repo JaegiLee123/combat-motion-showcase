@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1415">
+<title>무너진 돌다리 · 김평균 100명 vs 실버백 | ONE FOR ALL</title>
+<link rel="stylesheet" href="terrace.css?v=delta9">
+</head>
+<body>
+<main>
+<nav><a href="average.html?move=relay" class="brand"><i>///</i> ONE FOR ALL</a>
+<div><a href="average.html?move=walk">김평균 C</a><a href="silverback.html?move=idle">실버백 X</a></div></nav>
+<header><div><p><span id="variant">협곡 편　/　맨손전</span></p><h1>김평균 100명 <em>VS</em> 실버백</h1></div>
+<div class="facts">성인 남성 174.4 cm · 75 kg<span></span>우두머리 <b>220 kg</b> · 화면 크기 1.3배</div></header>
+<section id="player" aria-label="무너진 돌다리 애니메이션">
+ <div class="viewport">
+  <canvas id="screen" width="1440" height="810" aria-label="김평균 백 명과 수컷 실버백의 2D 횡스크롤 공방"></canvas>
+  <div id="loading" role="status">협곡을 불러오는 중</div>
+ </div>
+ <div class="controls">
+  <div class="track"><div id="ticks"></div><input id="seek" type="range" min="0" max="10799" value="0" aria-label="프레임 탐색"></div>
+  <div class="bar">
+   <button id="play" class="icon" aria-label="재생"></button>
+   <button id="start" class="icon" aria-label="처음부터 재생"></button>
+   <button id="prev" class="icon" aria-label="이전 프레임"></button>
+   <button id="next" class="icon" aria-label="다음 프레임"></button>
+   <output id="clock">00:00 <span>/ 03:00</span></output><output id="index">F0000</output>
+   <div class="push"></div>
+   <button id="audio" class="icon" aria-label="소리 켜기" aria-pressed="false"></button>
+   <select id="speed" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+   <button id="wide" aria-pressed="false">전경</button>
+   <button id="expand" class="icon" aria-label="전체 화면"></button>
+  </div>
+ </div>
+</section>
+<section class="chapters">
+ <h2>무너진 돌다리 <span>180초　·　60 fps</span><strong id="now"></strong></h2>
+ <div id="cuts"></div>
+</section>
+<footer><div id="details">
+<button id="hud" aria-pressed="true">상태 표시</button>
+<button id="ids" aria-pressed="false">인물 번호</button>
+<button id="bones" aria-pressed="false">관절</button>
+<button id="boost" aria-pressed="true">뻗기 강화·잔상</button>
+<button id="warp" aria-pressed="true">공간 왜곡</button>
+<button id="fx" aria-pressed="true">충격 효과</button>
+<button id="muteFX">효과 끄기</button>
+<button id="stones" aria-pressed="false">추가 실험 · 돌 던지기</button>
+</div><button id="snap">현재 장면 저장 ↓</button></footer>
+<details class="model">
+<summary>전투 가능 인원과 실버백 HP · ST는 어떻게 계산하나요?</summary>
+<div>
+<section><b>전투 가능 인원</b>왼쪽 아래 숫자는 여전히 싸울 수 있는 인원입니다. 지원군도 처음부터 포함합니다. 넘어지거나 붙잡혀 움직이지 못하면 빠지고, 다시 일어나 싸울 때 돌아옵니다.</section>
+<section><b>HP · 충격 누적</b>공격 부위의 질량과 속도로 충격량을 구하고, 220 kg인 실버백의 몸 전체가 밀리는 데 쓰인 에너지만 누적합니다. 발차기와 몸통 돌진의 영향이 주먹보다 큽니다. 빗나가거나 막힌 공격은 제외합니다.</section>
+<section><b>ST · 고강도 운동 여력</b>왼쪽 숫자는 현재 여력, 오른쪽은 누적 피로를 반영한 상한입니다. 돌진·회전·들어 올리기에 힘을 쓰면 빠르게 소모되고, 힘을 덜 쓰면 회복합니다. 빗금은 이번 전투 중 회복할 수 없는 구간입니다.</section>
+</div>
+<p><strong>모델의 범위</strong>　실버백의 1.3배 확대는 화면 연출입니다. 전투 동작과 승패는 미리 연출했으며, HP와 ST는 이 동작에서 계산한 게임 지표입니다. 실제 부상 정도나 생존 확률을 예측하는 데 쓸 수 없습니다.</p>
+<p><strong>실버백</strong>　<a href="https://seaworld.org/animals/all-about/gorilla/characteristics/" target="_blank" rel="noopener">동부저지대고릴라 수컷 체중 범위</a>의 상단을 적용했습니다. <a href="https://pubmed.ncbi.nlm.nih.gov/10954620/" target="_blank" rel="noopener">고릴라 체성분 연구</a>의 소표본 근육 비율 37.3%를 가정하고, 사람의 근육량을 32 kg으로 두어 운동 여력을 환산했습니다. 실버백의 실제 격투 지구력은 미검증입니다.</p>
+<p><strong>김평균</strong>　75 kg으로 설정했습니다. <a href="https://link.springer.com/article/10.1007/s00414-020-02440-8" target="_blank" rel="noopener">남성 지원자 29명의 주먹 실험</a>에서 우세손 평균 속도 8.0 m/s, 유효 질량 2.93 kg, 충격량 22.84 N·s, 최대 힘 평균 1,665 N을 참고했습니다. 발차기와 몸통 돌진의 유효 질량은 체중의 7.5%, 30%로 가정했습니다.</p>
+<p><strong>충격 전달</strong>　공격 부위의 전진·상하 속도와 두 몸의 유효 질량으로 충격량 J를 추정합니다. 전신 반동 에너지 J²/(2 × 220 kg)를 누적합니다. HP의 기준은 신장 설정 1.70 m의 ¼만큼 무게중심을 들어 올리는 데 드는 일로 정했습니다. 이 기준과 HP 환산식은 연출용 가정입니다.</p>
+<p><strong>지구력</strong>　<a href="https://www.jssm.org/volume07/iss4/cap/jssm-07-512.pdf#page=3" target="_blank" rel="noopener">비훈련 남성의 30초 자전거 검사</a>에서 평균 8.6 W/kg, 최대 10.3 W/kg을 참고했습니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5371646/" target="_blank" rel="noopener">임계 파워 개념</a>을 응용해 사람의 지속 출력을 3 W/kg으로 가정했습니다. 백 명의 운동량을 따로 계산해 각자 지칠수록 다음 타격의 속도 상한을 낮춥니다.</p>
+<p><strong>지친 동작</strong>　ST와 상한이 낮아질수록 숨이 거칠어지고 어깨와 고개가 내려갑니다. 걷기, 질주, 공격과 회수에도 피로가 남습니다. 발목을 잡고 달리는 두 바퀴 회전은 액션 연출입니다. 손을 놓으면 사람의 무게중심은 손에서 분리되어 포물선을 그립니다.</p>
+<p><strong>들어 올리기와 탈진</strong>　75 kg인 사람을 끌어올리는 목표 높이와 놓는 속도로 필요한 일(위치 에너지와 운동 에너지)을 구합니다. 순간 여력이 바닥나면 동작이 끊기고, 실버백은 3초간 한 손으로 바닥을 짚고 숨을 고릅니다. 이때 헛손질의 세기는 평소의 38%입니다. 같은 체력에서 같은 공격을 맞으면 평소보다 HP가 3배 줄어듭니다. 현재 ST만 회복하며 최대 ST는 그대로입니다. 이 시간과 비율은 장면 연출을 위한 설정입니다.</p>
+<p><strong>회복과 피로</strong>　<a href="https://pubmed.ncbi.nlm.nih.gov/9241025/" target="_blank" rel="noopener">6초 단발·반복 전력 운동 연구</a>에서 반복 후의 회복 차이를 참고했습니다. 순간 여력은 6초 전력 운동, 빠른 에너지 공급 분담률 60%, 휴식 시 초기 회복 시정수 10초로 설정했습니다. 지속 출력을 초과한 일이 누적되면 최대 ST와 회복 속도가 함께 내려갑니다. 수치는 이 장면의 가정이며 실버백에 직접 적용할 실험 자료는 부족합니다.</p>
+</details>
+<aside>스페이스로 재생·정지　/　← → 한 프레임 이동　/　F 전체 화면　/　M 음악과 효과음</aside>
+</main>
+<script type="module" src="terrace-player.js?v=delta9"></script>
+</body></html>

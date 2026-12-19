@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1012"><title>실버백 · X급 동작 도감 | ONE FOR ALL</title>
+<link rel="icon" href="data:,"><style>
+:root{color-scheme:dark;--gold:#ffca65;--ink:#111719;--line:#2a3435;--main:#f1f1e9;--mute:#a6b1b1;font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#0b1012;color:var(--main);word-break:keep-all}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 14% -150px,#223530,transparent 52%);min-height:100vh}
+a{color:inherit;text-decoration:none}button,select{background:none;color:inherit;font:inherit;cursor:pointer;padding:0;border:0}button,a,select,input{touch-action:manipulation}button{border-radius:5px}button:hover,a:hover,button[aria-pressed=true]{color:var(--gold)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{margin:auto;max-width:1620px;padding:0 clamp(18px,4.4vw,80px) 52px}
+nav,header,.between,.rail,.meta,.head,.transport,.rails,.ticks,.tool,.mov,.facts{display:flex;align-items:center}
+nav,.between,header,.head,.rails{justify-content:space-between}nav{min-height:58px;border-bottom:1px solid var(--line);font:700 12px Consolas,monospace;color:var(--mute);letter-spacing:1.3px}
+.logo{font:bold italic 14px 'Segoe UI',sans-serif;letter-spacing:0;color:var(--main)}.logo i{color:var(--gold);font:900 17px sans-serif;letter-spacing:-3px;margin-right:9px}
+nav a{letter-spacing:-.25px;font:600 13px 'Malgun Gothic',sans-serif}
+header{gap:18px;margin:23px 0 20px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,2.9vw,42px);letter-spacing:-2px;line-height:1.25}h1 small{letter-spacing:.15em;color:var(--mute);font:bold 13px Consolas,monospace;margin-left:14px}
+.rank{display:grid;place-items:center;font:bold italic 26px Georgia;color:var(--gold);background:linear-gradient(150deg,#4c3925,#111619);border:1px solid #956a2f;border-radius:8px;width:45px;height:45px;margin-right:15px}
+.facts{gap:25px;color:var(--mute);font-size:12px}.facts b{display:block;font:700 19px/1.4 Consolas,monospace;color:var(--main)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,24.5vw,372px);gap:clamp(18px,2.2vw,38px);align-items:start}
+main section{min-width:0}#player{background:var(--ink);border-radius:10px;overflow:hidden;border:1px solid #344041}
+canvas{display:block;width:100%;aspect-ratio:16/9}#arena{cursor:pointer;background:#182220;object-fit:contain}#screen{position:relative}
+#player:fullscreen{display:flex;flex-direction:column;background:#060909;justify-content:center}#player:fullscreen #screen{min-height:0}#player:fullscreen canvas{height:100%;max-height:calc(100vh - 58px)}
+#loader{position:absolute;inset:0;display:grid;place-items:center;color:var(--gold)}[hidden]{display:none!important}
+.rail{height:12px;margin-top:-6px;position:relative}.rail input{height:20px;cursor:pointer;width:100%;appearance:none;margin:0;background:transparent}
+.rail input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(to right,var(--gold) var(--pc,0%),#3c484a var(--pc,0%))}
+.rail input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;margin-top:-3.5px;background:var(--gold)}
+.rail input::-moz-range-thumb{background:var(--gold);border:none}.transport{padding:0 12px 6px;gap:7px}
+.transport button,.transport select{font-size:13px;min-height:36px;min-width:32px;font-weight:700;padding:0 6px}.transport button svg{display:block;margin:auto}.transport select{color:var(--gold)}option{color:white;background:#182122}.grow{flex:1}
+#clock{font:600 13px Consolas,monospace;color:#b8c2c1}#play{color:var(--gold)}
+.rails{gap:14px;padding:18px 0 10px}.rails h2{font-size:22px;letter-spacing:-1px;line-height:1.35}
+.meta{font-size:11px;color:#9fe0cb;gap:7px;white-space:nowrap}
+.meta:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.meta[data-mode="2"]{color:var(--gold)}
+#explain{font-size:15px;letter-spacing:-.35px;color:#d6dfdb}
+.ticks{margin:16px 0;gap:6px}.ticks button{flex:1;background:#141c1e;border:1px solid #283437;text-align:left;padding:8px 12px;font-size:13px;letter-spacing:-.3px;color:#d7dfdf}
+.ticks b{font:600 11px/1.6 Consolas,monospace;display:block;color:#a7b3b6;letter-spacing:.3px}.ticks button:hover,.ticks [aria-current=true]{border-color:#936f38;background:#2e271e}.ticks [aria-current=true] b{color:var(--gold)}
+aside{position:relative;min-height:0}.head h2{font-size:17px;letter-spacing:-.7px}.head output{font:600 13px Consolas,monospace;color:var(--gold)}
+.head{padding-bottom:13px}.tool{gap:5px;flex-wrap:wrap}.tool button,.tool select,.tool a{color:#b7c5c6;background:#141c1f;border:1px solid #303a3c;min-height:35px;padding:6px 12px;font-size:12px;font-weight:bold;border-radius:5px}
+.tool button[aria-pressed=true],.tool button:hover,.tool select:focus{color:var(--gold);border-color:#7c6032;background:#2b261d}
+#list{max-height:clamp(410px,calc(36vw + 94px),762px);overflow:auto;scrollbar-width:thin;scrollbar-color:#354140 transparent;overscroll-behavior:contain;padding-right:7px;margin-top:10px}
+.mov{width:100%;text-align:left;padding:7px 8px;gap:13px;position:relative;margin:1px 0;border:1px solid transparent}
+.mov[aria-current=true]{background:linear-gradient(95deg,#383022,#21201c);border-color:#796139;box-shadow:inset 2px 0 var(--gold)}.mov:hover{background-color:#202729}
+.mov canvas{width:31%;border-radius:3px;flex:none}.mov small,.mov strong{display:block}.mov small{color:var(--mute);font-size:11px}.mov strong{font-size:14px;letter-spacing:-.5px;line-height:1.5}.mov i{position:absolute;left:8px;bottom:7px;background:#0c1313e6;font:600 10px Consolas;padding:2px 4px;font-style:normal;color:var(--main)}
+#hint{font-size:12px;color:#c9d8d6;padding:10px 0}
+#ref{margin-top:22px;border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+#ref h3{font-size:13px;color:var(--gold);margin-bottom:5px}#ref p{font-size:14px;color:#b7c3c3}#ref a{text-decoration:underline;text-underline-offset:3px}
+#detail{font-size:13px;color:var(--gold);white-space:nowrap}
+@media(max-width:1010px){.layout{grid-template-columns:minmax(0,1fr) 248px}.transport{gap:2px}.transport button{font-size:12px}.ticks button{padding:6px;font-size:12px}.facts{gap:15px}.mov{gap:9px}.mov strong{font-size:13px}}
+@media(max-width:800px){main{padding:0 14px 28px}nav{min-height:44px}.layout{display:flex;flex-direction:column;gap:19px}aside,main section{width:100%}header{margin:14px 0}.facts,.wide,h1 small{display:none}.rank{height:32px;width:32px;font-size:19px;margin-right:10px}h1{font-size:26px}#list{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-height:440px}.mov{padding:5px;gap:8px}.mov canvas{width:35%}.mov i{display:none}.mov small{font-size:10px}.mov strong{font-size:12px}.ticks{margin:11px 0;gap:3px}.ticks button{font-size:11px;line-height:1.4;padding:5px;align-self:stretch}.rails h2{font-size:19px}.rails{padding:13px 0 5px}#explain{font-size:13px}.tool button,.tool select,.tool a{padding:5px 8px;font-size:12px}#ref{grid-template-columns:1fr;gap:13px}#clock{font-size:11px}.transport{padding:0 5px 4px;gap:0}.transport button,.transport select{min-width:27px;font-size:11px;padding:1px 5px}.head{padding-bottom:8px}}
+@media(max-width:380px){main{padding:0 8px 24px}.mov canvas{width:30%}.mov{gap:5px}.mov strong{font-size:11px}.transport button,.transport select{padding:1px 3px}}
+.quick{display:none}
+@media(max-width:800px){
+  header{gap:5px;margin:10px 0}
+  .quick{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border:1px solid #4d5d57;background:#182420;color:#f7ebd0;border-radius:6px;padding:0 11px;font:bold 13px 'Malgun Gothic',sans-serif}
+  .quick output{font:700 12px Consolas,monospace;color:var(--gold)}
+  .quick:after{content:'';width:6px;height:6px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateY(-2px) rotate(45deg)}
+  .quick:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+  #quick{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
+  #detail{display:flex;align-items:center;min-height:42px}
+  .tool button,.tool select,.transport button,.transport select{min-height:41px}
+  .ticks button{min-height:49px}
+  #list{max-height:none;overscroll-behavior:auto;overflow:visible;grid-template-columns:repeat(2,minmax(0,1fr));padding-right:0}
+  .mov{min-height:52px}.mov strong{font-size:12px;letter-spacing:-.4px}
+  .rail input{height:24px}.rail input::-webkit-slider-thumb{width:14px;height:14px;margin-top:-5px}
+  .transport{padding:0 4px 1px}
+  .transport button{min-width:31px;white-space:nowrap}
+  @media(min-width:370px){.transport button{min-width:35px}.transport button,.transport select,#clock{font-size:12px}}
+}
+@media(max-width:365px){
+  #clock{font-size:10px;white-space:nowrap;letter-spacing:-.35px}
+  .transport button,.transport select{padding:1px 2px}
+  .quick{padding:0 8px;gap:6px}
+  .transport button{min-width:28px}
+  .transport select{max-width:48px}
+  #audio{font-size:10px}
+  .rails h2{font-size:17px;letter-spacing:-1px}.rails{gap:7px}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:1100px){
+  main{padding:0 max(10px,env(safe-area-inset-right)) 28px max(10px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+  header{grid-row:1;grid-column:1;min-height:46px;margin:0}
+  #silverBadge{width:47px!important;margin-right:8px!important}
+  h1{font-size:21px;letter-spacing:-1px}h1 small{font-size:11px;letter-spacing:1px}
+  .quick,.facts,.logo{display:none}
+  nav{grid-row:1;grid-column:2;border:0;min-height:44px}
+  .layout,#ref{grid-column:1/-1}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(192px,28vw,296px);gap:14px}
+  #player:not(:fullscreen) #arena{height:min(calc(40vw - 18px),calc(100vh - 105px));height:min(calc(40vw - 18px),calc(100dvh - 105px));aspect-ratio:auto;background:#0d1517}
+  .transport{padding:0 3px 1px;gap:0}.transport button,.transport select{min-height:40px;padding:1px 4px;font-size:12px}
+  .head{padding:0 0 4px}.head h2{font-size:14px}
+  .tool button,.tool select{min-height:38px;padding:4px 8px}
+  #list{margin-top:6px;display:block;max-height:calc(100vh - 124px);max-height:calc(100dvh - 124px);padding:0;overflow:auto;overscroll-behavior:contain}
+  .mov{gap:8px;padding:4px;min-height:48px}.mov strong{font-size:12px}.mov small{font-size:10px}.mov canvas{width:31%}.mov i{display:none}
+  #clock{font-size:11px}.rails{padding-top:10px}
+}
+@media(max-width:630px) and (orientation:landscape){
+  .transport button,.transport select{padding:1px 2px;font-size:11px;min-width:27px}
+  #clock{letter-spacing:-.5px;font-size:10px}
+}
+#tired{cursor:pointer;margin-left:auto;flex-shrink:0;display:inline-flex;gap:7px;align-items:center;font:bold 13px 'Malgun Gothic',sans-serif;padding:8px 12px;border-radius:6px;border:1px solid #476659;color:#c6e0d5;background:#182420}
+#tired:after{content:'OFF';color:#9fb0aa;font:700 12px Consolas,monospace}
+#tired[aria-pressed=true]{border-color:#e49551;color:#ffdaa1;background:#362319}
+#tired[aria-pressed=true]:after{content:'ON';color:#ffb05e}
+#tired:hover{border-color:#f2c36c}
+.rails{flex-wrap:wrap;row-gap:7px}
+@media(max-width:680px){.quick{white-space:nowrap;font-size:12px}.metaTitle small{white-space:nowrap;font-family:'Malgun Gothic',sans-serif}.metaTitle svg{margin-right:6px!important}.rails h2{flex:1 1 136px;font-size:17px;word-break:keep-all}.rails .meta{display:none}#tired{font-size:12px;padding:8px 9px}h1 small{display:block;font-size:11px;letter-spacing:0;margin:2px 0 0}}
+@media(max-width:345px){.rails{gap:4px}.rails h2{font-size:15px;letter-spacing:-.7px}.quick{gap:4px;padding:0 6px}.quick output{font-size:11px}#tired{padding:8px 6px;gap:4px}}
+#endings:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0}
+#endings button{display:flex;align-items:baseline;justify-content:center;gap:6px;padding:9px 3px;border:1px solid #354644;background:#172222;color:#d1e0d8;font:600 13px 'Malgun Gothic',sans-serif}
+#endings small{color:#8fa49d;font:700 11px Consolas,monospace}
+#endings button:is(:hover,[aria-current=true]){border-color:#c59a5a;background:#352b1c;color:#ffdd99}
+#endings [aria-current=true] small{color:#f4b957}
+@media(max-width:660px){#endings:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}#endings button{padding:9px 1px;font-size:12px}}
+</style></head><body><main>
+<nav><a style="color:#78e8d4;font-weight:700" href="../../all_characters_showcase.html?tab=animals">← 동물 도감</a><a id="detail" href="./silverback-report.html" target="_blank" rel="noopener">전투 설계서 ↗</a></nav>
+<header><div class="metaTitle" style="display:flex;align-items:center"><svg id="silverBadge" role="img" aria-label="실버백 X급" style="width:clamp(52px,6vw,82px);height:auto;margin-right:12px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 194" width="512" height="388">
+<title>실버백 X · 특별 등급</title>
+<defs>
+ <linearGradient id="gold" x1=".32" y1="0" x2=".6" y2="1">
+ <stop stop-color="#fff9ca"/><stop offset=".2" stop-color="#ffe581"/><stop offset=".36" stop-color="#c07623"/><stop offset=".5" stop-color="#fff2ac"/><stop offset=".73" stop-color="#f7a531"/><stop offset=".87" stop-color="#9a4e19"/><stop offset="1" stop-color="#ffd57a"/></linearGradient>
+ <linearGradient id="x" x1=".11" y1="0" x2=".74" y2=".94">
+ <stop stop-color="#ffe47b"/><stop offset=".27" stop-color="#fffeeb"/><stop offset=".52" stop-color="#ffd36c"/><stop offset=".6" stop-color="#e59323"/><stop offset=".87" stop-color="#ffe79b"/><stop offset="1" stop-color="#ffbf37"/></linearGradient>
+ <linearGradient id="wing" x1=".15" y1="0" x2=".41" y2=".9">
+ <stop stop-color="#ecfff8"/><stop offset=".28" stop-color="#4aefc2"/><stop offset=".57" stop-color="#169d89"/><stop offset="1" stop-color="#08464c"/></linearGradient>
+ <radialGradient id="core" cy=".65" r=".7"><stop stop-color="#158879"/><stop offset=".48" stop-color="#0a3938"/><stop offset="1" stop-color="#06131e"/></radialGradient>
+ <linearGradient id="ruby" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#70ffdf"/><stop offset="1" stop-color="#00a882"/></linearGradient>
+ <g id="wingL" stroke="#08151c" stroke-width="2" stroke-linejoin="round">
+  <path fill="url(#gold)" d="M75 64L3 34l15 33 11 4-16-4 17 27 15 4-14-1 16 19 27 9 10 16 22 1z"/>
+  <path fill="url(#wing)" d="M63 71L12 43l11 19 40 23zM62 88L24 75l11 14 29 10zM66 103l-24-3 10 11 20 7z"/>
+  <path fill="#ffedac" stroke="none" d="M9 39l61 27-11 2zM24 71l39 11-3 4zM41 98l23 1v3z"/>
+ </g>
+ <path id="star" d="M0-6L1.6-2 6-1.8 2.6 1 3.7 5.7 0 3.2-3.7 5.7-2.6 1-6-1.8-1.6-2Z" fill="#ffda74"/>
+ <path id="cross" d="M76 58H113L128 81 144 58H180L146 98 181 140H141L126 116 108 140H73L108 97Z"/>
+</defs>
+<use href="#wingL"/><use href="#wingL" transform="translate(256) scale(-1 1)"/>
+<path d="M128 5L206 42 196 132 128 189 60 132 50 42Z" fill="#06121a" stroke="#06161a" stroke-width="7"/>
+<path d="M128 5L206 42 196 132 128 189 60 132 50 42Z" fill="url(#gold)" stroke="#fff4a4" stroke-width="1.8"/>
+<path d="M128 7L128 29 65 52 50 42Z" fill="#fff9ca"/><path d="M206 42L188 53 182 122 196 132Z" fill="#98501e"/>
+<path d="M60 132L75 122 128 168V189Z" fill="#ae6223"/>
+<path d="M128 18L194 48 185 126 128 174 71 126 62 48Z" fill="#071c23" stroke="#613a1f" stroke-width="2"/>
+<path d="M128 23L189 51 181 123 128 168 75 123 67 51Z" fill="url(#core)" stroke="url(#wing)" stroke-width="4"/>
+<path d="M128 29L180 55 128 62 77 55Z" fill="#18574f"/><path d="M75 65L112 106 80 119Z" fill="#143e42"/>
+<path d="M180 63L178 120 143 104Z" fill="#0c252f"/>
+<path d="M88 128L128 160 166 127 128 141Z" fill="#0a1f29"/>
+<g transform="translate(128 38)"><use href="#star" transform="translate(-24 5) scale(.84)"/><use href="#star" transform="translate(24 5) scale(.84)"/><use href="#star" transform="scale(1.36)"/></g>
+<use href="#cross" transform="translate(0 5)" stroke="#060e17" stroke-width="9" fill="#1c1714" stroke-linejoin="round"/>
+<use href="#cross" transform="translate(0 5)" fill="#a05518"/>
+<use href="#cross" stroke="#583016" stroke-width="3" fill="url(#x)"/>
+<path d="M76 58H113L128 81 129 96 109 65 93 65 116 97H108Z" fill="#fffcdf"/>
+<path d="M76 58L97 68 116 97H108Z" fill="#bb711d"/>
+<path d="M128 81L144 58H180L164 65H149L129 96Z" fill="#fff8c2"/>
+<path d="M180 58L146 98H135L160 69Z" fill="#ac5915"/>
+<path d="M181 140L146 98H135L159 131Z" fill="#fff4b9"/>
+<path d="M181 140H141L126 116V103L147 132Z" fill="#ad5918"/>
+<path d="M73 140L108 97H116L95 129Z" fill="#fff9dd"/>
+<path d="M73 140L100 132 126 103 126 116 108 140Z" fill="#d8841b"/>
+<path d="M114 158L128 149 142 158 128 174Z" fill="#13212d" stroke="#ffdc7a" stroke-width="2.2"/>
+<path d="M119 158L128 152 137 158 128 169Z" fill="url(#ruby)"/><path d="M119 158H137L128 152Z" fill="#f9ffda"/>
+<path fill="white" d="M69 27l2 13 12 2-12 2-2 14-2-14-13-2 13-2zM165 110l1 8 8 1-8 1-1 8-1-8-9-1 9-1z"/>
+</svg>
+<h1>실버백<small>220 kg · 수컷 우두머리</small></h1></div>
+<label class="quick"><output id="shortCount"></output>동작 선택<select id="quick" aria-label="동작 바로 선택"></select></label>
+<div class="facts"><span>특별 등급<b>X</b></span><span>전용 동작<b>38종</b></span><span>컨디션<b>일반 · 지침</b></span></div></header>
+<div class="layout"><section>
+<div id="player"><div id="screen"><canvas id="arena" width="1440" height="810" aria-label="실버백 동작 재생 화면"></canvas><div id="loader">실버백 원화를 불러오는 중</div></div>
+<div class="rail"><input type="range" id="slide" value="0" min="0" max="199" aria-label="프레임 이동"></div>
+<div class="transport"><button id="play" aria-label="재생"></button><button id="prev" aria-label="이전 프레임"></button><button id="next" aria-label="다음 프레임"></button>
+<output id="clock"></output><div class="grow"></div>
+<button id="audio" aria-pressed="false">소리</button><select id="rate" aria-label="재생 속도"><option value=".125">⅛×</option><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select>
+<button id="loop" aria-pressed="true">반복</button><button id="full" aria-label="전체 화면"></button></div></div>
+<div class="rails"><h2 id="title"></h2><span class="meta" id="method"></span><button id="tired" aria-pressed="false" aria-label="지침 모드">지침 모드</button></div>
+<p id="explain"></p><div class="tool" id="groundSet" hidden><button id="groundPlay" aria-pressed="false">쓰러짐 → 호흡 → 기상 연속 재생</button></div><div id="endings" role="group" aria-label="사망 장면 선택" hidden></div><div class="ticks" id="ticks"></div>
+<div class="between"><div class="tool"><button id="boost" aria-pressed="true">뻗기 강화</button><button id="warp" aria-pressed="true">공간 왜곡</button><button id="fx" aria-pressed="true">충격 연출</button><b id="onCount" style="color:#ffca65;font:700 12px Consolas">3/3 ON</b></div></div><div class="tool" style="margin-top:8px"><button id="bones" aria-pressed="false">관절 보기</button><button id="paper" aria-pressed="false">단색 배경</button><select id="trial" aria-label="실측 보행 표본"><option value="-1">5회 평균</option><option value="0">MT 1회</option><option value="1">MT 2회</option><option value="2">MT 3회</option><option value="3">MT 4회</option><option value="4">MT 5회</option></select><button id="flip" aria-pressed="true">좌우 반전</button><button id="bare" aria-pressed="false">맨손</button><button id="target" aria-pressed="true" hidden>타격구</button><button id="copy">링크 복사</button></div><p id="hint" hidden></p>
+</section><aside><div class="head"><h2>동작 선택</h2><output id="count"></output></div><div class="tool"><select id="filter" aria-label="동작 분류"><option value="">전체 동작</option></select><button id="all" aria-pressed="false">이어 보기</button></div><div id="list"></div></aside></div>
+<div id="ref"><section><h3>전투에서의 역할</h3><p id="role"></p></section><section><h3>동작 설계</h3><p id="note"></p></section><section><h3>관찰 자료</h3><p>220kg은 우두머리 캐릭터 설정입니다. 서부로랜드고릴라 수컷 MT(185.2kg)의 좁은 보 위 보행 5회. X는 게임 특별 등급입니다. 경기 기록과 공격 수치를 실측으로 해석할 수 없습니다.</p></section><section><h3>원자료와 변환</h3><p>© A. Ito &amp; N. Ogihara · <a href="https://doi.org/10.5281/zenodo.21784326">19개 지점 좌표</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. 진행 방향을 통일하고 측면에 투영한 뒤 평지 접지와 원화 비율에 맞게 조정했습니다.</p></section></div>
+</main><script type="module">import './silver-player.js?v=20261219_224021_gemini';</script></body></html>

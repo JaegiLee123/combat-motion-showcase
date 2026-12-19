@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100f15">
+<link rel="icon" href="data:,">
+<title>전성기 마이크 타이슨 · 캐릭터 에셋</title>
+<link rel="stylesheet" href="./tyson.css">
+</head>
+<body>
+<header><div class="nav"><a id="home" href="../../all_characters_showcase.html">← 캐릭터</a><span class="brand"><b>IRON</b> TYSON <i>/</i> MOTION BANK</span><a id="fight" href="../../all_characters_showcase.html?char=tyson">공방 보기 ↗</a></div></header>
+<main>
+<div class="headline"><h1>전성기 마이크 타이슨</h1><span>동작 30종 <i>/</i> 표정 17종</span></div>
+<div class="desk">
+<section class="editor">
+ <div class="panel">
+ <div class="toolbar"><div class="left"><span id="ord">01</span><strong id="name">피카부 6–4</strong></div>
+ <div class="tools"><button id="fx" aria-pressed="true">FX ON</button><button id="flip" aria-pressed="false">좌우 반전</button><button id="mat" aria-pressed="false" aria-label="투명 배경 확인" title="투명 배경 확인"><span></span></button></div>
+ </div>
+ <div id="stage" class="stage">
+ <canvas width="432" height="248" id="ring" aria-hidden="true"></canvas><div class="shadow"></div>
+ <div class="tick"><span id="phase">준비</span></div>
+ <div class="status">60 FPS</div>
+ <canvas width="432" height="248" id="actor" aria-label="타이슨 단독 캐릭터 동작"></canvas>
+ <div id="loading">캐릭터 불러오는 중</div>
+ </div>
+ <div class="transport">
+  <div class="rail"><div id="marks"></div><input id="frame" type="range" min="0" value="0" max="95" aria-label="현재 프레임"></div>
+  <div class="controls">
+  <div class="player"><button id="prev" title="이전 프레임 (←)" aria-label="이전 프레임">◂Ⅰ</button><button id="play" aria-label="재생 또는 일시 정지">Ⅱ</button><button id="next" title="다음 프레임 (→)" aria-label="다음 프레임">Ⅰ▸</button></div>
+  <output id="counter">000 / 095</output>
+  <div class="right"><button id="cue">타점 F58</button><select id="speed" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div>
+  </div>
+ </div>
+ </div>
+ <div class="strip" aria-label="효과 설정">
+   <button id="boost" aria-pressed="true">타격 강조</button>
+   <button id="warp" aria-pressed="true">충격 굴절</button>
+   <button id="impact" aria-pressed="true">궤적과 잔상</button>
+   <button id="audio" aria-pressed="false">효과음 끔</button>
+ </div>
+ <div id="events" aria-label="동작 시점"></div><p id="description"></p>
+ <div class="panel expressions">
+  <div class="label"><h2>표정</h2><span id="currentFace"></span><button id="auto" aria-pressed="true">자동 전환</button></div>
+  <div id="faces"></div>
+ </div>
+</section>
+<aside>
+ <div class="panel motion"><div class="label"><h2>전체 동작</h2><span id="clipCount">30종</span>
+   <button id="movePrev" aria-label="이전 동작" title="이전 동작 (↑)">↑</button><button id="moveNext" aria-label="다음 동작" title="다음 동작 (↓)">↓</button>
+  </div>
+ <div id="clips"></div></div>
+ <div class="panel export">
+   <div class="label"><h2>에셋 저장</h2><span>RGBA</span></div>
+   <button id="sheet">투명 PNG 시트 ↓</button>
+   <div class="files"><button id="single">현재 컷</button><button id="meta">관절 JSON</button><button id="heads">표정 시트</button></div>
+   <small>한 칸 432 × 248 px · 가로 8칸<br>화면의 표정, 방향, FX 설정이 저장됩니다.</small>
+ </div>
+</aside>
+</div>
+</main>
+<script type="module" src="./tyson-player.js"></script>
+</body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a101c">
+<link rel="icon" href="data:,">
+<title>오타니 쇼헤이 · 캐릭터 에셋</title>
+<link rel="stylesheet" href="./ohtani.css?layout=depth3">
+</head>
+<body>
+<header><div class="nav"><a id="home" href="../../all_characters_showcase.html">← 캐릭터</a><span class="brand"><b>17</b> OHTANI <i>/</i> MOTION BANK</span><a id="fight" href="../../all_characters_showcase.html?char=ohtani">공방 보기 ↗</a></div></header>
+<main>
+<div class="headline"><h1>오타니 쇼헤이</h1><span>동작 20종 <i>/</i> 표정 14종</span></div>
+<div class="desk">
+<section class="editor">
+ <div class="panel">
+ <div class="toolbar"><div class="left"><span id="ord">01</span><strong id="name">양손 배럴 풀스윙</strong></div>
+ <div class="tools"><button id="fx" aria-pressed="true">FX ON</button><button id="flip" aria-pressed="false">좌우 반전</button><button id="mat" aria-pressed="false" aria-label="투명 배경 확인" title="투명 배경 확인"><span></span></button></div>
+ </div>
+ <div id="stage" class="stage">
+ <div class="grid"></div><div class="floor"></div><div class="shadow"></div>
+ <div class="tick"><span id="phase">준비</span></div>
+ <div class="status">60 FPS</div>
+ <canvas width="432" height="272" id="actor" aria-label="오타니 단독 캐릭터 동작"></canvas>
+ <div id="loading">캐릭터 불러오는 중</div>
+ </div>
+ <div class="transport">
+  <div class="rail"><div id="marks"></div><input id="frame" type="range" min="0" value="0" max="95" aria-label="현재 프레임"></div>
+  <div class="controls">
+  <div class="player"><button id="prev" title="이전 프레임 (←)" aria-label="이전 프레임">◂Ⅰ</button><button id="play" aria-label="재생 또는 일시 정지">Ⅱ</button><button id="next" title="다음 프레임 (→)" aria-label="다음 프레임">Ⅰ▸</button></div>
+  <output id="counter">000 / 095</output>
+  <div class="right"><button id="cue">타점 F38</button><select id="speed" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div>
+  </div>
+ </div>
+ </div>
+ <div id="events" aria-label="동작 시점"></div><p id="description"></p>
+ <div class="panel expressions">
+  <div class="label"><h2>표정</h2><span id="currentFace"></span><button id="auto" aria-pressed="true">자동 전환</button></div>
+  <div id="faces"></div>
+ </div>
+</section>
+<aside>
+ <div class="panel motion"><div class="label"><h2>전체 동작</h2><span id="clipCount">20종</span>
+   <button id="movePrev" aria-label="이전 동작" title="이전 동작 (↑)">↑</button><button id="moveNext" aria-label="다음 동작" title="다음 동작 (↓)">↓</button>
+  </div>
+ <div id="clips"></div></div>
+ <div class="panel export">
+   <div class="label"><h2>에셋 저장</h2><span>RGBA</span></div>
+   <button id="sheet">투명 PNG 시트 ↓</button>
+   <div class="files"><button id="single">현재 컷</button><button id="meta">관절 JSON</button><button id="heads">표정 시트</button></div>
+   <small>한 칸 432 × 272 px · 가로 8칸<br>화면의 표정, 방향, FX 설정이 저장됩니다.</small>
+ </div>
+</aside>
+</div>
+</main>
+<script type="module" src="./ohtani-player.js?layout=bank4"></script>
+</body></html>

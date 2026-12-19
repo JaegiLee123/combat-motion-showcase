@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12"><title>호랑이 vs 사자 · 방금게임즈</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./theater.css?detail4"></head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="prev-i" viewBox="0 0 24 24"><path d="M5 5v14M19 5l-10 7 10 7z"/></symbol>
+<symbol id="next-i" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z"/></symbol>
+<symbol id="play-i" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l14 8-14 8z"/></symbol>
+<symbol id="pause-i" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="sound-i" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q6 7 0 14"/></symbol>
+<symbol id="silent-i" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6l-6 6"/></symbol>
+<symbol id="full-i" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="again-i" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 1 1 1 9M4 3v6h6"/></symbol>
+<symbol id="repeat-i" viewBox="0 0 24 24"><path d="M3 11V9a3 3 0 013-3h14l-3-3m3 3-3 3M21 13v2a3 3 0 01-3 3H4l3 3m-3-3 3-3"/></symbol>
+</defs></svg>
+<main>
+<header>
+ <div><a class="brand" href="../../all_characters_showcase.html?tab=animals" style="text-decoration:none"><svg viewBox="0 0 30 24" width="29" fill="currentColor"><path d="M1 23L9 4 16 0 4 23zm8-1L18 4 23 1 13 22zm9-3L25 4 30 1 21 19z"/></svg>← 동물 도감</a>
+ <h1><span>호랑이</span> <i>VS</i> <span>사자</span></h1></div>
+ <div class="terms"><b>180<span>kg</span></b> 동체급<small></small><b>22<span>°C</span></b></div>
+</header>
+<div class="layout">
+<section>
+ <div id="stage">
+  <div class="movie"><canvas id="screen" aria-label="호랑이와 사자의 픽셀 애니메이션" width="768" height="432"></canvas>
+   <div id="load">지형과 두 맹수를 불러오는 중…</div>
+   <button id="unlock" aria-label="소리 켜기"><svg><use href="#sound-i"/></svg>소리 켜기</button>
+   <button id="resume" aria-label="이어서 재생" hidden><svg><use href="#play-i"/></svg></button>
+  </div>
+  <div class="scrub"><div id="range" hidden></div><div id="marks"></div><input type="range" id="seek" aria-label="프레임 탐색" min="0" max="407" value="0" step="1"></div>
+  <div class="control">
+   <button id="prev" title="이전 장면" aria-label="이전 장면"><svg><use href="#prev-i"/></svg></button>
+   <button id="play" title="재생 또는 정지 (Space)" aria-label="일시정지"><svg><use href="#pause-i"/></svg></button>
+   <button id="next" title="다음 장면" aria-label="다음 장면"><svg><use href="#next-i"/></svg></button>
+   <output id="time"></output>
+   <span class="grow"></span>
+   <button id="repeat" title="한 장면 반복" aria-label="한 장면 반복" aria-pressed="false"><svg><use href="#repeat-i"/></svg></button>
+   <select id="rate" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+   <button id="sound" title="효과음 끄기" aria-label="효과음 끄기" aria-pressed="true"><svg><use href="#sound-i"/></svg></button>
+   <button id="full" title="전체 화면" aria-label="전체 화면"><svg><use href="#full-i"/></svg></button>
+  </div>
+ </div>
+ <div class="desc">
+  <div class="line"><span id="num"></span><h2 id="title"></h2><span class="grow"></span><div id="steps"><button id="back" title="이전 프레임 (←)">−1</button><output id="frame"></output><button id="forward" title="다음 프레임 (→)">+1</button></div></div>
+  <div class="terrain-bar"><span class="location"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 19 9 6l4 6 3-4 6 11zM6 13l3-1 3 2"/></svg><span id="place"></span></span><button id="terrain"><svg><use href="#play-i"/></svg><span id="terrain-label"></span></button><button id="detail" aria-pressed="false"><svg><use href="#repeat-i"/></svg><span id="detail-label"></span> <b>0.5×</b></button></div>
+  <p id="summary"></p>
+  <div id="beats" aria-label="주요 장면 바로 보기"></div>
+ </div>
+ <div class="adjust">
+  <button class="effect" aria-pressed="true" id="trail">잔상</button>
+  <button class="effect" aria-pressed="true" id="impact">충격광</button>
+  <button class="effect" aria-pressed="true" id="warp">타격 정지 · 줌</button>
+  <button class="effect" aria-pressed="true" id="wound">출혈 · 입자</button>
+  <span class="grow"></span><button id="reset"><svg><use href="#again-i"/></svg> 초기화</button>
+ </div>
+</section>
+<aside>
+ <div class="line chapter"><h2>대치 장면 <b>16</b></h2><span class="grow"></span>1분 54초 · 60 fps</div>
+ <nav id="chapters" aria-label="대치 장면 선택"></nav>
+</aside>
+</div>
+<details id="research"><summary>행동 자료와 연출 기준</summary>
+ <div><p>수컷 호랑이와 수사자를 각각 180kg으로 설정했습니다. 기온 22°C는 둘 다 활동할 수 있는 온화한 날을 가정한 연출값입니다. 열이나 추위에 따른 보정은 없습니다.</p>
+ <p>포효, 짧은 돌진, 앞발 타격, 물기와 붙잡기를 바탕으로 구성한 가상 대결입니다. 개별 장면의 순서, 부상 정도, 회복과 출혈은 게임 연출이며 실제 종간 승률을 뜻하지 않습니다. 소리는 합성했습니다.</p>
+ <a href="./field-notes.html?detail4" target="_blank" rel="noopener">장면별 행동 근거와 참고 문헌 ↗</a></div>
+</details>
+</main><script type="module">import "./viewer.js?v=20261219_224021_gemini";</script>
+</body></html>

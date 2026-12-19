@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101316">
+<title>반동 · REBOUND 09 — RED</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="rebound.css"></head>
+<body>
+<header><div class="wrap"><a class="brand" href="impact.html" aria-label="스틱맨 실험실"><svg viewBox="0 0 41 33" width="30" height="26"><path fill="#ff493a" d="M0 31 17 2h8L8 31zm13 0L30 2h10L23 31z"/></svg><b>RED</b><span>스틱맨 실험실</span></a><nav><a href="./red.html">동작 자료실 <span>161 ↗</span></a></nav></div></header>
+<main class="wrap">
+<section id="panel">
+<div class="row heading"><h1><b id="name">반동</b><i id="filmTitle">REBOUND / 09</i></h1>
+<div class="tabs"><button id="match" aria-pressed="true">전투 <small>10초</small></button><button id="study" aria-pressed="false">레드 단독 <small>4초</small></button></div></div>
+<div id="player">
+ <div id="viewport"><canvas id="screen" width="1536" height="864" role="img" tabindex="0" aria-label="반동 전투 재생"></canvas></div>
+ <div class="bar">
+ <div class="timeline"><div id="points"></div><input type="range" id="scrub" value="0" min="0" max="299" aria-label="작화 프레임"></div>
+ <div class="row controller">
+ <div class="buttonrow"><button class="round" id="play" aria-label="일시정지"></button>
+ <button id="back" aria-label="이전 프레임" title="이전 프레임"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7z"/></svg></button><button id="next" aria-label="다음 프레임" title="다음 프레임"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z"/></svg></button><output id="now">F001</output><span id="duration">/ 300</span></div>
+ <div class="buttonrow more"><div class="speeds"><button data-rate="0.25" aria-pressed="false">¼×</button><button data-rate="0.5" aria-pressed="false">½×</button><button data-rate="1" aria-pressed="true">1×</button></div>
+ <button id="sound" aria-label="소리 켜기" title="소리 켜기" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="mute" d="m16 10 5 5m0-5-5 5"/><path class="speak" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg><span>소리</span></button>
+ <button id="full" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+ </div>
+ </div>
+</div>
+<div class="row options"><div class="optionbar">
+ <button id="fx" aria-pressed="true">효과</button><button id="lower" aria-pressed="false">하체만</button><button id="bones" aria-pressed="false">뼈대</button><button id="prev" aria-pressed="false">이전 자세</button><button id="only" aria-pressed="false">레드만</button><button id="guide" aria-pressed="false">격자</button></div>
+<button id="copy">프레임 링크 ↗</button></div>
+</section>
+<section class="cues"><div class="row"><h2>구간 이동</h2><span>← → 한 장씩 &nbsp; · &nbsp; 스페이스바 재생</span></div><div id="chapters"></div></section>
+<footer><span id="stats">30 fps</span><span>RED　/　09</span></footer>
+</main>
+<script src="rebound-actor.js"></script><script src="rebound-cast.js"></script><script src="rebound-set.js"></script><script src="rebound-fx.js"></script><script src="rebound-camera.js"></script><script src="rebound-film.js"></script><script src="rebound-audio.js"></script><script src="rebound.js"></script>
+</body></html>
