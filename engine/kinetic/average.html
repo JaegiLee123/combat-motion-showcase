@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101818">
+<link rel="icon" href="data:,">
+<title>김평균 · 동작 도감 | ONE FOR ALL</title>
+<link rel="stylesheet" href="average.css?v=6&build=20261221_092647_codex">
+</head>
+<body>
+<main>
+<nav><a class="brand" href="../../all_characters_showcase.html?tab=kim">← 김평균 도감</a><span>동작 도감</span><a href="bat.html">배트</a><a href="dagger.html">단검</a></nav>
+<header><div><div class="sup">CIVILIAN　 /　 01</div>
+<h1>김평균 <span>일반인</span> <b>C</b></h1></div>
+<div class="modes" id="modes"></div></header>
+<section class="layout">
+ <article>
+ <div id="player">
+  <div class="screen">
+   <canvas id="stage" width="1440" height="810" aria-label="김평균 동작 미리보기"></canvas>
+   <div id="loader" role="status">원화 불러오는 중</div>
+   <div id="captions" hidden></div>
+  </div>
+  <div id="camera" hidden>
+   <button id="focus">중앙 확대</button>
+   <label id="navigator">
+    <canvas id="map" width="1440" height="66" aria-hidden="true"></canvas>
+    <input type="range" id="pan" min="-1000" max="1000" step="1" value="0" aria-label="한 줄 전장에서 카메라 좌우 이동">
+   </label>
+   <button id="wide">100명 전체</button>
+  </div>
+  <div class="transport">
+   <button id="play" class="primary" aria-label="일시 정지">Ⅱ</button>
+   <button id="prev" aria-label="한 프레임 뒤로">◀Ⅰ</button>
+   <button id="next" aria-label="한 프레임 앞으로">Ⅰ▶</button>
+   <input type="range" min="0" value="0" id="scrub" aria-label="프레임 탐색">
+   <output id="counter"></output>
+   <select id="rate" aria-label="재생 속도"><option value="0.125">⅛×</option><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+   <button id="full" aria-label="전체 화면">⛶</button>
+  </div>
+ </div>
+ <div class="info"><div><h2 id="title">걷기 3종</h2><p id="line"></p></div><button id="copy">링크 복사</button></div>
+ <div id="pairTools" hidden>
+  <div id="branches"></div>
+  <select id="layer" aria-label="재생과 내보내기 대상"><option value="both">함께 보기</option><option value="kim">김평균만</option><option value="ape">실버백만</option></select>
+  <button id="repeat" aria-pressed="false">반복 재생</button>
+ </div>
+ <div id="keys" aria-label="주요 자세"></div>
+ <div class="tools">
+  <select id="bg" aria-label="배경"><option value="forest">숲</option><option value="paper">밝은 무대</option><option value="green">크로마키</option><option value="clear">투명</option></select>
+  <button data-toggle="flip">좌우 반전</button>
+  <button data-toggle="bones">관절</button>
+  <button id="tour">이어 보기</button>
+  <button data-toggle="tired" id="fatigue" hidden>실버백 지침</button>
+  <details><summary>효과 <b id="fxCount"></b></summary><div class="fx">
+  <button data-toggle="boost">동작 강조</button><button data-toggle="warp">반동</button><button data-toggle="fx">충격·먼지</button></div></details>
+ </div>
+ <section id="measure" hidden>
+  <div class="legend"><b id="watch">관절 검사</b><span>● 가까운 쪽</span><span>● 먼 쪽</span><span>◆ 지지점</span></div>
+  <div id="angles"></div>
+  <details><summary>관절별 좌표 보기</summary><p>인물이 바라보는 쪽이 +X, 지면에서 아래쪽이 +Y입니다. 좌우 반전 전의 인물별 좌표입니다. 각도는 팔과 다리를 곧게 편 상태가 0°입니다.</p>
+   <div id="coords"></div>
+  </details>
+ </section>
+ <details class="export"><summary>영상 제작용 내보내기 <b>↓</b></summary>
+  <p>버튼과 설명을 뺀 장면을 저장합니다. 투명 연속 이미지는 1초에 60장입니다.</p>
+  <div class="tools"><button id="still">현재 화면 PNG</button><button id="sheet">투명 PNG 묶음</button><button id="json">관절 좌표 JSON</button><button id="cancel" hidden>중지</button></div>
+  <output id="progress" role="status"></output>
+ </details>
+ </article>
+ <aside>
+  <div class="bar"><h2>동작 목록 <small id="count"></small></h2><button id="top" aria-label="목록 처음으로">↑</button></div>
+  <div id="filters"></div>
+  <div id="sections" hidden></div>
+  <div id="list"></div>
+ </aside>
+</section>
+<footer>ONE FOR ALL　 ·　 60 FPS　 /　 게임 연출용 동작 자료</footer>
+</main>
+<script type="module">import './average-player.js?v=20261221_092647_codex'</script>
+</body></html>

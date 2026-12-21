@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>동물 · 모션 뱅크</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./room.css?v=bank4&build=20261221_092647_codex">
+<link rel="stylesheet" href="./wild.css?v=bank4&build=20261221_092647_codex">
+</head>
+<body>
+<header><div class="bound mast">
+ <a href="../../all_characters_showcase.html?tab=animals" id="back">← 동물 도감</a>
+ <a class="brand" href="../../all_characters_showcase.html">MOTION<span>BANK</span></a>
+ <a id="pair" hidden>공방 보기 ↗</a>
+</div></header>
+<main class="bound">
+ <h1 id="name">불러오는 중</h1>
+ <div id="studio" hidden>
+  <div>
+   <section class="stage">
+    <div class="bar"><h2 id="title"></h2><button id="flip" aria-pressed="false">좌우 반전</button></div>
+    <div class="view"><canvas id="screen" width="640" height="360"></canvas></div>
+    <div class="player">
+     <input type="range" min="0" value="0" step="1" id="seek" aria-label="프레임 이동">
+     <div class="controls">
+      <button id="prev" aria-label="이전 프레임">◀ Ⅰ</button><button id="play" aria-label="일시 정지">Ⅱ</button><button id="next" aria-label="다음 프레임">Ⅰ ▶</button>
+      <output id="frame"></output>
+      <select id="speed" aria-label="재생 속도"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option></select>
+     </div>
+    </div>
+   </section>
+   <div class="exports">
+    <div class="save"><h2>투명 PNG</h2><button id="copy">링크 복사</button><button id="still">현재 컷 저장</button></div>
+    <div class="save"><span>시트 · 가로 6칸</span><select id="part" aria-label="시트 프레임 구간"></select><button id="sheet">시트 저장</button></div>
+    <p>한 컷 640 × 360 px · 60 FPS</p>
+   </div>
+  </div>
+  <aside><div class="bar"><h2>동작</h2><span id="total"></span></div><nav id="moves" aria-label="동작 선택"></nav></aside>
+ </div>
+ <p id="error" role="alert" hidden>동작을 불러오지 못했습니다. <a href="../../all_characters_showcase.html?tab=animals">동물 도감으로 돌아가기</a></p>
+</main>
+<script type="module">import './wild.js?v=20261221_092647_codex'</script>
+</body>
+</html>

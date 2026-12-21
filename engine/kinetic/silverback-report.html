@@ -1,0 +1,97 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>실버백 전투 설계서 · X | ONE FOR ALL</title><style>
+@page{size:210mm 297mm;margin:0}
+*{box-sizing:border-box}html{background:#0e1518}body{margin:0;font:16px/1.65 'Malgun Gothic','Apple SD Gothic Neo',sans-serif;word-break:keep-all;color:#192925}
+nav{display:flex;justify-content:center;align-items:center;gap:20px;padding:16px;position:sticky;top:0;background:#0e1518f5;color:#f1eadd;z-index:5}
+button,select,nav a{border:1px solid #5f705f;cursor:pointer;border-radius:5px;padding:9px 12px;font:700 13px 'Malgun Gothic',sans-serif;color:#ffce6a;background:#1c2526}
+select{max-width:40vw;color:#fff}a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none}
+article{width:210mm;height:297mm;background:#f6f4ed;margin:0 auto 18px;position:relative;padding:42px 48px;break-after:page;scroll-margin:78px}article:last-child{break-after:auto}
+.row,.rule,footer{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.rule,footer{letter-spacing:1.4px;text-transform:uppercase;font:700 13px/1.5 Consolas,monospace;color:#48625d}
+.rule{border-bottom:2px solid #172d29;padding-bottom:13px}
+footer{position:absolute;bottom:33px;left:48px;right:48px;border-top:1px solid #a7b1a6;padding-top:12px}
+h1,h2,h3,p{margin:0}h1{font-size:39px;letter-spacing:-1.9px;line-height:1.35;margin:17px 0 9px}h1 i{color:#9a6725;font-size:24px;font-style:normal}
+h2{font-size:19px;letter-spacing:-.5px;color:#13564d;border-bottom:1px solid #adbbb1;margin:19px 0 8px;padding-bottom:4px}
+.headline{font-size:17px;line-height:1.55;min-height:34px;color:#394d46;font-weight:600}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}.cols p{font-size:15px}
+.row>span{font:bold 14px/1.7 Consolas,'Malgun Gothic',sans-serif;color:#5d6f6e}
+.hero{background:#15413c;display:block;width:100%;height:300px;object-fit:cover;margin-top:14px}
+.cover h1{font-size:43px}.cover .hero{height:256px}.cover p{font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:17px}
+.grid a{color:#21453d;text-decoration:none;font-size:13px;line-height:1.4;font-weight:700}
+.grid b{color:#8c591e;display:block;font:bold 12px Consolas;margin:6px 0 2px}.grid canvas{display:block;width:100%;background:#e4e8e1}
+caption{font-size:14px;text-align:left}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+td,th{border-bottom:1px solid #b5c5bd;padding:6px 0}th{color:#136256}
+small{font-size:13px}.support{width:100%;height:88px;display:block;margin:6px auto 5px}article:not(.cover) .tail{margin-top:7px;padding:8px 12px}article:not(.cover) h2{margin-top:13px}article:not(.cover) .grid{margin-top:9px}article:not(.cover) .still canvas{max-height:213px;object-fit:contain}.tail{background:#e2e8dd;padding:12px 16px;font-size:14px;line-height:1.65;margin-top:18px;border-left:4px solid #266256}
+@media(min-width:801px),print{article:not(.cover){padding-top:31px}article:not(.cover) .tail{line-height:1.46;padding:7px 12px}article:not(.cover) h2{margin:10px 0 7px}article:not(.cover) footer{bottom:27px}}
+.tail b{color:#205449}.source{font-size:13px;line-height:1.65;color:#475954}.source a{font-weight:700;color:#174a44}
+.still{display:grid;grid-template-columns:1.16fr .84fr;margin-top:16px;gap:12px}.still a{display:block;min-width:0}.still canvas{display:block;width:100%}.key{text-decoration:none;color:#22635b;font-weight:bold}
+#loading{padding:20px;color:white}
+.smallChart,.playFull{display:none}
+@media screen{
+ nav{height:74px}
+ article{scroll-margin-top:74px}
+ body{-webkit-text-size-adjust:100%}
+ #toc{min-width:0}
+ :focus-visible{outline:2px solid #cb8e12;outline-offset:3px}
+ .grid a:hover b{color:#b55313;text-decoration:underline}
+}
+@media screen and (max-width:810px){
+ body{font-size:15px}
+ nav{height:58px;gap:6px;padding:7px 10px;justify-content:center}
+ nav a,button,select{min-height:42px;display:flex;align-items:center;font-size:13px;padding:6px 10px;white-space:nowrap;touch-action:manipulation}
+ select{flex:1;max-width:365px}
+ article{width:100%;height:auto;margin:0 0 12px;padding:20px clamp(14px,4.3vw,34px) 16px;scroll-margin-top:58px}
+ footer{position:static;margin-top:22px;padding-top:10px}
+ .rule,footer{font-size:11px;letter-spacing:.5px;gap:6px;line-height:1.5}
+ .rule{padding-bottom:9px}
+ h1,.cover h1{margin:14px 0 6px;letter-spacing:-1px;font-size:clamp(22px,5.8vw,34px)}
+ h1 i{font-size:18px;letter-spacing:-.5px}
+ .headline{font-size:15px}
+ .row{gap:6px;flex-wrap:wrap}
+ .row>span{font-size:13px}
+ .still,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;align-items:center}
+ article:not(.cover) .still canvas{max-height:none}
+ .grid{grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}
+ .grid a{font-size:14px}
+ .grid canvas,.still canvas{border-radius:4px}
+ .grid b{font-size:13px}
+ .cols{gap:16px}
+ .source,.tail,small{font-size:14px;overflow-wrap:anywhere}
+ .source{padding-bottom:0}
+ .source a{display:inline-block;padding:6px 0}
+ .tail{padding:10px 12px}
+}
+@media screen and (max-width:600px){
+ .rule,footer{letter-spacing:0;font-size:10px}
+ .rule>strong{font-size:0}
+ .rule>strong:before{content:'///  ONE FOR ALL';font:800 italic 11px Arial}
+ .rule span{color:#6c5839;letter-spacing:.5px}
+ footer span:first-child{font-size:0}
+ footer span:first-child:before{content:'SILVERBACK    /    MOTION STUDY';font:bold 11px Consolas,monospace}
+ .cols{grid-template-columns:minmax(0,1fr);gap:4px}
+ h2{font-size:18px;padding-bottom:4px}
+ .row>span{font-size:12px;line-height:1.4}
+ .still{grid-template-columns:minmax(0,1fr) minmax(0,.74fr);gap:6px;background:#eaece5;border-radius:5px;overflow:hidden}
+ .still canvas{border-radius:0}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}
+ .grid a{font-size:13px;letter-spacing:-.3px}
+ .grid a.playFull{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:5px;background:#163e37;color:#fff2d6;aspect-ratio:1.13;border-radius:4px}
+ .playFull:before{content:'▶';font-size:18px;color:#ffcd65}
+ .support{display:none}
+ .smallChart{display:block;height:auto;margin:8px 0}
+ .cover table{font-size:15px}
+ .cover tr:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .cover td{display:flex;gap:8px;justify-content:space-between;font-weight:700;width:100%}
+ .cover td:before{content:attr(data-label);color:#346556}
+}
+@media screen and (max-width:370px){
+ nav{padding-inline:6px;gap:4px}
+ nav a,select,button{font-size:12px;padding:6px}
+ .grid{gap:10px 6px}.grid a{font-size:12px}
+ .row>span{font-size:11px}
+}
+@media print{html{background:white}nav,#loading{display:none}article{margin:0;zoom:1!important}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body><nav><a id="watch" href="./silverback.html">동작 보기</a><select id="toc" aria-label="설계서 목차"></select><button onclick="window.print()">PDF 저장</button></nav>
+<div id="loading">실버백 설계서를 불러오는 중</div><main id="book"></main><script type="module">import './silver-report.js?v=20261221_092647_codex';</script></body></html>

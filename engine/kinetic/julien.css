@@ -1,0 +1,15 @@
+@import url('./tyson.css');
+:root{--bg:#080f16;--panel:#101d29;--line:#243b4a;--ice:#65ebd1;--amber:#ffd497;--ink:#eefafa;--muted:#9eafc0}
+header{background:#0a141e}.brand{color:#b0eee9}.brand b{color:#102533}
+button,select,#clips .clip{background:#142637;border-color:#254251}
+button:hover,select:hover,#clips .clip:hover{background:#213d4a;border-color:#438984}
+#clips .clip[aria-pressed=true],button[aria-pressed=true],#faces button[aria-pressed=true],.strip button[aria-pressed=true]{color:#d2fff3;background:linear-gradient(90deg,#164440,#11333b);border-color:#32aca0}
+#clips h3,#events button,#currentFace,.status,.tick{color:#aff1e5}
+#clips{scrollbar-color:#306363 #09121b}
+#ring{filter:hue-rotate(212deg) saturate(1.1)}
+#play,#sheet{background:#64e7c8;color:#082329;border-color:#89f2e6}
+#cue{color:#ffdb9e;background:#352c27;border-color:#64523e}
+#faces{grid-template-columns:repeat(16,minmax(0,1fr))}
+.clip canvas,#faces button{background:radial-gradient(ellipse at 50% 55%,#23455a,#101d29)}
+.strip button[aria-pressed=true]:before{background:#69efd0;box-shadow:0 0 6px #52eac4}
+@media(max-width:1100px){#faces{grid-template-columns:repeat(8,minmax(0,1fr))}}

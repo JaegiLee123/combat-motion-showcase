@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#131619">
+<title>여포 · 방천화극과 적토마 · 방금게임즈</title>
+<link rel="stylesheet" href="lubu.css?build=20261221_092647_codex">
+</head>
+<body>
+<header><a href="../../all_characters_showcase.html?tab=people">← 캐릭터 도감</a><div class="word">방금게임즈 <b>/</b> 여포</div></header>
+<main>
+ <div class="top">
+  <div><small>방천화극과 적토마 &nbsp; / &nbsp; 29종</small><h1>여포</h1></div>
+  <div class="opt"><button id="audio" aria-pressed="false">소리 켜기</button><button id="cycle" aria-pressed="false">전체 재생</button></div>
+ </div>
+ <div class="workspace">
+  <section>
+   <div class="view">
+    <canvas id="scene" width="960" height="540" aria-label="동작 미리보기"></canvas>
+    <div class="badge"><span id="engine"></span><i></i><span id="rpm"></span></div>
+    <div class="vignette"></div><div class="identify"><span id="no"></span><strong id="title"></strong></div>
+    <div id="wait">장면 준비 중</div>
+   </div>
+   <div class="controls">
+    <div class="track"><input type="range" id="seek" aria-label="프레임" min="0" max="113" value="0"><button id="cue" title="핵심 프레임" aria-label="핵심 프레임으로 이동"></button></div>
+    <div class="row">
+     <button id="play">일시정지</button><button id="prev" title="이전 프레임" aria-label="이전 프레임">‹</button><button id="next" title="다음 프레임" aria-label="다음 프레임">›</button>
+     <output id="clock"></output>
+     <select id="speed" aria-label="재생 속도"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+    </div>
+   </div>
+   <div class="notes">
+    <div class="toggles">
+     <button id="alpha" aria-pressed="false">투명 배경</button>
+     <button id="mirror" aria-pressed="false">좌우 반전</button>
+    </div>
+    <div id="stable" hidden><label>지침 <input id="fatigue" type="range" min="0" max="100" value="0"></label><label>상처 <input id="damage" type="range" min="0" max="100" value="0"></label></div>
+    <p id="guide"></p>
+    <div id="fx"><label><input type="checkbox" checked id="boost"> 붉은 궤적</label><label><input type="checkbox" checked id="warp"> 충격 왜곡</label><label><input type="checkbox" checked id="impact"> 섬광과 타격</label>
+    </div>
+   </div>
+  </section>
+  <aside><div class="heroes" id="heroes" role="group" aria-label="보병, 기마, 적토마 선택"></div><div class="index"><strong>동작</strong><span id="count">8</span><button id="reset">설정 초기화</button></div>
+   <nav id="nav" aria-label="동작 선택"></nav>
+  </aside>
+ </div>
+ <footer>60 FPS &nbsp;·&nbsp; ← → 한 프레임 &nbsp;·&nbsp; 스페이스 재생 &nbsp;·&nbsp; 점을 누르면 핵심 자세로 이동<span>여포 &nbsp; / &nbsp; 방천화극 · 적토마</span></footer>
+</main>
+<script type="module" src="lubu-player.js?build=20261221_092647_codex"></script>
+</body></html>

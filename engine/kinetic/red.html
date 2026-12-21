@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121416">
+<title>RED · SHOCK 스틱맨 동작실</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="red.css?build=20261221_092647_codex">
+</head>
+<body>
+<header><div class="wrap mast">
+ <div class="brand"><svg viewBox="0 0 48 39" width="43" height="35" fill="currentColor" aria-hidden="true"><path d="M18 2h29L28 16h10L4 37l15-17H4z"/><path d="M10 2h5L2 16H0z"/></svg><b>RED</b><span>스틱맨 동작실</span></div>
+ <nav><a href="./rebound.html" style="color:#ff776f">새 전투 · 반동 ↗</a><a href="impact.html">타격 실험실 <span>↗</span></a><a href="../../all_characters_showcase.html">전체 쇼케이스 <span>↗</span></a></nav>
+</div></header>
+<main class="wrap">
+<section class="watch">
+ <div class="hero">
+  <div><p id="ref"></p><h1 id="title">레드</h1></div>
+  <div class="tools"><button id="back" title="이전 동작" aria-label="이전 동작"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="forward" title="다음 동작" aria-label="다음 동작"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div>
+ </div>
+ <div class="player" id="player">
+  <div id="viewport"><canvas width="1840" height="971" id="field" aria-label="레드 단일 동작" tabindex="0"></canvas>
+   <div class="chip"><b id="ep"></b> <span id="source"></span></div>
+   <div id="poseTag">기준 자세</div>
+   <div id="time"></div>
+   <button id="fill" class="icon" title="전체 화면" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/></svg></button>
+  </div>
+  <div class="bar">
+   <div class="rail"><i id="mark"></i><div id="elapsed"></div><input type="range" id="seek" aria-label="표시 프레임" min="0" max="20" value="0"></div>
+   <div class="controls">
+    <div class="transport"><button id="play" class="icon" aria-label="일시정지" title="재생 · 멈춤 (Space)"></button>
+     <button class="icon" id="prev" title="이전 프레임 (←)" aria-label="이전 프레임"><svg viewBox="0 0 24 24"><path d="M6 5v14m12-14L9 12l9 7z"/></svg></button>
+     <button class="icon" id="next" title="다음 프레임 (→)" aria-label="다음 프레임"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7z"/></svg></button>
+     <button id="contact" title="기준 자세 (H)">기준 자세</button>
+    </div>
+    <div class="speed" aria-label="재생 속도"><button data-sp=".25">¼×</button><button data-sp=".5">½×</button><button data-sp="1" aria-pressed="true">1×</button></div>
+    <button class="repeat" id="cycle" title="반복 또는 이어 보기" aria-pressed="false"></button>
+   </div>
+  </div>
+ </div>
+ <div id="options">
+  <div class="switches"><button id="trail" aria-pressed="true"><i></i>궤적</button><button id="rig" aria-pressed="false"><i></i>뼈대</button><button id="onion" aria-pressed="false"><i></i>이전 자세</button></div>
+  <div class="quick"><button id="copy" aria-label="현재 프레임 링크 복사" title="현재 프레임 링크 복사"><svg viewBox="0 0 24 24"><path d="m9 15 6-6m-1 7-3 3a4.24 4.24 0 0 1-6-6l3-3m2-2 3-3a4.24 4.24 0 0 1 6 6l-3 3"/></svg><span>프레임 링크</span></button>
+   <button id="save" title="이 동작의 각도와 좌표 저장" aria-label="동작 JSON 내려받기"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>동작 저장</span></button></div>
+ </div>
+ <div id="measure" hidden><b>고정 비율</b><span>머리 지름 150</span><span>목 62.4</span><span>몸통 168</span><span>팔 93.6 + 93.6</span><span>다리 147.2 + 147.2</span><span>발끝 생략</span></div>
+ <div class="striphead"><h2>프레임</h2><span id="fps"></span></div>
+ <div id="strip" aria-label="모든 프레임 보기"></div>
+ <div class="help">스페이스바로 재생과 정지 · ← → 한 장씩 · H 기준 자세 · ↑ ↓ 동작 전환</div>
+</section>
+<aside>
+ <div class="top"><h2>동작 목록</h2><output id="num"></output></div>
+ <div class="searchrow">
+ <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="동작명, 번호, 원본 프레임 검색" id="query" aria-label="동작 검색"></label>
+ <select aria-label="원작 편 선택" id="episode"><option value="0">세 편 모두</option><option value="1">SHOCK 1</option><option value="2">SHOCK 2</option><option value="3">SHOCK 3</option></select>
+ </div>
+ <div id="cats" aria-label="동작 종류"></div>
+ <div id="list" role="list" aria-label="검색 결과"></div>
+</aside>
+</main>
+<footer class="wrap"><strong>SHOCK 1–3 <span>/</span> TERKOIZ</strong><span>원작의 동작을 고정 비율로 재구성한 비공식 연구본</span></footer>
+<div role="status" id="msg" hidden></div>
+<script src="red-data.js?build=20261221_092647_codex"></script>
+<script src="red-rig.js?build=20261221_092647_codex"></script>
+<script src="red.js?build=20261221_092647_codex"></script>
+</body></html>

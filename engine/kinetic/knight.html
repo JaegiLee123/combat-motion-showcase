@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c111b">
+<link rel="icon" href="data:,">
+<title>중세 기사 · 양손검 모션 뱅크</title>
+<link rel="stylesheet" href="./ohtani.css?build=20261221_092647_codex">
+<link rel="stylesheet" href="./knight.css?build=20261221_092647_codex">
+</head>
+<body>
+<header><div class="nav"><a href="../../all_characters_showcase.html">← 캐릭터 도감</a>
+ <span class="brand"><svg viewBox="0 0 24 26" width="22" height="24" aria-hidden="true"><path fill="currentColor" d="M2 2h20v13l-3 5-7 5-7-5-3-5z"/><path stroke="#202638" stroke-width="2" d="M6 9h12m-6 0v10"/></svg> KNIGHT <i>/</i> MOTION BANK</span>
+ <button id="share">링크 복사</button></div></header>
+<main>
+<div class="headline"><h1>중세 기사</h1><div class="kits" role="group" aria-label="무장 선택">
+  <button id="longsword" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22l5-5m-4-4 8 8M6 15 18 3l4-1-1 4L9 18M9 15 19 5"/></svg>양손검</button>
+  <button id="shield" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4l9-2 9 2v7q-1 7-9 11-8-4-9-11zM4 13l8-6 8 6m-14 4 6-5 6 5"/></svg>검과 방패</button>
+  <button id="halberd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 22L22 2M10 10L8 6l7 3 4 5 3 1-8 6v-4l-3-4M16 8l6-6"/></svg>할버드</button>
+ </div><span id="total"></span><button id="tour" aria-pressed="false" title="현재 분류의 동작을 순서대로 재생">이어 보기</button></div>
+<div class="desk">
+<section class="editor">
+ <div class="panel">
+  <div class="toolbar">
+   <div class="left"><span id="ord">01</span><strong id="name">롱소드 중단 대기</strong></div>
+   <div class="tools">
+    <button id="fx">FX ON</button>
+    <button id="visor" aria-pressed="false">바이저 열기</button>
+    <button id="trio" aria-pressed="false">3인 보기</button>
+    <button id="flip" aria-pressed="false">좌우 반전</button>
+    <button id="mat" aria-pressed="false" title="투명 배경" aria-label="투명 배경"><span></span></button>
+   </div>
+  </div>
+  <div id="stage" class="stage">
+   <canvas width="432" height="248" id="ring" aria-hidden="true"></canvas>
+   <canvas width="432" height="248" id="actor" aria-label="두 손으로 검을 쥔 중세 기사"></canvas>
+   <div class="tick" id="phase">경계</div><div class="status">60 FPS</div>
+   <div id="loading">기사 불러오는 중</div>
+  </div>
+  <div class="transport">
+   <div class="rail"><div id="marks"></div><input id="frame" type="range" min="0" value="0" max="239" aria-label="현재 프레임"></div>
+   <div class="controls">
+    <div class="player"><button id="prev" aria-label="이전 프레임" title="이전 프레임 (←)">◂Ⅰ</button><button id="play" aria-label="일시 정지">Ⅱ</button><button id="next" aria-label="다음 프레임" title="다음 프레임 (→)">Ⅰ▸</button></div>
+    <output id="counter">000 / 239</output>
+    <div class="right"><span id="secs">4.0 s</span><select id="speed" aria-label="재생 속도"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select></div>
+   </div>
+  </div>
+ </div>
+ <div class="strip">
+   <select id="reply" aria-label="훈련 표적"><option value="yield">목재 표적</option><option value="guard">방패</option><option value="evade">허공</option></select>
+   <button id="boost">타격 강조</button><button id="warp">충격 굴절</button><button id="impact">궤적과 불꽃</button>
+   <button id="audio" aria-pressed="false">효과음 끔</button>
+ </div>
+ <div id="events" aria-label="주요 자세"></div>
+ <p id="description"></p>
+ <section class="panel expressions">
+  <div class="label"><h2>투구와 표정</h2><span id="currentFace">투구 닫힘</span><button id="auto" aria-pressed="true">자동</button></div>
+  <div id="faces"></div>
+ </section>
+</section>
+<aside>
+ <section class="panel motion">
+   <div class="label"><h2>동작</h2><span id="clipCount"></span>
+     <button id="movePrev" aria-label="이전 동작">↑</button><button id="moveNext" aria-label="다음 동작">↓</button>
+   </div>
+   <select id="group" aria-label="동작 분류"><option value="">전체 동작</option></select>
+   <div id="clips"></div>
+ </section>
+ <section class="panel export">
+  <div class="label"><h2>에셋 저장</h2><span>1인 · RGBA</span></div>
+  <button id="sheet">투명 PNG 시트 ↓</button>
+  <div class="files"><button id="single">현재 컷</button><button id="meta">관절 JSON</button><button id="heads">표정 시트</button></div>
+  <small><span id="spec"></span><br>배경과 훈련 표적은 저장되지 않습니다.</small>
+ </section>
+ <output id="message" role="status"></output>
+</aside>
+</div>
+</main>
+<script type="module" src="./knight-player.js?build=20261221_092647_codex"></script>
+</body></html>

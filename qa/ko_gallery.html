@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>MMA KO 뻗은 모습 10종 검사 갤러리 — 공식 1호 + 신규 9종 후보</title>
+<style>
+  :root {
+    --bg: #080c14;
+    --panel: #0f1624;
+    --panel2: #141e30;
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --approved: #10b981;
+    --candidate: #f59e0b;
+    --meme: #a855f7;
+    --exit: #00a651;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+    word-break: keep-all;
+    overflow-x: hidden;
+  }
+  header {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(8, 12, 20, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 18px;
+  }
+  .hdr-top {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; max-width: 1520px; margin: 0 auto 10px;
+  }
+  .title-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    white-space: nowrap;
+  }
+  .pill-ok { background: rgba(16,185,129,0.16); color: #34d399; border: 1px solid rgba(16,185,129,0.45); }
+  .pill-cand { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.45); }
+  .pill-meme { background: rgba(168,85,247,0.16); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.45); }
+  .pill-exit { background: rgba(0,166,81,0.22); color: #4ade80; border: 1px solid rgba(0,166,81,0.7); }
+  .pill-warn { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5); }
+
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+    max-width: 1520px; margin: 0 auto;
+    padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.1);
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ctrl-label { font-size: 11px; color: var(--muted); font-weight: 700; }
+  select, button {
+    background: var(--panel2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  button:hover, select:hover { border-color: rgba(148,163,184,0.45); }
+  button.active { background: #1d4ed8; border-color: #60a5fa; color: #fff; }
+  button.btn-exit.active { background: #008a43; border-color: #4ade80; color: #fff; }
+
+  .scrub-wrap { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 220px; }
+  input[type=range] { flex: 1; accent-color: #38bdf8; cursor: pointer; }
+  .frame-readout {
+    font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #7dd3fc;
+    min-width: 96px; text-align: right; white-space: nowrap;
+  }
+
+  .notice-bar {
+    max-width: 1520px; margin: 12px auto 0; padding: 10px 14px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    border-radius: 10px; font-size: 12.5px; color: #cbd5e1;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .notice-bar strong { color: #34d399; }
+
+  main {
+    max-width: 1520px; margin: 14px auto 40px; padding: 0 18px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    header { position: static; padding: 10px 12px; }
+    main { padding: 0 12px; }
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: border-color .15s, transform .15s;
+    cursor: pointer;
+  }
+  .card:hover { border-color: rgba(148,163,184,0.42); transform: translateY(-1px); }
+  .card.is-approved {
+    border-color: rgba(16,185,129,0.65);
+    box-shadow: 0 0 0 1px rgba(16,185,129,0.22), 0 8px 26px rgba(16,185,129,0.08);
+  }
+  .card.is-exit {
+    border-color: rgba(0,166,81,0.65);
+    box-shadow: 0 0 0 1px rgba(0,166,81,0.20);
+  }
+  .card.is-excluded {
+    border-color: rgba(239,68,68,0.45);
+    opacity: 0.78;
+  }
+  .card[hidden] { display: none !important; }
+
+  .card-head {
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid rgba(148,163,184,0.1);
+    background: rgba(15,23,42,0.7);
+  }
+  .card-title { font-size: 14.5px; font-weight: 800; color: #f8fafc; }
+  .card-badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+
+  .stage-box {
+    position: relative;
+    background: #060910;
+    aspect-ratio: 220 / 108;
+    width: 100%;
+    overflow: hidden;
+  }
+  .stage-box canvas {
+    width: 100%; height: 100%; display: block;
+    image-rendering: pixelated;
+  }
+  .exit-sign-chip {
+    position: absolute; top: 8px; right: 8px;
+    background: #009245; color: #fff;
+    border: 2px solid #ffffff; border-radius: 5px;
+    padding: 3px 7px; font-size: 10px; font-weight: 900; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 5px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+    pointer-events: none;
+  }
+  .exit-sign-chip[hidden] { display: none !important; }
+
+  .card-body {
+    padding: 10px 14px 12px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .card-desc { font-size: 12.5px; color: #cbd5e1; line-height: 1.48; margin: 0; }
+  .metrics-row {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--muted);
+  }
+  .m-chip {
+    background: rgba(148,163,184,0.1); border-radius: 5px; padding: 2px 6px;
+    white-space: nowrap;
+  }
+  .m-chip.pass { background: rgba(16,185,129,0.14); color: #34d399; }
+  .m-chip.fail { background: rgba(239,68,68,0.2); color: #fca5a5; }
+
+  /* Modal 3x Inspector */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(2, 6, 14, 0.84);
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop[hidden] { display: none !important; }
+  .modal-box {
+    background: var(--panel); border: 1px solid rgba(148,163,184,0.35);
+    border-radius: 14px; width: min(960px, 100%); max-height: 94vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+  }
+  .modal-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px; border-bottom: 1px solid var(--border);
+  }
+  .modal-stage {
+    background: #060910; width: 100%; aspect-ratio: 220 / 108;
+  }
+  .modal-stage canvas { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+  .modal-foot {
+    padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-top">
+    <div class="title-wrap">
+      <h1>MMA KO 공식 바리에이션 풀 (6종)</h1>
+      <span class="pill pill-ok">공식 풀 등록 6종 (APPROVED)</span>
+      <span class="pill pill-warn">심사 탈락 4종 (v3 영구 차단)</span>
+    </div>
+    <div class="ctrl-group">
+      <a href="../index.html" style="color:#7dd3fc;font-size:12px;text-decoration:none;font-weight:700;">← 전 캐릭터 통합 쇼케이스</a>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="ctrl-group">
+      <span class="ctrl-label">피격 선수</span>
+      <select id="selFighter">
+        <option value="park_junyong">박준용 (183cm · 아이언 터틀)</option>
+        <option value="adesanya">이스라엘 아데산야 (193cm)</option>
+        <option value="pavlovich" selected>세르게이 파블로비치 (191cm)</option>
+        <option value="pereira">알렉스 페레이라 (193cm)</option>
+        <option value="oliveira">찰스 올리베이라 (178cm)</option>
+        <option value="lopes">디에고 로페스 (180cm)</option>
+        <option value="aspinall">톰 아스피날 (196cm)</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">코너 방향</span>
+      <button id="btnDirR" class="active" type="button">우코너 (기본)</button>
+      <button id="btnDirL" type="button">좌코너</button>
+    </div>
+    <div class="ctrl-group">
+      <button id="btnPlay" type="button">▶ 낙하 재생</button>
+      <button id="btnSlow" type="button">0.25× 슬로</button>
+      <button id="btnRest" class="active" type="button">착지 정지 (F34)</button>
+      <button id="btnStepPrev" type="button">◀ 1F</button>
+      <button id="btnStepNext" type="button">1F ▶</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">보기 필터</span>
+      <button id="btnFilterApproved" class="active" type="button">✅ 공식 합격 풀 (6종)</button>
+      <button id="btnFilterAll" type="button">전체 보기 (합격 6 + 탈락 4)</button>
+    </div>
+    <div class="ctrl-group">
+      <button id="btnExitMode" class="btn-exit" type="button">🟢 #7 비상구 밈 표지판 배경</button>
+    </div>
+    <div class="scrub-wrap">
+      <input id="rngFrame" type="range" min="0" max="42" value="34" />
+      <span id="lblFrame" class="frame-readout">F34 / 42 (안착)</span>
+    </div>
+  </div>
+  <div class="notice-bar">
+    <span><strong>v3 공식 바리에이션 풀 잠금 완료:</strong> 디렉터 승인 6종(<strong>①·②·④·⑥·⑨·⑩</strong>)만 실전 허용됩니다. 탈락 4종(<strong>③·⑤·⑦·⑧</strong>)은 <strong>완전 매트 붕괴(|lean|≥70°) · 공중 팔 금지(fistY≥108) · 공중 무릎 금지(kneeY≥116.5)</strong> 하드게이트로 영구 차단됩니다.</span>
+    <span style="color:#94a3b8;font-size:11.5px;">카드를 클릭하면 3× 대형 확대·프레임 스텝 검수창이 열립니다.</span>
+  </div>
+</header>
+
+<main>
+  <div id="grid" class="grid"></div>
+</main>
+
+<div id="modal" class="modal-backdrop" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <strong id="modalTitle" style="font-size:16px;"></strong>
+        <span id="modalBadge" class="pill pill-cand" style="margin-left:8px;"></span>
+      </div>
+      <button id="btnCloseModal" type="button">닫기 (ESC)</button>
+    </div>
+    <div class="modal-stage">
+      <canvas id="modalCanvas" width="440" height="216"></canvas>
+    </div>
+    <div class="modal-foot">
+      <button id="mPrev" type="button">◀ -1F</button>
+      <button id="mNext" type="button">+1F ▶</button>
+      <button id="mPlay" type="button">▶ 재생/일시정지</button>
+      <button id="mExitBg" class="btn-exit" type="button" hidden>🟢 비상구 표지판 배경 전환</button>
+      <span id="modalMeta" class="metrics-row" style="margin-left:auto;"></span>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { pixelAsset } from '../engine/asset-url.js';
+import { MAT_Y } from '../engine/build.js';
+import { fighterRenderer } from '../engine/fighter-pixels.js';
+import { drawPoseShadows } from '../engine/skill-player.js';
+import { loadWardrobe } from '../engine/wardrobe.js';
+import { MYTHIC_RIG } from '../engine/mythic-skills.js';
+import { getFighterPreset } from '../core/fighter-registry.js';
+import { KO_POSE_CATALOG, APPROVED_KO_PRESET_IDS, buildKoCollapsePose } from '../engine/ko-poses.js';
+
+const FALL_START = 6;
+const LAND_FRAME = 26;
+const TOTAL_FRAMES = 42;
+
+const state = {
+  fighterId: 'pavlovich',
+  side: 1, // 1 = right corner (d=-1), 0 = left corner (d=+1)
+  frame: 34,
+  playing: false,
+  speed: 1.0,
+  filterMode: 'approved', // 'approved' (6종 공식 풀) | 'all' (합격 6 + 탈락 4)
+  exitOverlay: false,
+  modalPresetId: null,
+  modalExitBg: false,
+};
+
+function loadImage(relPath) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Image load failed: ' + relPath));
+    img.src = pixelAsset(relPath);
+  });
+}
+
+function resolveLook(presetId) {
+  const p = getFighterPreset(presetId);
+  return {
+    ...p.look,
+    bareHands: Boolean(p.bareHands),
+  };
+}
+
+// Live client-side mirror of tightened v3 H4 KO gravity & anatomy audit (2026-12-05)
+function auditKoPose(pose) {
+  const errs = [];
+  const d = pose.d || -1;
+  const sHead = pose.size?.head || 1;
+  const lean = pose.lean || 0;
+  const pelv = pose.pelvis || 0;
+  const head = pose.head;
+  const isSettled = (pose.matContact || 0) >= 0.99 || (Boolean(pose.koSettled) && (pose.matContact || 0) >= 0.85);
+  if (isSettled) {
+    if (Math.abs(lean) < 70) {
+      errs.push(`직립탈락(|lean|=${Math.abs(lean).toFixed(0)}°<70°)`);
+    } else if (lean <= -70) {
+      const minY = MAT_Y - 16.5 * sHead, maxY = MAT_Y - 10.0 * sHead;
+      if (head[1] < minY || head[1] > maxY) errs.push(`headY=${head[1].toFixed(1)}`);
+      if (pelv < -78 || pelv > -48) errs.push(`pelv=${pelv.toFixed(0)}°`);
+      for (let j = 0; j < 2; j++) {
+        const fi = pose.fists[j];
+        const behind = (fi[0] - head[0]) * (-d);
+        if (behind > 8.5 && Math.abs(fi[1] - head[1]) < 18.0) errs.push(`ponytail_f${j}`);
+      }
+    } else {
+      const minY = MAT_Y - 16.5 * sHead, maxY = MAT_Y - 8.5 * sHead;
+      if (head[1] < minY || head[1] > maxY) errs.push(`proneHeadY=${head[1].toFixed(1)}`);
+      if (pelv < 48 || pelv > 76) errs.push(`pelv=${pelv.toFixed(0)}°`);
+    }
+    for (let j = 0; j < 2; j++) {
+      const fi = pose.fists[j], kn = pose.knees[j], el = pose.elbows?.[j];
+      if (fi[1] < MAT_Y - 33.0) errs.push(`공중팔_f${j}(y=${fi[1].toFixed(0)}<108)`);
+      if (fi[1] < MAT_Y - 24.0) errs.push(`부양팔_f${j}(y=${fi[1].toFixed(0)}<117)`);
+      if (el && el[1] > MAT_Y + 1.5) errs.push(`바닥돌출팔꿈치_e${j}(y=${el[1].toFixed(0)})`);
+      if (kn[1] < MAT_Y - 24.5) errs.push(`공중무릎_k${j}(y=${kn[1].toFixed(0)}<116.5)`);
+      const ft = pose.feet[j], an = pose.ankles[j];
+      if (ft[1] > MAT_Y + 1.5) errs.push(`foot${j}Clip`);
+      if (Math.hypot(an[0] - ft[0], an[1] - ft[1]) < 3.2) errs.push(`ankle${j}Pinch`);
+    }
+  }
+  return errs;
+}
+
+function drawExitSignBackdrop(ctx, sx, sy, sw, sh) {
+  // Draw genuine Korean green Emergency Exit sign frame inside the visible crop window!
+  ctx.save();
+  ctx.fillStyle = '#009245';
+  ctx.fillRect(sx, sy, sw, sh);
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(sx + 8, sy + 8, sw - 16, sh - 16);
+  // White doorway panel on left side + subtle ground line + EXIT arrow top-right!
+  ctx.fillStyle = 'rgba(255,255,255,0.22)';
+  ctx.fillRect(sx + 20, sy + 18, 92, sh - 36);
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(sx + 20, sy + 18, 92, sh - 36);
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 18px sans-serif';
+  ctx.fillText('← 비상구 EXIT', sx + 124, sy + 42);
+  // Mini white ISO Emergency Exit running-man silhouette badge (top-right comparison reference!)
+  const rx = sx + sw - 58, ry = sy + 24;
+  ctx.strokeStyle = 'rgba(255,255,255,0.82)';
+  ctx.fillStyle = 'rgba(255,255,255,0.82)';
+  ctx.lineWidth = 3.2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.arc(rx + 12, ry + 7, 4.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(rx + 11, ry + 13); ctx.lineTo(rx + 16, ry + 26); // torso
+  ctx.moveTo(rx + 12, ry + 16); ctx.lineTo(rx + 4, ry + 15); ctx.lineTo(rx + 0, ry + 21); // leading arm L
+  ctx.moveTo(rx + 13, ry + 17); ctx.lineTo(rx + 22, ry + 19); ctx.lineTo(rx + 26, ry + 14); // trailing arm L
+  ctx.moveTo(rx + 16, ry + 26); ctx.lineTo(rx + 7, ry + 28); ctx.lineTo(rx + 6, ry + 38); // front 90deg knee
+  ctx.moveTo(rx + 16, ry + 26); ctx.lineTo(rx + 26, ry + 36); // trailing straight leg
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.fillRect(sx + 16, sy + sh - 32, sw - 32, 3);
+  ctx.restore();
+}
+
+async function boot() {
+  const [data, bgImg] = await Promise.all([
+    fetch(pixelAsset('art/rush-rig.json')).then(r => r.json()),
+    loadImage('art/octagon_ufc335.png?v=1'),
+  ]);
+  const wardrobe = await loadWardrobe(loadImage);
+  const drawActor = fighterRenderer(data.drawings, wardrobe);
+
+  // Offscreen 640x320 canonical native stage canvas (exact SCALE=2 pixel parity!)
+  const stageC = document.createElement('canvas');
+  stageC.width = 640;
+  stageC.height = 320;
+  const stageCtx = stageC.getContext('2d');
+  stageCtx.imageSmoothingEnabled = false;
+
+  const cards = new Map();
+  const grid = document.getElementById('grid');
+
+  // Order: all 6 APPROVED pool poses first, then 4 EXCLUDED reference poses
+  const orderedCatalog = [
+    ...KO_POSE_CATALOG.filter(x => x.status === 'APPROVED'),
+    ...KO_POSE_CATALOG.filter(x => x.status !== 'APPROVED'),
+  ];
+
+  for (const item of orderedCatalog) {
+    const isApproved = item.status === 'APPROVED';
+    const card = document.createElement('article');
+    card.className = 'card' + (isApproved ? ' is-approved' : ' is-excluded') + (item.id === 'KO_07_PESANGGU_EXIT_MEME' ? ' is-exit' : '');
+    const badgeCls = !isApproved ? 'pill-warn' : item.memeTag ? 'pill-meme' : 'pill-ok';
+
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-title">${item.nameKo}</div>
+        <div class="card-badges">
+          ${isApproved
+            ? '<span class="pill pill-ok">공식 풀 등록 · APPROVED</span>'
+            : '<span class="pill pill-warn">탈락 · v3 차단</span>'}
+          ${item.memeTag ? `<span class="pill ${badgeCls}">${item.badge}</span>` : ''}
+        </div>
+      </div>
+      <div class="stage-box">
+        <canvas width="440" height="216"></canvas>
+        ${item.id === 'KO_07_PESANGGU_EXIT_MEME' ? '<div class="exit-sign-chip"><span>🏃</span><span>비상구 · 페상구 밈</span></div>' : ''}
+      </div>
+      <div class="card-body">
+        <p class="card-desc">${item.descKo}</p>
+        <div class="metrics-row"></div>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(item.id));
+    grid.appendChild(card);
+    cards.set(item.id, {
+      item,
+      el: card,
+      canvas: card.querySelector('canvas'),
+      ctx: card.querySelector('canvas').getContext('2d'),
+      metricsEl: card.querySelector('.metrics-row'),
+      exitChip: card.querySelector('.exit-sign-chip'),
+    });
+  }
+
+  function computePose(presetId, frame) {
+    const otherId = state.fighterId === 'pereira' ? 'pavlovich' : 'pereira';
+    const lookA = resolveLook(state.side === 0 ? state.fighterId : otherId, 0);
+    const lookB = resolveLook(state.side === 1 ? state.fighterId : otherId, 1);
+    wardrobe.choices[0] = lookA;
+    wardrobe.choices[1] = lookB;
+    const looks = [lookA, lookB];
+    const [pA, pB] = MYTHIC_RIG.restPair(data, looks);
+    const who = state.side;
+    const base = who === 0 ? pA : pB;
+    // Center fighter cleanly in middle of octagon canvas (x=160) so prone & supine both have generous left/right framing!
+    const centeredBase = MYTHIC_RIG.shiftPose(base, 160 - base.hip[0], 0);
+    const f = Math.round(frame);
+    let pose;
+    if (f < FALL_START) {
+      // Standing stunned recoil lead-in right before collapse
+      const st = f / FALL_START;
+      pose = MYTHIC_RIG.rigBody(centeredBase, [centeredBase.hip[0] - centeredBase.d * 3 * st, centeredBase.hip[1] + 2 * st], -12 * st, { headDelta: -22 * st });
+      pose.hurt = 1;
+      pose.expression = 'hurt';
+      pose.koPresetId = presetId;
+    } else {
+      const startPose = MYTHIC_RIG.rigBody(centeredBase, [centeredBase.hip[0] - centeredBase.d * 3, centeredBase.hip[1] + 2], -12, { headDelta: -22 });
+      pose = buildKoCollapsePose(centeredBase, startPose, f, FALL_START, LAND_FRAME, MYTHIC_RIG, presetId);
+    }
+    return { pose, look: looks[who], who };
+  }
+
+  function renderPresetToCanvas(targetCanvas, targetCtx, presetId, frame, useExitBg = false) {
+    const { pose, look, who } = computePose(presetId, frame);
+    // Compute smart crop first so Exit Sign backdrop frames cleanly inside the visible crop!
+    const xs = [pose.hip[0], pose.head[0], pose.feet[0][0], pose.feet[1][0], pose.fists[0][0], pose.fists[1][0]];
+    const cx = (Math.min(...xs) + Math.max(...xs)) * 0.5;
+    const cropW = 220;
+    const cropH = 108;
+    const sx = Math.max(0, Math.min(320 - cropW, cx - cropW * 0.5)) * 2;
+    const sy = (MAT_Y - 94) * 2;
+
+    // Draw at canonical 640x320 (SCALE=2)
+    stageCtx.setTransform(1, 0, 0, 1, 0, 0);
+    stageCtx.clearRect(0, 0, 640, 320);
+    if (useExitBg) {
+      drawExitSignBackdrop(stageCtx, sx, sy, cropW * 2, cropH * 2);
+    } else {
+      stageCtx.drawImage(bgImg, 0, 0, 640, 320);
+    }
+    stageCtx.save();
+    stageCtx.scale(2, 2);
+    drawPoseShadows(stageCtx, [pose]);
+    drawActor(stageCtx, who, look, pose, pose.expression || 'unconscious');
+    stageCtx.restore();
+
+    targetCtx.imageSmoothingEnabled = false;
+    targetCtx.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
+    targetCtx.drawImage(stageC, sx, sy, cropW * 2, cropH * 2, 0, 0, targetCanvas.width, targetCanvas.height);
+    return pose;
+  }
+
+  function renderAll() {
+    const f = Math.round(state.frame);
+    const phaseTxt = f < FALL_START ? '피격 직후' : f < LAND_FRAME ? '낙하 중' : '안착';
+    document.getElementById('lblFrame').textContent = `F${String(f).padStart(2, '0')} / ${TOTAL_FRAMES} (${phaseTxt})`;
+    document.getElementById('rngFrame').value = f;
+
+    for (const [id, entry] of cards) {
+      entry.el.hidden = (state.filterMode === 'approved' && entry.item.status !== 'APPROVED');
+      if (entry.el.hidden) continue;
+      const useExitBg = state.exitOverlay && id === 'KO_07_PESANGGU_EXIT_MEME';
+      const pose = renderPresetToCanvas(entry.canvas, entry.ctx, id, f, useExitBg);
+      if (entry.exitChip) entry.exitChip.hidden = !state.exitOverlay;
+      const errs = auditKoPose(pose);
+      const okChip = errs.length === 0
+        ? '<span class="m-chip pass">v3 중력·관절 PASS</span>'
+        : `<span class="m-chip fail">v3 차단: ${errs.join(', ')}</span>`;
+      const minFistY = Math.min(pose.fists[0][1], pose.fists[1][1]);
+      entry.metricsEl.innerHTML = `
+        ${okChip}
+        <span class="m-chip">lean ${(pose.lean||0).toFixed(0)}°</span>
+        <span class="m-chip">pelv ${(pose.pelvis||0).toFixed(0)}°</span>
+        <span class="m-chip">fistY ${minFistY.toFixed(1)}</span>
+        <span class="m-chip">headY ${pose.head[1].toFixed(1)}</span>
+      `;
+    }
+
+    if (state.modalPresetId) {
+      const mCanvas = document.getElementById('modalCanvas');
+      const mCtx = mCanvas.getContext('2d');
+      const pose = renderPresetToCanvas(mCanvas, mCtx, state.modalPresetId, f, state.modalExitBg && state.modalPresetId === 'KO_07_PESANGGU_EXIT_MEME');
+      const errs = auditKoPose(pose);
+      document.getElementById('modalMeta').innerHTML = `
+        <span class="m-chip ${errs.length ? 'fail' : 'pass'}">${errs.length ? errs.join(', ') : 'v3 PASS'}</span>
+        <span class="m-chip">F${f}</span>
+        <span class="m-chip">lean ${(pose.lean||0).toFixed(0)}°</span>
+        <span class="m-chip">pelv ${(pose.pelvis||0).toFixed(0)}°</span>
+        <span class="m-chip">headY ${pose.head[1].toFixed(1)}</span>
+      `;
+    }
+  }
+
+  function openModal(presetId) {
+    const item = KO_POSE_CATALOG.find(x => x.id === presetId);
+    if (!item) return;
+    state.modalPresetId = presetId;
+    state.modalExitBg = false;
+    document.getElementById('modalTitle').textContent = item.nameKo;
+    const mb = document.getElementById('modalBadge');
+    mb.textContent = item.status === 'APPROVED' ? '공식 풀 등록 · APPROVED' : '탈락 · v3 차단 (EXCLUDED)';
+    mb.className = 'pill ' + (item.status === 'APPROVED' ? 'pill-ok' : 'pill-warn');
+    const btnBg = document.getElementById('mExitBg');
+    btnBg.hidden = presetId !== 'KO_07_PESANGGU_EXIT_MEME';
+    btnBg.classList.remove('active');
+    document.getElementById('modal').hidden = false;
+    renderAll();
+  }
+
+  function closeModal() {
+    state.modalPresetId = null;
+    document.getElementById('modal').hidden = true;
+  }
+
+  // Controls
+  document.getElementById('selFighter').addEventListener('change', e => { state.fighterId = e.target.value; renderAll(); });
+  document.getElementById('btnDirR').addEventListener('click', () => {
+    state.side = 1;
+    document.getElementById('btnDirR').classList.add('active');
+    document.getElementById('btnDirL').classList.remove('active');
+    renderAll();
+  });
+  document.getElementById('btnDirL').addEventListener('click', () => {
+    state.side = 0;
+    document.getElementById('btnDirL').classList.add('active');
+    document.getElementById('btnDirR').classList.remove('active');
+    renderAll();
+  });
+  document.getElementById('btnPlay').addEventListener('click', () => {
+    state.playing = !state.playing;
+    state.speed = 1.0;
+    if (state.playing && state.frame >= TOTAL_FRAMES) state.frame = 0;
+    syncPlayButtons();
+  });
+  document.getElementById('btnSlow').addEventListener('click', () => {
+    state.playing = true;
+    state.speed = 0.25;
+    if (state.frame >= TOTAL_FRAMES) state.frame = 0;
+    syncPlayButtons();
+  });
+  document.getElementById('btnRest').addEventListener('click', () => {
+    state.playing = false;
+    state.frame = 34;
+    syncPlayButtons();
+    renderAll();
+  });
+  document.getElementById('btnStepPrev').addEventListener('click', () => {
+    state.playing = false; state.frame = Math.max(0, Math.round(state.frame) - 1); syncPlayButtons(); renderAll();
+  });
+  document.getElementById('btnStepNext').addEventListener('click', () => {
+    state.playing = false; state.frame = Math.min(TOTAL_FRAMES, Math.round(state.frame) + 1); syncPlayButtons(); renderAll();
+  });
+  document.getElementById('rngFrame').addEventListener('input', e => {
+    state.playing = false; state.frame = Number(e.target.value); syncPlayButtons(); renderAll();
+  });
+  document.getElementById('btnFilterApproved').addEventListener('click', () => {
+    state.filterMode = 'approved';
+    document.getElementById('btnFilterApproved').classList.add('active');
+    document.getElementById('btnFilterAll').classList.remove('active');
+    renderAll();
+  });
+  document.getElementById('btnFilterAll').addEventListener('click', () => {
+    state.filterMode = 'all';
+    document.getElementById('btnFilterAll').classList.add('active');
+    document.getElementById('btnFilterApproved').classList.remove('active');
+    renderAll();
+  });
+  document.getElementById('btnExitMode').addEventListener('click', e => {
+    state.exitOverlay = !state.exitOverlay;
+    e.currentTarget.classList.toggle('active', state.exitOverlay);
+    if (state.exitOverlay && state.filterMode === 'approved') {
+      state.filterMode = 'all';
+      document.getElementById('btnFilterAll').classList.add('active');
+      document.getElementById('btnFilterApproved').classList.remove('active');
+    }
+    renderAll();
+  });
+  document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+  document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  document.getElementById('mPrev').addEventListener('click', () => { state.playing = false; state.frame = Math.max(0, Math.round(state.frame) - 1); syncPlayButtons(); renderAll(); });
+  document.getElementById('mNext').addEventListener('click', () => { state.playing = false; state.frame = Math.min(TOTAL_FRAMES, Math.round(state.frame) + 1); syncPlayButtons(); renderAll(); });
+  document.getElementById('mPlay').addEventListener('click', () => { state.playing = !state.playing; if (state.playing && state.frame >= TOTAL_FRAMES) state.frame = 0; syncPlayButtons(); });
+  document.getElementById('mExitBg').addEventListener('click', e => {
+    state.modalExitBg = !state.modalExitBg;
+    e.currentTarget.classList.toggle('active', state.modalExitBg);
+    renderAll();
+  });
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') { state.playing = false; state.frame = Math.max(0, Math.round(state.frame) - 1); syncPlayButtons(); renderAll(); }
+    if (e.key === 'ArrowRight') { state.playing = false; state.frame = Math.min(TOTAL_FRAMES, Math.round(state.frame) + 1); syncPlayButtons(); renderAll(); }
+  });
+
+  function syncPlayButtons() {
+    document.getElementById('btnPlay').classList.toggle('active', state.playing && state.speed === 1.0);
+    document.getElementById('btnPlay').textContent = state.playing && state.speed === 1.0 ? '⏸ 일시정지' : '▶ 낙하 재생';
+    document.getElementById('btnSlow').classList.toggle('active', state.playing && state.speed < 1.0);
+    document.getElementById('btnRest').classList.toggle('active', !state.playing && Math.round(state.frame) === 34);
+  }
+
+  let lastT = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    if (state.playing) {
+      state.frame += dt * 60 * state.speed;
+      if (state.frame > TOTAL_FRAMES) state.frame = 0;
+      renderAll();
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Deterministic QA hook for automated 3x inspection & v3 audit
+  window.__KO_GALLERY = {
+    ready: true,
+    catalog: KO_POSE_CATALOG,
+    approvedIds: APPROVED_KO_PRESET_IDS,
+    setState(patch) {
+      Object.assign(state, patch);
+      if (patch.fighterId) document.getElementById('selFighter').value = patch.fighterId;
+      syncPlayButtons();
+      renderAll();
+    },
+    inspectAll(fighterId = 'pavlovich', frame = 34, side = 1) {
+      state.fighterId = fighterId;
+      state.frame = frame;
+      state.side = side;
+      state.playing = false;
+      renderAll();
+      return KO_POSE_CATALOG.map(item => {
+        const { pose } = computePose(item.id, frame);
+        return {
+          id: item.id,
+          status: item.status,
+          lean: Number((pose.lean || 0).toFixed(1)),
+          pelvis: Number((pose.pelvis || 0).toFixed(1)),
+          headY: Number(pose.head[1].toFixed(1)),
+          hipY: Number(pose.hip[1].toFixed(1)),
+          matContact: Number((pose.matContact || 0).toFixed(2)),
+          fistAngles: pose.fistAngles.map(a => Number(a.toFixed(1))),
+          errors: auditKoPose(pose),
+        };
+      });
+    },
+    getCardCanvasDataUrl(presetId, fighterId = 'pavlovich', frame = 34, side = 1, useExitBg = false) {
+      state.fighterId = fighterId;
+      state.frame = frame;
+      state.side = side;
+      state.playing = false;
+      const tmp = document.createElement('canvas');
+      tmp.width = 440; tmp.height = 216;
+      renderPresetToCanvas(tmp, tmp.getContext('2d'), presetId, frame, useExitBg);
+      return tmp.toDataURL('image/png');
+    },
+  };
+
+  syncPlayButtons();
+  renderAll();
+  requestAnimationFrame(tick);
+}
+
+boot().catch(err => {
+  console.error(err);
+  document.getElementById('grid').innerHTML = `<div style="color:#fca5a5;padding:20px;">로드 오류: ${err.message}</div>`;
+});
+</script>
+</body>
+</html>

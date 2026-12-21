@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111218">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./bat.css?v=1&build=20261221_092647_codex">
+<title>배트 김평균 · 동작 도감 | ONE FOR ALL</title>
+<style>@media(max-width:560px){nav strong{display:none}}</style>
+</head>
+<body>
+<main>
+ <nav><a href="../../all_characters_showcase.html"><b>❮</b> 캐릭터</a><i></i><a href="average.html?move=walk">김평균 C</a><a href="dagger.html">단검 S</a><strong>ONE FOR ALL<span>///</span></strong></nav>
+ <header><h1>배트 김평균 <em>A+</em></h1><div class="kit">알루미늄 배트<span>84 cm</span><span>0.88 kg</span></div></header>
+ <div class="workspace">
+  <article>
+   <section id="player">
+    <div class="film">
+     <canvas width="1440" height="810" id="screen" aria-label="배트 김평균 동작 재생"></canvas>
+     <div id="loading" role="status">원화 불러오는 중</div>
+     <div id="bug" hidden><span></span><strong></strong></div>
+     <button id="sound" title="효과음" aria-label="효과음" aria-pressed="false"></button>
+    </div>
+    <div id="seek"><input id="scrub" type="range" min="0" max="77" value="0" aria-label="프레임 이동"><i id="mark"></i></div>
+    <div class="bar">
+     <button id="play" aria-label="재생 또는 일시 정지" title="재생 또는 일시 정지 (Space)"></button>
+     <button id="prev" aria-label="이전 프레임" title="이전 프레임 (←)"></button>
+     <button id="next" aria-label="다음 프레임" title="다음 프레임 (→)"></button>
+     <output id="counter"></output>
+     <select id="speed" aria-label="재생 속도"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+     <button id="full" aria-label="전체 화면" title="전체 화면"></button>
+    </div>
+   </section>
+   <div class="description"><div><h2 id="name"></h2><p id="desc"></p></div><button id="copy">링크 복사</button></div>
+   <section class="panel">
+    <div class="row"><label>장면</label><div class="buttons" id="views"><button data-view="both">공방</button><button data-view="solo">단독</button><button data-view="silhouette">실루엣</button><button data-view="mirror">좌우 반전</button></div></div>
+    <div class="row" id="decision"><label>상대 반응</label><div id="modes" class="buttons"><button data-mode="auto">기본</button><button data-mode="yield">명중</button><button data-mode="guard">가드</button><button data-mode="evade">회피</button></div></div>
+    <div class="row"><label>타격 효과</label><div class="buttons" id="switches"><button data-fx="stretch">궤적 강조</button><button data-fx="warp">공간 왜곡</button><button data-fx="impact">충격 연출</button><button id="fxAll">모두 끄기</button></div></div>
+   </section>
+  </article>
+  <aside>
+   <div class="shelf"><h2>동작 목록 <small>24</small></h2><button id="tour" aria-pressed="true">이어보기</button></div>
+   <div id="tabs" class="buttons"></div>
+   <div id="list"></div>
+  </aside>
+ </div>
+</main>
+<script type="module">import './bat-player.js?v=20261221_092647_codex'</script>
+</body>
+</html>

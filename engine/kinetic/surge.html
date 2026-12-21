@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081119">
+<title>포위 돌파 · 1 대 10</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./surge.css?v=1&build=20261221_092647_codex">
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 46 32" aria-hidden="true"><path d="M0 28 17 3h6L6 28zm11 0L27 3h17L25 14h11L9 32l12-14h-5l10-10-11 20Z"/></svg> <strong>포위 돌파</strong> <b>1 VS 10</b></div>
+ <nav><a href="./tide.html">신작 쇄도</a><a href="../../all_characters_showcase.html">쇼케이스 ↗</a></nav>
+</header>
+<div id="stage">
+ <div id="movie">
+  <canvas width="1440" height="720" id="screen" aria-label="청록색 띠를 두른 스틱맨의 고가 철교 추격전"></canvas>
+  <button id="wide" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5M3 15v5h6m6 0h6v-5"/></svg></button>
+  <div id="error" hidden>재생을 시작하지 못했습니다. <button onclick="location.reload()">다시 열기</button></div>
+ </div>
+ <div id="transport">
+  <div class="rail"><div id="bar"></div><div id="markers"></div><input id="time" type="range" min="0" max="851" value="0" aria-label="프레임 이동"></div>
+  <div class="keys">
+   <button id="play" aria-label="일시정지"><svg viewBox="0 0 24 24"><path id="glyph" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button>
+   <button id="prev" aria-label="이전 프레임"><svg viewBox="0 0 24 24"><path d="M5 5v14m13-13-9 6 9 6z"/></svg></button>
+   <button id="next" aria-label="다음 프레임"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 6l9 6-9 6z"/></svg></button>
+   <output id="count"></output>
+   <button id="hit" title="다음 타격 지점으로 이동">타점 ›</button>
+   <select id="speed" aria-label="재생 속도"><option value=".15">0.15×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option></select>
+   <button id="fx" aria-label="타격 효과" aria-pressed="true">FX</button>
+   <button id="audio" aria-label="효과음" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="wave" d="m16 10 5 5m0-5-5 5"/></svg></button>
+  </div>
+ </div>
+</div>
+<div class="subtitle"><h2>장면 선택</h2><button id="loop" aria-pressed="false">↻ 전체 반복</button></div>
+<section id="cuts" aria-label="장면별 재생"></section>
+<footer><span>Space 재생 · ← → 한 프레임 · H 다음 타점</span><button id="share">현재 프레임 링크 복사</button></footer>
+</main>
+<script>
+const fail=document.getElementById('error');
+setTimeout(()=>{if(!window.surgeLab)fail.hidden=false},10000);
+import('./surge-room.js?v=20261221_092647_codex').catch(()=>import('./surge-room.js?retry='+Date.now())).catch(e=>{fail.hidden=false;console.error(e)});
+</script>
+</body>
+</html>

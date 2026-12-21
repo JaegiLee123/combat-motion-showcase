@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e18"><link rel="icon" href="data:,">
+<title>배트 vs 단검 · 전용 공방</title>
+<link rel="stylesheet" href="./duet-room.css?build=20261221_092647_codex">
+</head><body>
+<header><div class="nav wrap">
+<a href="../../all_characters_showcase.html?tab=scenes">← 대결 장면</a>
+<b class="logo"><i>13</i> MOTION BANK</b>
+<button id="share">장면 링크 복사</button>
+</div></header>
+<main class="wrap">
+<div id="intro"><h1>배트 <em>vs</em> 단검</h1><span id="total"></span>
+<a id="mode" href="?raw=1">원동작 보기 ↗</a><div class="tabs" role="group" aria-label="대진 필터">
+<button data-match="all" aria-pressed="true">전체 <b></b></button>
+<button data-match="kim">김평균 <b></b></button>
+<button data-match="pro">오타니 <b></b></button>
+</div></div>
+<div class="desk">
+<div class="left">
+<section class="viewer">
+<div id="stageBar"><h2><span id="num"></span><span id="name">공방 불러오는 중</span></h2>
+<button id="fx" aria-pressed="true">FX ON</button><button id="mirror" aria-pressed="false">좌우 반전</button>
+<button id="alpha" title="투명 배경" aria-label="투명 배경" aria-pressed="false"><i></i></button>
+</div>
+<div class="screen"><canvas id="stage" width="960" height="540" aria-label="배트와 단검의 전용 공방" tabindex="0"></canvas>
+<div id="loading">캐릭터와 무기를 준비하고 있습니다</div></div>
+<div id="captions">
+ <div id="timing"><span>본편 <b id="tc"></b></span><small id="cue"></small></div>
+ <div id="subtitles"></div>
+ </div>
+<div id="timeline"><div class="time"><span id="phase"></span><span id="position"></span></div>
+<div class="scrub"><div id="notches"></div><input id="seek" type="range" min="0" max="1" value="0" aria-label="현재 프레임"></div>
+<div class="controls">
+<button id="prev" title="한 프레임 뒤로 (←)" aria-label="이전 프레임">◀Ⅰ</button>
+<button id="play" aria-label="재생 또는 정지">Ⅱ</button>
+<button id="next" title="한 프레임 앞으로 (→)" aria-label="다음 프레임">Ⅰ▶</button>
+<button id="repeat" aria-pressed="false">연속 재생</button>
+<select id="rate" aria-label="재생 속도"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+<button id="full" aria-label="화면 확대" title="화면 확대"><svg viewBox="0 0 18 18"><path d="M2 7V2H7M11 2H16V7M16 11V16H11M7 16H2V11"/></svg></button>
+</div></div>
+</section>
+<section class="beats"><div class="label"><h2>동작 설계</h2><span id="source"></span><button id="plan">전체 설계표 ↗</button></div>
+<p id="note"></p>
+<div id="compare"><div class="between"><b>자막과 동작 비교</b><span>단어를 누르면 해당 프레임에 멈춥니다</span></div><div id="matches"></div></div><div id="marks"></div><div id="switches">
+<span>효과</span><button data-fx="stretch">뻗기·잔상</button><button data-fx="warp">공간 왜곡</button><button data-fx="impact">충격·입자</button>
+</div></section>
+</div>
+<aside>
+<section class="playlist"><div class="label"><h2>장면 목록</h2><span id="counter"></span><button id="up" title="이전 장면 (↑)" aria-label="이전 장면">↑</button><button id="dn" title="다음 장면 (↓)" aria-label="다음 장면">↓</button></div>
+<div id="list"></div></section>
+<section class="assets"><div class="label"><h2>에셋 저장</h2><select id="side" aria-label="저장할 캐릭터"><option value="both">두 사람</option><option value="bat">배트 쪽</option><option value="dagger">단검 쪽</option></select></div>
+<button id="zip">투명 PNG 시트 + JSON ↓</button><div class="row"><button id="still">현재 프레임</button><button id="json">좌표 JSON</button></div>
+<small id="hint">480 × 270 px · 60fps · 배경과 자막 제외</small>
+</section></aside></div>
+</main>
+<dialog id="planBox"><div class="label"><h2>구간별 동작 설계</h2><button id="closePlan" aria-label="닫기">닫기 ✕</button></div>
+<p><span id="legend">본편 시각은 분·초·프레임 순서입니다. 각 장면의 프레임은 0부터 셉니다.</span></p><div id="planRows"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="./duet-player.js?v=ep13-impact3&build=20261221_092647_codex"></script></body></html>

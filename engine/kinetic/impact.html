@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>타격 실험실 · 스틱맨 4종</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./impact.css?v=13b&build=20261221_092647_codex">
+</head>
+<body>
+<main id="lab">
+<header>
+  <h1><svg width="38" height="28" viewBox="0 0 38 28" fill="currentColor" aria-hidden="true"><path d="M0 26 17 2h7L7 26zm11 0L27 4h6L17 26zm10 0 12-16h5L26 26z"/></svg>타격 실험실 <small>IMPACT LAB</small></h1>
+  <div class="tools">
+    <a href="../../all_characters_showcase.html">전체 쇼케이스 <span>↗</span></a>
+    <button id="sound" title="효과음" aria-label="효과음" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg></button>
+    <button id="full" title="화면 확대" aria-label="화면 확대"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  </div>
+</header>
+<a class="rebound-link" href="./rebound.html" style="box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;background:#252a31;color:#fdf7ee;border:1px solid #4e5866;border-radius:7px;padding:9px 12px;margin-bottom:6px;font-size:13px"><span><b style="color:#ff6554;font:italic 900 15px Arial;margin-right:9px">REBOUND</b>반동 · 10초 전투</span><span>레드 단독 / 전투 ↗</span></a>
+<a class="red-library-link" href="./red.html" style="box-sizing:border-box;width:100%;display:flex;justify-content:space-between;gap:6px;background:#24191c;color:#ffd8d8;border:1px solid #593034;border-radius:7px;padding:7px 12px;margin-bottom:10px;font-size:13px"><span><b style="color:#ff535a;font:italic 900 17px Arial;margin-right:8px">RED</b>스틱맨 단일 동작실</span><span style="color:#ff979b">161종 보기 ↗</span></a>
+<section class="stage" aria-label="동작 미리보기">
+  <div id="screens">
+    <div class="shot" id="reference" hidden><canvas id="source" width="1280" height="640" aria-label="기본 동작"></canvas><span class="tag">기본 동작</span></div>
+    <div class="shot"><canvas id="screen" width="1440" height="720" aria-label="검은 스틱맨과 주황 스틱맨의 타격 애니메이션"></canvas><span class="tag" id="now"></span>
+      <span id="state"></span>
+    </div>
+  </div>
+  <div id="error" hidden>화면을 불러오지 못했습니다. <button onclick="location.reload()">다시 열기</button></div>
+  <div id="transport">
+    <div class="track"><div id="line"></div><span id="marker"></span><input id="seek" type="range" min="0" max="120" value="0" aria-label="프레임 이동"></div>
+    <div class="row">
+      <button id="play" aria-label="일시정지" class="primary"><svg viewBox="0 0 24 24" fill="currentColor"><path id="playIcon" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+      <button id="prev" aria-label="이전 프레임" title="이전 프레임"><svg viewBox="0 0 24 24"><path d="M5 5v14m13-13-9 6 9 6z"/></svg></button>
+      <button id="next" aria-label="다음 프레임" title="다음 프레임"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 6l9 6-9 6z"/></svg></button>
+      <output id="time"></output>
+      <button id="peak"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></svg>타점</button>
+      <select id="rate" aria-label="재생 속도">
+        <option value="0.125">⅛×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option>
+      </select>
+      <button id="copy" aria-label="현재 장면 링크 복사" title="현재 장면 링크 복사"><svg viewBox="0 0 24 24"><path d="m8 11-3 3a4 4 0 0 0 6 6l3-3M10 7l3-3a4 4 0 1 1 6 6l-3 3m-8 3 8-8"/></svg></button>
+    </div>
+  </div>
+</section>
+<div class="switches">
+  <button id="boost" aria-pressed="true">뻗기 강화<i></i></button>
+  <button id="warp" aria-pressed="true">공간 왜곡<i></i></button>
+  <button id="fx" aria-pressed="true">충격 연출<i></i></button>
+  <button id="compare" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM12 3v18"/></svg>동시 비교</button>
+</div>
+<div class="heading"><h2>스틱맨 동작</h2><a style="font-size:13px;color:#60f6d8;font-weight:800;text-decoration:none;" href="./tide.html">쇄도 1:10 ↗</a><button id="cycle" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M20 9V7H4v5m12-9 4 4-4 4m-12 4v2h16v-5M8 21l-4-4 4-4"/></svg><span>전체 이어보기</span></button></div>
+<nav id="moves" aria-label="동작 선택"></nav>
+<footer><span>동작을 고르면 해당 장면을 반복합니다.</span><span>Space 재생 · ← → 프레임 이동 · H 타점</span></footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+const fail=document.getElementById('error');
+setTimeout(()=>{if(!window.impactLab)fail.hidden=false},10000);
+import('./impact-room.js?v=20261221_092647_codex').catch(()=>import('./impact-room.js?retry='+Date.now())).catch(err=>{fail.hidden=false;console.error(err)});
+</script>
+</body>
+</html>
